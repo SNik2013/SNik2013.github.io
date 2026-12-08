@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-  <title>Slobodan Ninkov — Writing</title>
+  <title>Slobodan Ninkov — Articles</title>
   <link href="https://ninkovslobodan.com/feed.xml" rel="self"/>
   <link href="https://ninkovslobodan.com/"/>
   <id>https://ninkovslobodan.com/</id>
@@ -28,7 +28,7 @@
     <summary>Seven phases of a real-time transactional system&#x27;s reporting stack, from manual reports to identity-aware self-service analytics, and the trade-offs that never change.</summary>
   </entry>
   <entry>
-    <title>A few lessons from a failed startup</title>
+    <title>Few lessons from a failed startup</title>
     <link href="https://ninkovslobodan.com/articles/few-lessons-from-failed-startup/"/>
     <id>https://ninkovslobodan.com/articles/few-lessons-from-failed-startup/</id>
     <updated>2025-12-07T00:00:00Z</updated>

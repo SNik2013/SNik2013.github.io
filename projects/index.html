@@ -3,23 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Work · Slobodan Ninkov</title>
-<meta name="description" content="Case studies and an archive of prototypes and open-source projects by Slobodan Ninkov: simulation before reality, algorithms for decisions, people and AI.">
+<title>Projects · Slobodan Ninkov</title>
+<meta name="description" content="Production systems, commercial products, prototypes and open-source work by Slobodan Ninkov: simulation, data platforms, AI pipelines, sensing systems and real-time 3D.">
 <meta name="author" content="Slobodan Ninkov">
 <link rel="canonical" href="https://ninkovslobodan.com/projects/">
 <meta name="color-scheme" content="light dark">
 <meta property="og:site_name" content="Slobodan Ninkov">
-<meta property="og:title" content="Work · Slobodan Ninkov">
-<meta property="og:description" content="Case studies and an archive of prototypes and open-source projects by Slobodan Ninkov: simulation before reality, algorithms for decisions, people and AI.">
+<meta property="og:title" content="Projects">
+<meta property="og:description" content="Production systems, commercial products, prototypes and open-source work by Slobodan Ninkov: simulation, data platforms, AI pipelines, sensing systems and real-time 3D.">
 <meta property="og:url" content="https://ninkovslobodan.com/projects/">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://ninkovslobodan.com/assets/img/og/default.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Slobodan Ninkov: I turn algorithms and simulation into product advantage.">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="alternate" type="application/atom+xml" title="Slobodan Ninkov — Writing" href="/feed.xml">
+<link rel="alternate" type="application/atom+xml" title="Slobodan Ninkov — Articles" href="/feed.xml">
 <link rel="stylesheet" href="/assets/css/site.css">
 </head>
 <body>
@@ -32,10 +28,10 @@
     </a>
     <nav class="site-nav" aria-label="Main">
       <ul>
-        <li><a href="/projects/" aria-current="page">Work</a></li>
-        <li><a href="/articles/">Writing</a></li>
         <li><a href="/about/">About</a></li>
-        <li><a class="nav-cta" href="/work-with-me/">Work with me</a></li>
+        <li><a href="/projects/" aria-current="page">Projects</a></li>
+        <li><a href="/research/">Research</a></li>
+        <li><a href="/articles/">Articles</a></li>
       </ul>
     </nav>
   </div>
@@ -44,130 +40,109 @@
 <main id="main">
 <div class="container section">
   <header class="page-head">
-    <p class="eyebrow">Work</p>
-    <h1>Work</h1>
-    <p class="lede">Case studies first: what the problem was, what I decided and what it was worth. Below them, an archive of prototypes, experiments and open-source projects.</p>
+    <p class="eyebrow">Projects</p>
+    <h1>Things I have built</h1>
+    <p class="lede">Production systems, commercial products, working prototypes and open-source repositories, across product, architecture, engineering and real-time 3D. Each page states my role, the stack and the outcome.</p>
   </header>
-  <section aria-labelledby="featured">
-    <h2 id="featured">Featured case studies</h2>
-    <!-- TODO(owner): featured case study 3 (ai-assisted-algorithm-development), Phase 2 -->
-    <div class="grid">
-<article class="card">
-  <img class="card__img" src="/assets/img/simulation-validation/developer-testing.png" width="640" height="360" alt="Developer loop: the geolocation component exchanges commands and synthetic telemetry with the interactive mission simulator." loading="lazy" decoding="async">
-  <p class="eyebrow">2012 – 2018<span class="dot" aria-hidden="true">·</span>Commercialised</p>
-  <h3 class="card__title"><a href="/projects/simulation-validation-platform/">Replacing 95% of flight tests with a simulator</a></h3>
-  <p class="card__summary">I designed and built an interactive mission simulator that generates synthetic telemetry under configurable RF and antenna conditions. It replaced 95% of physical flight tests and became a $200K product.</p>
-  <ul class="chips" aria-label="Pillars"><li class="chip chip--sim">Simulation</li><li class="chip chip--algo">Algorithms</li></ul>
-</article>
-<article class="card">
-  <p class="eyebrow">2019 – present<span class="dot" aria-hidden="true">·</span>In production</p>
-  <h3 class="card__title"><a href="/projects/distributed-sensing-platform/">Taking a sensing platform from prototype to production</a></h3>
-  <p class="card__summary">Product leadership for an AI-assisted distributed sensing platform, taken from proof of concept to multi-territory production with a 10-person cross-functional team and validation before the field.</p>
-  <ul class="chips" aria-label="Pillars"><li class="chip chip--hitl">People + AI</li><li class="chip chip--sim">Simulation</li></ul>
-</article>
-<article class="card">
-  <p class="eyebrow">2005 – 2012<span class="dot" aria-hidden="true">·</span>Production (historical)</p>
-  <h3 class="card__title"><a href="/projects/lottery-transaction-platform/">Real-time fraud detection at a million events a day</a></h3>
-  <p class="card__summary">I architected a national lottery&#x27;s transaction and data platform: 1M+ events a day and €50M+ a year, with real-time fraud and anomaly detection and a data warehouse that cut custom report work by 95%.</p>
-  <ul class="chips" aria-label="Pillars"><li class="chip chip--algo">Algorithms</li></ul>
-</article>
-    </div>
-  </section>
+  <h2 class="eyebrow">Index by discipline</h2>
+  <table class="index-table">
+    <tbody>
+      <tr id="product"><th scope="row"><span class="chip chip--product">Product Management</span></th><td><span><a href="/projects/simulation-validation-platform/">Simulation-first validation platform for drone systems</a></span><span><a href="/projects/distributed-sensing-platform/">Security-sensitive distributed sensing platform</a></span><span><a href="/projects/cognitive-lab/">CognitiveLab</a></span><span><a href="/projects/vr-ar-sales-tools/">VR product training &amp; AR target localisation</a></span><span><a href="/projects/synthetic-visual-data/">Drone flight simulator &amp; synthetic data generator</a></span><span><a href="/projects/serbian-azbuka-for-kids/">Serbian Azbuka for Kids</a></span></td></tr>
+      <tr id="architecture"><th scope="row"><span class="chip chip--architecture">Software Architecture</span></th><td><span><a href="/projects/simulation-validation-platform/">Simulation-first validation platform for drone systems</a></span><span><a href="/projects/distributed-sensing-platform/">Security-sensitive distributed sensing platform</a></span><span><a href="/projects/lottery-transaction-platform/">National lottery transaction &amp; data platform</a></span><span><a href="/projects/knowledgeforge/">KnowledgeForge</a></span><span><a href="/projects/mindmap3d/">mindmap3d</a></span></td></tr>
+      <tr id="systems"><th scope="row"><span class="chip chip--systems">System Architecture</span></th><td><span><a href="/projects/simulation-validation-platform/">Simulation-first validation platform for drone systems</a></span><span><a href="/projects/distributed-sensing-platform/">Security-sensitive distributed sensing platform</a></span><span><a href="/projects/autonomous-systems/">Autonomous Systems</a></span><span><a href="/projects/hololens-simulator/">HoloLens mixed-reality simulator in Unreal Engine</a></span><span><a href="/projects/synthetic-visual-data/">Drone flight simulator &amp; synthetic data generator</a></span><span><a href="/projects/rf-power-analyzer/">RF power analyzer, built with AI code generation</a></span></td></tr>
+      <tr id="engineering"><th scope="row"><span class="chip chip--engineering">Software Engineering</span></th><td><span><a href="/projects/simulation-validation-platform/">Simulation-first validation platform for drone systems</a></span><span><a href="/projects/lottery-transaction-platform/">National lottery transaction &amp; data platform</a></span><span><a href="/projects/knowledgeforge/">KnowledgeForge</a></span><span><a href="/projects/mindmap3d/">mindmap3d</a></span><span><a href="/projects/autonomous-systems/">Autonomous Systems</a></span><span><a href="/projects/cognitive-lab/">CognitiveLab</a></span><span><a href="/projects/vr-ar-sales-tools/">VR product training &amp; AR target localisation</a></span><span><a href="/projects/unreal-flight-simulator/">Flight simulator in Unreal Engine</a></span><span><a href="/projects/hololens-simulator/">HoloLens mixed-reality simulator in Unreal Engine</a></span><span><a href="/projects/mostly-harmless-commander/">Mostly Harmless Commander</a></span><span><a href="/projects/rf-power-analyzer/">RF power analyzer, built with AI code generation</a></span><span><a href="/projects/serbian-azbuka-for-kids/">Serbian Azbuka for Kids</a></span></td></tr>
+      <tr id="realtime3d"><th scope="row"><span class="chip chip--realtime3d">Unreal Engine &amp; Real-time 3D</span></th><td><span><a href="/projects/simulation-validation-platform/">Simulation-first validation platform for drone systems</a></span><span><a href="/projects/mindmap3d/">mindmap3d</a></span><span><a href="/projects/vr-ar-sales-tools/">VR product training &amp; AR target localisation</a></span><span><a href="/projects/unreal-flight-simulator/">Flight simulator in Unreal Engine</a></span><span><a href="/projects/hololens-simulator/">HoloLens mixed-reality simulator in Unreal Engine</a></span><span><a href="/projects/synthetic-visual-data/">Drone flight simulator &amp; synthetic data generator</a></span><span><a href="/projects/mostly-harmless-commander/">Mostly Harmless Commander</a></span></td></tr>
+    </tbody>
+  </table>
 </div>
-<section class="container section" aria-labelledby="archive">
-  <h2 id="archive">Archive</h2>
-  <section class="area" aria-labelledby="sim">
-    <div class="area__head"><h3 id="sim" class="pillar-title pillar-title--sim">Simulation before reality</h3><p class="muted">I build the simulator before the product, so problems turn up at desk speed and field tests are used for calibration.</p></div>
-    <div class="grid">
-<article class="card card--compact">
-  <p class="eyebrow">2026<span class="dot" aria-hidden="true">·</span>Open source, in progress</p>
-  <h3 class="card__title"><a href="/projects/autonomous-systems/">Multi-agent co-evolution with reinforcement learning</a></h3>
-  <p class="card__summary">Pursuer and evader agents that learn by training against each other in alternating rounds, a step toward letting evolution, not hand-tuning, decide which behaviours survive.</p>
-  <ul class="chips" aria-label="Pillars"><li class="chip chip--sim">Simulation</li><li class="chip chip--hitl">People + AI</li></ul>
+<section class="container section" aria-labelledby="all">
+  <h2 id="all">All projects</h2>
+  <div class="grid">
+<article class="card">
+  <p class="eyebrow">UTX Technologies · 2012 – 2018<span class="dot" aria-hidden="true">·</span>Commercialised</p>
+  <h3 class="card__title"><a href="/projects/simulation-validation-platform/">Simulation-first validation platform for drone systems</a></h3>
+  <p class="card__summary">An interactive mission workbench that generates synthetic telemetry under configurable RF and antenna conditions. It replaced 95% of physical flight testing and became a $200K commercial product.</p>
+  <ul class="chips" aria-label="Disciplines"><li class="chip chip--systems">System Architecture</li><li class="chip chip--architecture">Software Architecture</li><li class="chip chip--product">Product Management</li><li class="chip chip--engineering">Software Engineering</li><li class="chip chip--realtime3d">Unreal Engine &amp; Real-time 3D</li></ul>
 </article>
-<article class="card card--compact">
-  <p class="eyebrow">until 2022<span class="dot" aria-hidden="true">·</span>Delivered</p>
-  <h3 class="card__title"><a href="/projects/vr-ar-sales-tools/">VR product training &amp; AR field overlay</a></h3>
-  <p class="card__summary">Real-time 3D tools that let customers experience a complex product before buying it, and an AR overlay that shows a computed location in the camera view.</p>
-  <ul class="chips" aria-label="Pillars"><li class="chip chip--sim">Simulation</li></ul>
+<article class="card">
+  <p class="eyebrow">GSMK · 2019 – present<span class="dot" aria-hidden="true">·</span>In production</p>
+  <h3 class="card__title"><a href="/projects/distributed-sensing-platform/">Security-sensitive distributed sensing platform</a></h3>
+  <p class="card__summary">Product leadership for a €2M+ AI-assisted sensor network, taken from proof of concept to multi-territory production deployment with a 10-person cross-functional team.</p>
+  <ul class="chips" aria-label="Disciplines"><li class="chip chip--product">Product Management</li><li class="chip chip--systems">System Architecture</li><li class="chip chip--architecture">Software Architecture</li></ul>
 </article>
-<article class="card card--compact"><!-- TODO(owner): year for unreal-flight-simulator -->
-  <p class="eyebrow">Prototype</p>
-  <h3 class="card__title"><a href="/projects/unreal-flight-simulator/">Flight simulator in Unreal Engine</a></h3>
-  <p class="card__summary">A real-time flight simulator built in Unreal Engine: flight behaviour, controls and cameras in a 3D environment, used as a basis for simulation-driven development.</p>
-  <ul class="chips" aria-label="Pillars"><li class="chip chip--sim">Simulation</li></ul>
+<article class="card">
+  <p class="eyebrow">State Lottery of Serbia · 2005 – 2012<span class="dot" aria-hidden="true">·</span>Production (historical)</p>
+  <h3 class="card__title"><a href="/projects/lottery-transaction-platform/">National lottery transaction &amp; data platform</a></h3>
+  <p class="card__summary">Architecture of high-throughput systems handling €50M+ annual volume and 1M+ daily events, with real-time ETL, fraud detection and a data warehouse that cut custom report development by 95%.</p>
+  <ul class="chips" aria-label="Disciplines"><li class="chip chip--architecture">Software Architecture</li><li class="chip chip--engineering">Software Engineering</li></ul>
 </article>
-<article class="card card--compact"><!-- TODO(owner): year for hololens-simulator -->
-  <p class="eyebrow">Prototype</p>
-  <h3 class="card__title"><a href="/projects/hololens-simulator/">HoloLens mixed-reality simulator in Unreal Engine</a></h3>
-  <p class="card__summary">An Unreal Engine simulator for HoloLens mixed-reality experiences: designing and testing holographic overlays on the real world in a controllable virtual scene.</p>
-  <ul class="chips" aria-label="Pillars"><li class="chip chip--sim">Simulation</li></ul>
-</article>
-<article class="card card--compact">
-  <p class="eyebrow">2023 – 2025<span class="dot" aria-hidden="true">·</span>Prototype, company closed</p>
-  <h3 class="card__title"><a href="/projects/synthetic-visual-data/">Drone flight simulator &amp; synthetic data generator</a></h3>
-  <p class="card__summary">A drone flight simulation and synthetic data platform: simulated flights and scenes that generate labelled visual data for training and testing drone AI.</p>
-  <ul class="chips" aria-label="Pillars"><li class="chip chip--sim">Simulation</li></ul>
-</article>
-    </div>
-  </section>
-  <section class="area" aria-labelledby="algo">
-    <div class="area__head"><h3 id="algo" class="pillar-title pillar-title--algo">Algorithms for decisions under uncertainty</h3><p class="muted">I design algorithms that turn noisy data into decisions someone can defend.</p></div>
-    <div class="grid">
-<article class="card card--compact">
-  <p class="eyebrow">2016 – 2017<span class="dot" aria-hidden="true">·</span>Completed</p>
-  <h3 class="card__title"><a href="/projects/rf-anomaly-detection/">Machine learning for RF signal anomaly detection</a></h3>
-  <p class="card__summary">Consulting work on detecting unusual patterns in RF sensor observations: signal-derived features, model evaluation and technical prototyping.</p>
-  <ul class="chips" aria-label="Pillars"><li class="chip chip--algo">Algorithms</li></ul>
-</article>
-    </div>
-  </section>
-  <section class="area" aria-labelledby="hitl">
-    <div class="area__head"><h3 id="hitl" class="pillar-title pillar-title--hitl">People and AI, deciding together</h3><p class="muted">I decide where the AI acts, where it asks and how a person stays in control.</p></div>
-    <div class="grid">
-<article class="card card--compact">
-  <p class="eyebrow">2026<span class="dot" aria-hidden="true">·</span>Open source, early prototype</p>
+<article class="card">
+  <p class="eyebrow">Open source · 2026<span class="dot" aria-hidden="true">·</span>Open source, early prototype</p>
   <h3 class="card__title"><a href="/projects/knowledgeforge/">KnowledgeForge: local, privacy-first knowledge base pipeline</a></h3>
-  <p class="card__summary">An open-source pipeline that turns a folder of documents into a structured knowledge base with a local LLM: concept and relationship extraction, semantic de-duplication, graph exports and Q&amp;A.</p>
-  <ul class="chips" aria-label="Pillars"><li class="chip chip--hitl">People + AI</li></ul>
+  <p class="card__summary">An open-source pipeline that turns a folder of documents into a structured knowledge base with a local LLM: concept and relationship extraction, semantic de-duplication, graph exports and Q&amp;A. No cloud APIs.</p>
+  <ul class="chips" aria-label="Disciplines"><li class="chip chip--engineering">Software Engineering</li><li class="chip chip--architecture">Software Architecture</li></ul>
 </article>
-<article class="card card--compact">
-  <p class="eyebrow">2026<span class="dot" aria-hidden="true">·</span>Open source</p>
+<article class="card">
+  <p class="eyebrow">Open source · 2026<span class="dot" aria-hidden="true">·</span>Open source</p>
   <h3 class="card__title"><a href="/projects/mindmap3d/">mindmap3d: layered 3D diagram editor</a></h3>
-  <p class="card__summary">draw.io, but with depth: stack 2D diagram layers, connect nodes within and across layers, and orbit the result in 3D.</p>
-  <ul class="chips" aria-label="Pillars"><li class="chip chip--hitl">People + AI</li></ul>
+  <p class="card__summary">draw.io, but with depth: stack 2D diagram layers, connect nodes within and across layers, and orbit the result in 3D. About 3,500 lines of Rust with no 3D engine.</p>
+  <ul class="chips" aria-label="Disciplines"><li class="chip chip--engineering">Software Engineering</li><li class="chip chip--architecture">Software Architecture</li><li class="chip chip--realtime3d">Unreal Engine &amp; Real-time 3D</li></ul>
 </article>
-<article class="card card--compact"><!-- TODO(owner): year for cognitive-lab -->
-  <p class="eyebrow">Open source</p>
+<article class="card">
+  <p class="eyebrow">Open source · 2026<span class="dot" aria-hidden="true">·</span>Open source, in progress</p>
+  <h3 class="card__title"><a href="/projects/autonomous-systems/">Autonomous Systems: Hunter–Evader co-evolution with reinforcement learning</a></h3>
+  <p class="card__summary">Reinforcement-learning agents that learn to hunt and to evade by training against each other in alternating rounds, a step toward letting evolution, not hand-tuning, decide which behaviours survive.</p>
+  <ul class="chips" aria-label="Disciplines"><li class="chip chip--engineering">Software Engineering</li><li class="chip chip--systems">System Architecture</li></ul>
+</article>
+<article class="card">
+  <p class="eyebrow">MSc project<span class="dot" aria-hidden="true">·</span>Open source</p>
   <h3 class="card__title"><a href="/projects/cognitive-lab/">CognitiveLab: 13 cognitive tests for iPad</a></h3>
   <p class="card__summary">A native SwiftUI iPad app implementing 13 classic cognitive-psychology tests (working memory, spatial memory, processing speed, updating and long-term memory), built alongside my MSc in Cognitive Systems.</p>
-  <ul class="chips" aria-label="Pillars"><li class="chip chip--hitl">People + AI</li></ul>
+  <ul class="chips" aria-label="Disciplines"><li class="chip chip--engineering">Software Engineering</li><li class="chip chip--product">Product Management</li></ul>
 </article>
-<article class="card card--compact">
-  <p class="eyebrow">2026<span class="dot" aria-hidden="true">·</span>Live demo</p>
+<article class="card">
+  <p class="eyebrow">GSMK · until 2022<span class="dot" aria-hidden="true">·</span>Delivered</p>
+  <h3 class="card__title"><a href="/projects/vr-ar-sales-tools/">VR product training &amp; AR target localisation</a></h3>
+  <p class="card__summary">Real-time 3D tools that let customers experience a complex product before buying it, and an AR view that projects a calculated target position into the real world.</p>
+  <ul class="chips" aria-label="Disciplines"><li class="chip chip--realtime3d">Unreal Engine &amp; Real-time 3D</li><li class="chip chip--product">Product Management</li><li class="chip chip--engineering">Software Engineering</li></ul>
+</article>
+<article class="card">
+  <p class="eyebrow">Unreal Engine project<span class="dot" aria-hidden="true">·</span>Prototype</p>
+  <h3 class="card__title"><a href="/projects/unreal-flight-simulator/">Flight simulator in Unreal Engine</a></h3>
+  <p class="card__summary">A real-time flight simulator built in Unreal Engine: flight behaviour, controls and cameras in a 3D environment, used as a basis for simulation-driven development.</p>
+  <ul class="chips" aria-label="Disciplines"><li class="chip chip--realtime3d">Unreal Engine &amp; Real-time 3D</li><li class="chip chip--engineering">Software Engineering</li></ul>
+</article>
+<article class="card">
+  <p class="eyebrow">Unreal Engine project<span class="dot" aria-hidden="true">·</span>Prototype</p>
+  <h3 class="card__title"><a href="/projects/hololens-simulator/">HoloLens mixed-reality simulator in Unreal Engine</a></h3>
+  <p class="card__summary">An Unreal Engine simulator for HoloLens mixed-reality experiences: designing and testing holographic overlays on the real world in a controllable virtual scene.</p>
+  <ul class="chips" aria-label="Disciplines"><li class="chip chip--realtime3d">Unreal Engine &amp; Real-time 3D</li><li class="chip chip--engineering">Software Engineering</li><li class="chip chip--systems">System Architecture</li></ul>
+</article>
+<article class="card">
+  <p class="eyebrow">SN Terra Cognitive · 2023 – 2025<span class="dot" aria-hidden="true">·</span>Prototype, company closed</p>
+  <h3 class="card__title"><a href="/projects/synthetic-visual-data/">Drone flight simulator &amp; synthetic data generator</a></h3>
+  <p class="card__summary">A drone flight simulation and synthetic data platform: simulated flights and scenes that generate labelled visual data for training and testing drone AI.</p>
+  <ul class="chips" aria-label="Disciplines"><li class="chip chip--product">Product Management</li><li class="chip chip--systems">System Architecture</li><li class="chip chip--realtime3d">Unreal Engine &amp; Real-time 3D</li></ul>
+</article>
+<article class="card">
+  <p class="eyebrow">Personal experiment · 2026<span class="dot" aria-hidden="true">·</span>Live demo</p>
   <h3 class="card__title"><a href="/projects/mostly-harmless-commander/">Mostly Harmless Commander: browser space shooter</a></h3>
-  <p class="card__summary">A playable 3D space shooter built in two hours with Claude Code and Three.js, without hand-editing a line of HTML or JavaScript.</p>
-  <ul class="chips" aria-label="Pillars"><li class="chip chip--hitl">People + AI</li></ul>
+  <p class="card__summary">A playable 3D space shooter built in two hours with Claude Code and Three.js, without hand-editing a line of HTML or JavaScript. An experiment in agentic development speed.</p>
+  <ul class="chips" aria-label="Disciplines"><li class="chip chip--engineering">Software Engineering</li><li class="chip chip--realtime3d">Unreal Engine &amp; Real-time 3D</li></ul>
 </article>
-<article class="card card--compact">
-  <p class="eyebrow">2025<span class="dot" aria-hidden="true">·</span>Prototype</p>
+<article class="card">
+  <p class="eyebrow">Personal experiment · 2025<span class="dot" aria-hidden="true">·</span>Prototype</p>
   <h3 class="card__title"><a href="/projects/rf-power-analyzer/">RF power analyzer, built with AI code generation</a></h3>
-  <p class="card__summary">A working RF power analysis tool written in two hours with an LLM, in a language I barely knew.</p>
-  <ul class="chips" aria-label="Pillars"><li class="chip chip--hitl">People + AI</li></ul>
+  <p class="card__summary">A working RF power analysis tool written in two hours with an LLM, in a language I barely knew. Pre-LLM, an estimated 4–8 weeks of sprints.</p>
+  <ul class="chips" aria-label="Disciplines"><li class="chip chip--engineering">Software Engineering</li><li class="chip chip--systems">System Architecture</li></ul>
 </article>
-    </div>
-  </section>
-  <section class="area" aria-labelledby="other">
-    <div class="area__head"><h3 id="other" class="pillar-title">Other</h3></div>
-    <div class="grid">
-<article class="card card--compact"><!-- TODO(owner): year for serbian-azbuka-for-kids -->
-  <p class="eyebrow">Released</p>
+<article class="card">
+  <p class="eyebrow">Personal product<span class="dot" aria-hidden="true">·</span>Released</p>
   <h3 class="card__title"><a href="/projects/serbian-azbuka-for-kids/">Serbian Azbuka for Kids: mobile learning app</a></h3>
   <p class="card__summary">A mobile app that teaches children the Serbian Cyrillic alphabet, built on a testable product hypothesis: children learn faster when they hear other children.</p>
-  
+  <ul class="chips" aria-label="Disciplines"><li class="chip chip--product">Product Management</li><li class="chip chip--engineering">Software Engineering</li></ul>
 </article>
-    </div>
-  </section>
+  </div>
 </section>
 </main>
 
@@ -179,8 +154,6 @@
     </div>
     <nav aria-label="Footer">
       <ul class="footer-links">
-        <li><a href="/now/">Now</a></li>
-        <li><a href="/assets/cv/Slobodan-Ninkov-CV.pdf">CV (PDF)</a></li>
         <li><a href="mailto:ninkovslobodan@gmail.com">Email</a></li>
         <li><a href="https://www.linkedin.com/in/slobodanninkov/" rel="me noopener">LinkedIn</a></li>
         <li><a href="https://github.com/SNik2013" rel="me noopener">GitHub</a></li>
