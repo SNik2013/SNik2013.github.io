@@ -286,8 +286,8 @@ a.chip:hover { border-color: var(--accent); color: var(--accent); }
 .hero__sub { color: var(--ink-2); max-width: 40rem; }
 .hero__art { margin: 0; }
 .hero__art img {
-  width: clamp(9rem, 6rem + 10vw, 15rem); height: auto; border-radius: 28px;
-  box-shadow: var(--shadow-lift); transform: rotate(2deg);
+  width: clamp(9rem, 6rem + 10vw, 15rem); height: auto; border-radius: 50%;
+  box-shadow: var(--shadow-lift); border: 4px solid var(--surface);
 }
 @media (max-width: 44rem) { .hero__inner { grid-template-columns: 1fr; } .hero__art { display: none; } }
 
@@ -422,7 +422,7 @@ a.chip:hover { border-color: var(--accent); color: var(--accent); }
 
 /* 8. Pages --------------------------------------------------------------- */
 .about-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem; align-items: center; }
-.about-head__img { width: clamp(8rem, 5rem + 8vw, 12.5rem); border-radius: 24px; box-shadow: var(--shadow-lift); }
+.about-head__img { width: clamp(8rem, 5rem + 8vw, 12.5rem); height: auto; border-radius: 50%; box-shadow: var(--shadow-lift); border: 4px solid var(--surface); }
 @media (max-width: 44rem) { .about-head { grid-template-columns: 1fr; } .about-head__img { display: none; } }
 .timeline { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .timeline > li { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: .5rem 2rem; padding: 1.6rem 0; border-bottom: 1px solid var(--line); }

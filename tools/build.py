@@ -941,7 +941,7 @@ def render_home(entries, topics):
         <a class="button button--ghost" href="/about/">Background</a>
       </div>
     </div>
-    <figure class="hero__art"><img src="/assets/img/avatar.png" alt="" width="240" height="240" decoding="async"></figure>
+    <figure class="hero__art"><img src="/assets/img/portrait.jpg" alt="Portrait of Slobodan Ninkov" width="400" height="400" decoding="async"></figure>
   </div>
   <div class="wrap"><ul class="proof" aria-label="Selected outcomes">{proof_html}</ul></div>
 </section>
