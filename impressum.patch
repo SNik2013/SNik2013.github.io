@@ -1,0 +1,39 @@
+diff --git a/_layouts/base.html b/_layouts/base.html
+index 55afbfe..a81b87d 100644
+--- a/_layouts/base.html
++++ b/_layouts/base.html
+@@ -13,6 +13,7 @@
+             <ul>
+                 <li><a href="/">Home</a></li>
+                 <li><a href="/articles">Articles</a></li>
++                <li><a href="/impressum/">Impressum</a></li>
+             </ul>
+         </div>
+     </nav>
+diff --git a/impressum.md b/impressum.md
+new file mode 100644
+index 0000000..0ca951d
+--- /dev/null
++++ b/impressum.md
+@@ -0,0 +1,21 @@
++---
++layout: page
++title: Impressum
++permalink: /impressum/
++---
++
++**Angaben gemäß § 5 DDG**
++
++Slobodan Ninkov  
++c/o ZERODOX  
++Gulisastraße 93  
++56072 Koblenz  
++Deutschland
++
++**Kontakt**
++
++E-Mail: [ninkovslobodan@gmail.com](mailto:ninkovslobodan@gmail.com)
++
++**Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV**
++
++Slobodan Ninkov, Anschrift wie oben
