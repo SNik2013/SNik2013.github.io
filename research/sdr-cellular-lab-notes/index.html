@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SDR &amp; cellular signal analysis: lab notes · Slobodan Ninkov</title>
+<meta name="description" content="Working notes from GSM and LTE experiments on DragonOS with RTL-SDR and USRP hardware.">
+<meta name="author" content="Slobodan Ninkov">
+<link rel="canonical" href="https://ninkovslobodan.com/research/sdr-cellular-lab-notes/">
+<meta name="color-scheme" content="light dark">
+<meta property="og:site_name" content="Slobodan Ninkov">
+<meta property="og:title" content="SDR &amp; cellular signal analysis: lab notes">
+<meta property="og:description" content="Working notes from GSM and LTE experiments on DragonOS with RTL-SDR and USRP hardware.">
+<meta property="og:url" content="https://ninkovslobodan.com/research/sdr-cellular-lab-notes/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/atom+xml" title="Slobodan Ninkov — Articles" href="/feed.xml">
+<link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="/" aria-label="Slobodan Ninkov, home">
+      <span class="brand__mark" aria-hidden="true">SN</span>
+      <span class="brand__name">Slobodan Ninkov</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/projects/">Projects</a></li>
+        <li><a href="/research/" aria-current="page">Research</a></li>
+        <li><a href="/articles/">Articles</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="container section">
+  <header class="page-head">
+    <p class="eyebrow"><a href="/research/">Research</a><span class="dot" aria-hidden="true">·</span>RF &amp; signal intelligence</p>
+    <h1>SDR &amp; cellular signal analysis: lab notes</h1>
+    <p class="lede">Working notes from GSM and LTE experiments on DragonOS with RTL-SDR and USRP hardware.</p>
+  </header>
+  <div class="entry-grid">
+    <aside class="facts" aria-label="Research facts">
+      <dl>
+        <dt>Area</dt><dd>RF &amp; signal intelligence</dd>
+        <dt>Status</dt><dd>Lab notes</dd>
+        <dt>Keywords</dt><dd>SDR, GSM, LTE, DragonOS, USRP, gr-gsm</dd>
+      </dl>
+
+    </aside>
+    <div class="prose">
+<p>Notes from DragonOS R37.1 cellular experiments, kept for my own reference. Only transmit where you are licensed to, and only into a shielded environment or on permitted frequencies.</p>
+<h2>GSM</h2>
+<p>Check a GSM cell with gr-gsm, setting the BCCH frequency of the channel in the GUI:</p>
+<pre><code>grgsm_livemon</code></pre>
+<p>If the signal is strong enough to decode, it starts streaming GSMTAP packets. Inspect them with:</p>
+<pre><code>sudo wireshark -k -Y &#x27;gsmtap&#x27; -i lo</code></pre>
+<p>OpenBTS power control (<code>config</code>, <code>devconfig</code> to inspect settings). Lower numbers mean more power:</p>
+<pre><code>power 5 5      # strong
+power 80 80    # weakest</code></pre>
+<p>The strongest settings can burn out the output stage: I never used more than <code>3 3</code> for a few seconds; <code>10 10</code> is fine for longer periods.</p>
+<h2>LTE</h2>
+<p>Cell search and tracking with an RTL-SDR (note the RTL-SDR's upper frequency limit of roughly 1.7–1.8 GHz):</p>
+<pre><code>CellSearch --freq-start 1845e6
+LTE-Tracker -f 954.9e6</code></pre>
+<h2>USRP</h2>
+<p>Find USRP devices, a good first check that the system is configured correctly:</p>
+<pre><code>uhd_find_devices</code></pre>
+<p>Transmit a strictly defined test signal:</p>
+<pre><code>uhd_siggen</code></pre>
+    </div>
+  </div>
+  <nav class="entry-foot" aria-label="More research"><a href="/research/">← All research</a></nav>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <div>
+      <p class="site-footer__name">Slobodan Ninkov</p>
+      <p class="muted">Berlin · EU · Remote</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul class="footer-links">
+        <li><a href="mailto:ninkovslobodan@gmail.com">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/slobodanninkov/" rel="me noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/SNik2013" rel="me noopener">GitHub</a></li>
+        <li><a href="/feed.xml">RSS</a></li>
+        <li><a href="/impressum/" lang="de">Impressum</a></li>
+        <li><a href="/datenschutz/" lang="de">Datenschutz</a></li>
+      </ul>
+    </nav>
+    <p class="site-footer__legal muted">© 2026 Slobodan Ninkov · No cookies, no tracking, no third-party content.</p>
+  </div>
+</footer>
+</body>
+</html>

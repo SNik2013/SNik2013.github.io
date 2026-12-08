@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulation-first validation platform for drone systems · Slobodan Ninkov</title>
+<meta name="description" content="An interactive mission workbench that generates synthetic telemetry under configurable RF and antenna conditions. It replaced 95% of physical flight testing and became a $200K commercial product.">
+<meta name="author" content="Slobodan Ninkov">
+<link rel="canonical" href="https://ninkovslobodan.com/projects/simulation-validation-platform/">
+<meta name="color-scheme" content="light dark">
+<meta property="og:site_name" content="Slobodan Ninkov">
+<meta property="og:title" content="Simulation-first validation platform for drone systems">
+<meta property="og:description" content="An interactive mission workbench that generates synthetic telemetry under configurable RF and antenna conditions. It replaced 95% of physical flight testing and became a $200K commercial product.">
+<meta property="og:url" content="https://ninkovslobodan.com/projects/simulation-validation-platform/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ninkovslobodan.com/assets/img/simulation-validation/developer-testing.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/atom+xml" title="Slobodan Ninkov — Articles" href="/feed.xml">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "Simulation-first validation platform for drone systems",
+  "description": "An interactive mission workbench that generates synthetic telemetry under configurable RF and antenna conditions. It replaced 95% of physical flight testing and became a $200K commercial product.",
+  "creator": {
+    "@type": "Person",
+    "name": "Slobodan Ninkov",
+    "url": "https://ninkovslobodan.com/"
+  },
+  "url": "https://ninkovslobodan.com/projects/simulation-validation-platform/"
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="/" aria-label="Slobodan Ninkov, home">
+      <span class="brand__mark" aria-hidden="true">SN</span>
+      <span class="brand__name">Slobodan Ninkov</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/projects/" aria-current="page">Projects</a></li>
+        <li><a href="/research/">Research</a></li>
+        <li><a href="/articles/">Articles</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="container section">
+  <header class="page-head">
+    <p class="eyebrow"><a href="/projects/">Projects</a><span class="dot" aria-hidden="true">·</span>UTX Technologies · 2012 – 2018</p>
+    <h1>Simulation-first validation platform for drone systems</h1>
+    <p class="lede">An interactive mission workbench that generates synthetic telemetry under configurable RF and antenna conditions. It replaced 95% of physical flight testing and became a $200K commercial product.</p>
+  </header>
+  <div class="entry-grid">
+    <aside class="facts" aria-label="Project facts">
+      <dl>
+        <dt>Role</dt><dd>Product Owner &amp; Senior Software Engineer: designed the workflow, built the tool, drove adoption</dd>
+        <dt>Context</dt><dd>UTX Technologies · 2012 – 2018</dd>
+        <dt>Status</dt><dd>Commercialised</dd>
+        <dt>Disciplines</dt><dd><ul class="chips" aria-label="Disciplines"><li class="chip chip--systems">System Architecture</li><li class="chip chip--architecture">Software Architecture</li><li class="chip chip--product">Product Management</li><li class="chip chip--engineering">Software Engineering</li><li class="chip chip--realtime3d">Unreal Engine &amp; Real-time 3D</li></ul></dd>
+        <dt>Stack</dt><dd>Unity, C#, RF propagation modelling, Synthetic telemetry, Baseline regression testing</dd>
+        <dt>Outcomes</dt><dd><ul class="plain"><li>~95% less physical flight testing</li><li>10x+ faster iteration</li><li>$200K standalone product revenue</li></ul></dd>
+      </dl>
+      <ul class="link-list"><li><a href="/articles/simulation-validation/">Full case study →</a></li><li><a href="/articles/few-lessons-from-failed-startup/">Lessons from commercialising it →</a></li></ul>
+    </aside>
+    <div class="prose">
+      <figure class="hero-figure"><img src="/assets/img/simulation-validation/developer-testing.png" alt="Developer loop: the geolocation component exchanges commands and synthetic telemetry with the interactive mission simulator." loading="lazy" decoding="async"></figure>
+<h2>Problem</h2>
+<p>Validating a drone + sensor system meant real flights. Each iteration waited about ten days for a flight window, failures were multi-factor (mission geometry, RF conditions, antenna orientation, timing) and hard to reproduce, and fixes shipped without fast confidence checks.</p>
+<h2>What I built</h2>
+<p>A map-based <strong>mission workbench</strong>, not a log replayer. Developers set start and target positions, issued the same commands as the real system and received synthetic telemetry generated from position, target geometry, RF propagation assumptions and antenna orientation, with optional noise, latency and drop-outs.</p>
+<p>The same scenarios could be saved and replayed against baselines as regression checks, and periodic field tests became simulator-to-reality calibration instead of the primary debugging method.</p>
+<h2>Architecture decisions</h2>
+<ul><li><strong>Model what drives failures, not everything.</strong> Fidelity went into geometry, RF, orientation and timing; visual polish was deliberately kept low.</li><li><strong>Same interface as hardware.</strong> The component under test could not tell simulator telemetry from the real sensor package, so switching modes needed no code changes.</li><li><strong>Track sim-to-real deltas explicitly</strong> and treat mismatches as calibration work.</li></ul>
+<h2>Result</h2>
+<p>Field tests dropped from about one every ten days to one every two months, iteration went from days to minutes, and regressions fell because validation became continuous and developer-owned. The platform was later sold as a standalone product.</p>
+      <p class="note">Details are generalised to protect proprietary and customer information.</p>
+    </div>
+  </div>
+  <nav class="entry-foot" aria-label="More projects"><a href="/projects/">← All projects</a></nav>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <div>
+      <p class="site-footer__name">Slobodan Ninkov</p>
+      <p class="muted">Berlin · EU · Remote</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul class="footer-links">
+        <li><a href="mailto:ninkovslobodan@gmail.com">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/slobodanninkov/" rel="me noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/SNik2013" rel="me noopener">GitHub</a></li>
+        <li><a href="/feed.xml">RSS</a></li>
+        <li><a href="/impressum/" lang="de">Impressum</a></li>
+        <li><a href="/datenschutz/" lang="de">Datenschutz</a></li>
+      </ul>
+    </nav>
+    <p class="site-footer__legal muted">© 2026 Slobodan Ninkov · No cookies, no tracking, no third-party content.</p>
+  </div>
+</footer>
+</body>
+</html>

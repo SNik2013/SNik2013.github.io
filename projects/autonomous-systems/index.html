@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autonomous Systems: Hunter–Evader co-evolution with reinforcement learning · Slobodan Ninkov</title>
+<meta name="description" content="Reinforcement-learning agents that learn to hunt and to evade by training against each other in alternating rounds, a step toward letting evolution, not hand-tuning, decide which behaviours survive.">
+<meta name="author" content="Slobodan Ninkov">
+<link rel="canonical" href="https://ninkovslobodan.com/projects/autonomous-systems/">
+<meta name="color-scheme" content="light dark">
+<meta property="og:site_name" content="Slobodan Ninkov">
+<meta property="og:title" content="Autonomous Systems: Hunter–Evader co-evolution with reinforcement learning">
+<meta property="og:description" content="Reinforcement-learning agents that learn to hunt and to evade by training against each other in alternating rounds, a step toward letting evolution, not hand-tuning, decide which behaviours survive.">
+<meta property="og:url" content="https://ninkovslobodan.com/projects/autonomous-systems/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/atom+xml" title="Slobodan Ninkov — Articles" href="/feed.xml">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "Autonomous Systems: Hunter–Evader co-evolution with reinforcement learning",
+  "description": "Reinforcement-learning agents that learn to hunt and to evade by training against each other in alternating rounds, a step toward letting evolution, not hand-tuning, decide which behaviours survive.",
+  "creator": {
+    "@type": "Person",
+    "name": "Slobodan Ninkov",
+    "url": "https://ninkovslobodan.com/"
+  },
+  "url": "https://ninkovslobodan.com/projects/autonomous-systems/"
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="/" aria-label="Slobodan Ninkov, home">
+      <span class="brand__mark" aria-hidden="true">SN</span>
+      <span class="brand__name">Slobodan Ninkov</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/projects/" aria-current="page">Projects</a></li>
+        <li><a href="/research/">Research</a></li>
+        <li><a href="/articles/">Articles</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="container section">
+  <header class="page-head">
+    <p class="eyebrow"><a href="/projects/">Projects</a><span class="dot" aria-hidden="true">·</span>Open source · 2026</p>
+    <h1>Autonomous Systems: Hunter–Evader co-evolution with reinforcement learning</h1>
+    <p class="lede">Reinforcement-learning agents that learn to hunt and to evade by training against each other in alternating rounds, a step toward letting evolution, not hand-tuning, decide which behaviours survive.</p>
+  </header>
+  <div class="entry-grid">
+    <aside class="facts" aria-label="Project facts">
+      <dl>
+        <dt>Role</dt><dd>Designer &amp; developer</dd>
+        <dt>Context</dt><dd>Open source · 2026</dd>
+        <dt>Status</dt><dd>Open source, in progress</dd>
+        <dt>Disciplines</dt><dd><ul class="chips" aria-label="Disciplines"><li class="chip chip--engineering">Software Engineering</li><li class="chip chip--systems">System Architecture</li></ul></dd>
+        <dt>Stack</dt><dd>Python, PyTorch (CUDA), Stable-Baselines3, PPO / SAC, TensorBoard</dd>
+        <dt>Outcomes</dt><dd><ul class="plain"><li>Full co-evolution training loop</li><li>Parallel environments, checkpoints and evaluation tooling</li></ul></dd>
+      </dl>
+      <ul class="link-list"><li><a href="https://github.com/SNik2013/AutonomousSystems" rel=noopener>Source on GitHub →</a></li></ul>
+    </aside>
+    <div class="prose">
+      
+<h2>Idea</h2>
+<p>Hand-designing pursuit and evasion behaviour does not scale. Here both sides learn. Reinforcement learning finds out who can survive long enough, and the planned next step adds a genetic definition of hunters and evaders and lets nature sort it out.</p>
+<h2>Co-evolution loop</h2>
+<ol><li>Train <strong>Evader v1</strong> against scripted bot hunters.</li><li>Train <strong>Hunter v1</strong> against Evader v1.</li><li>Train <strong>Evader v2</strong> against Hunter v1 (next enhancement).</li><li>Repeat, so each side keeps facing a stronger opponent.</li></ol>
+<h2>Tooling</h2>
+<ul><li><code>train.py</code> covers training and evaluation for both roles, with PPO by default and SAC as an option, configurable timesteps (1 million by default) and parallel environments.</li><li><code>play.py</code> lets you watch the best model; models are checkpointed and the best one is kept automatically.</li><li>TensorBoard for monitoring, with GPU training on CUDA or a CPU fallback.</li></ul>
+<h2>Why it matters to me</h2>
+<p>This is the autonomy side of my <a href="/research/sim-to-real-validation/">research on physical AI</a>: agents whose behaviour comes from training in simulation, and whose competence has to be measured before anyone trusts them.</p>
+      
+    </div>
+  </div>
+  <nav class="entry-foot" aria-label="More projects"><a href="/projects/">← All projects</a></nav>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <div>
+      <p class="site-footer__name">Slobodan Ninkov</p>
+      <p class="muted">Berlin · EU · Remote</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul class="footer-links">
+        <li><a href="mailto:ninkovslobodan@gmail.com">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/slobodanninkov/" rel="me noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/SNik2013" rel="me noopener">GitHub</a></li>
+        <li><a href="/feed.xml">RSS</a></li>
+        <li><a href="/impressum/" lang="de">Impressum</a></li>
+        <li><a href="/datenschutz/" lang="de">Datenschutz</a></li>
+      </ul>
+    </nav>
+    <p class="site-footer__legal muted">© 2026 Slobodan Ninkov · No cookies, no tracking, no third-party content.</p>
+  </div>
+</footer>
+</body>
+</html>

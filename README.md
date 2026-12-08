@@ -1,6 +1,12 @@
-# Slobodan Ninkov
+# ninkovslobodan.com
 
-I solve technical problems end-to-end — from system design through field deployment.
-20+ years building mission-critical systems: IoT sensor networks, real-time data pipelines, airborne platforms, simulation systems that replaced 95% of physical testing. Two patents. Comfortable with system prototyping, development, and field testing/operations.
-I work best with high autonomy in small teams on real problems.
-Currently pursuing MSc in Cognitive Systems (2026) — focused on simulation and AI-physics integration.
+Personal site of Slobodan Ninkov: Technical Product Manager, software & system architect, engineer, Unreal Engine developer.
+
+Plain static HTML + one CSS file, served by GitHub Pages. No build step, no JavaScript framework, no external fonts, CDNs, analytics or tracking.
+
+- **About:** positioning and experience
+- **Projects:** working systems, prototypes and repositories
+- **Research:** cognitive systems, physical AI and simulation
+- **Articles:** technical expertise and product thinking
+
+Preview locally with `python3 -m http.server 8000`. See [BUILD.md](BUILD.md) for structure, conventions and how to add content.

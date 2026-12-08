@@ -1,34 +1,44 @@
----
-layout: null
----
-<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
-  <channel>
-    {% if site.title %}
-    <title>{{ site.title | xml_escape }}</title>
-    {% endif %}
-    {% if site.rss-description %}
-    <description>{{ site.rss-description | xml_escape }}</description>
-    {% endif %}
-    <link>{{ '/' | absolute_url }}</link>
-    <atom:link href="{{ 'feed.xml' | absolute_url }}" rel="self" type="application/rss+xml" />
-    {% assign excerpt_length = site.excerpt_length | default: 50 %}
-    {% for post in site.posts limit:20 %}
-      <item>
-        <title>{{ post.title | strip_html | xml_escape }}</title>
-        {% if post.author %}
-        <dc:creator><![CDATA[ {{ post.author | xml_escape }} ]]></dc:creator>
-        {% elsif site.author %}
-        <dc:creator><![CDATA[ {{ site.author | xml_escape }} ]]></dc:creator>
-        {% endif %}
-        <description>
-          {% if post.subtitle %}{{ post.subtitle | strip_html | xml_escape }} - {% endif %}
-          {{ post.content | strip_html | xml_escape | truncatewords: excerpt_length }}
-        </description>
-        <pubDate>{{ post.date | date: "%a, %d %b %Y %H:%M:%S %z" }}</pubDate>
-        <link>{{ post.url | absolute_url }}</link>
-        <guid isPermaLink="true">{{ post.url | absolute_url }}</guid>
-      </item>
-    {% endfor %}
-  </channel>
-</rss>
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Slobodan Ninkov — Articles</title>
+  <link href="https://ninkovslobodan.com/feed.xml" rel="self"/>
+  <link href="https://ninkovslobodan.com/"/>
+  <id>https://ninkovslobodan.com/</id>
+  <updated>2026-01-04T00:00:00Z</updated>
+  <author><name>Slobodan Ninkov</name></author>
+  <entry>
+    <title>AI is pushing product management toward a CAD-like workflow</title>
+    <link href="https://ninkovslobodan.com/articles/ai-supported-product-management/"/>
+    <id>https://ninkovslobodan.com/articles/ai-supported-product-management/</id>
+    <updated>2026-01-04T00:00:00Z</updated>
+    <summary>Dual-track product work in the age of AI: fast, AI-heavy discovery loosely coupled to gated, reliable delivery.</summary>
+  </entry>
+  <entry>
+    <title>Simulation-first validation for a hardware-heavy system (95% fewer field tests)</title>
+    <link href="https://ninkovslobodan.com/articles/simulation-validation/"/>
+    <id>https://ninkovslobodan.com/articles/simulation-validation/</id>
+    <updated>2025-12-23T00:00:00Z</updated>
+    <summary>Built an interactive simulator for a drone + sensor system: configurable missions (start/target), RF propagation, antenna orientation, and synthetic telemetry. Cut field tests ~95% for comparable scope and improved iteration speed 10x+.</summary>
+  </entry>
+  <entry>
+    <title>Evolution of an Information System (2005–2012)</title>
+    <link href="https://ninkovslobodan.com/articles/evolution-of-itsystem/"/>
+    <id>https://ninkovslobodan.com/articles/evolution-of-itsystem/</id>
+    <updated>2025-12-07T00:00:00Z</updated>
+    <summary>Seven phases of a real-time transactional system&#x27;s reporting stack, from manual reports to identity-aware self-service analytics, and the trade-offs that never change.</summary>
+  </entry>
+  <entry>
+    <title>Few lessons from a failed startup</title>
+    <link href="https://ninkovslobodan.com/articles/few-lessons-from-failed-startup/"/>
+    <id>https://ninkovslobodan.com/articles/few-lessons-from-failed-startup/</id>
+    <updated>2025-12-07T00:00:00Z</updated>
+    <summary>What building, and closing, a simulation startup taught me about distribution, positioning, regulation and the gap between technical excellence and traction.</summary>
+  </entry>
+  <entry>
+    <title>Field Testing IoT Devices: A Practical Checklist</title>
+    <link href="https://ninkovslobodan.com/articles/iot-fieldtesting/"/>
+    <id>https://ninkovslobodan.com/articles/iot-fieldtesting/</id>
+    <updated>2025-10-12T00:00:00Z</updated>
+    <summary>A practical checklist for IoT field tests, before, during and after, written from the team lead&#x27;s perspective. Most items come from mistakes.</summary>
+  </entry>
+</feed>
