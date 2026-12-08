@@ -1,7 +1,7 @@
 ---
 title: Security-sensitive distributed sensing platform
 short_title: Distributed sensing platform
-summary: Product leadership for a €2M+ AI-assisted sensor network, taken from prototype to multi-territory deployment with a 10-person cross-functional team.
+summary: Product leadership for a €2M+ distributed sensor network, taken from prototype to multi-territory deployment with a 10-person cross-functional team.
 kind: professional
 order: 20
 featured: true
