@@ -1,44 +1,90 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-  <title>Slobodan Ninkov — Articles</title>
+  <title>Slobodan Ninkov — Articles &amp; Ideas</title>
   <link href="https://ninkovslobodan.com/feed.xml" rel="self"/>
   <link href="https://ninkovslobodan.com/"/>
   <id>https://ninkovslobodan.com/</id>
-  <updated>2026-01-04T00:00:00Z</updated>
+  <updated>2026-12-08T00:00:00Z</updated>
   <author><name>Slobodan Ninkov</name></author>
   <entry>
     <title>AI is pushing product management toward a CAD-like workflow</title>
-    <link href="https://ninkovslobodan.com/articles/ai-supported-product-management/"/>
-    <id>https://ninkovslobodan.com/articles/ai-supported-product-management/</id>
+    <link href="https://ninkovslobodan.com/ideas/ai-supported-product-management/"/>
+    <id>https://ninkovslobodan.com/ideas/ai-supported-product-management/</id>
+    <published>2026-01-04T00:00:00Z</published>
     <updated>2026-01-04T00:00:00Z</updated>
-    <summary>Dual-track product work in the age of AI: fast, AI-heavy discovery loosely coupled to gated, reliable delivery.</summary>
+    <category term="Idea"/>
+    <summary>Dual-track product work in the age of AI: fast, AI-heavy discovery loosely coupled to gated, reliable delivery, with explicit integration checkpoints.</summary>
   </entry>
   <entry>
-    <title>Simulation-first validation for a hardware-heavy system (95% fewer field tests)</title>
+    <title>Emotional hijack: recognise, pause, recover</title>
+    <link href="https://ninkovslobodan.com/ideas/emotional-hijack/"/>
+    <id>https://ninkovslobodan.com/ideas/emotional-hijack/</id>
+    <published>2026-01-02T00:00:00Z</published>
+    <updated>2026-01-02T00:00:00Z</updated>
+    <category term="Idea"/>
+    <summary>When emotions and beliefs about how things should be override reason: a three-step protocol for not making it worse.</summary>
+  </entry>
+  <entry>
+    <title>Simulation-first validation for a hardware-heavy system</title>
     <link href="https://ninkovslobodan.com/articles/simulation-validation/"/>
     <id>https://ninkovslobodan.com/articles/simulation-validation/</id>
-    <updated>2025-12-23T00:00:00Z</updated>
-    <summary>Built an interactive simulator for a drone + sensor system: configurable missions (start/target), RF propagation, antenna orientation, and synthetic telemetry. Cut field tests ~95% for comparable scope and improved iteration speed 10x+.</summary>
-  </entry>
-  <entry>
-    <title>Evolution of an Information System (2005–2012)</title>
-    <link href="https://ninkovslobodan.com/articles/evolution-of-itsystem/"/>
-    <id>https://ninkovslobodan.com/articles/evolution-of-itsystem/</id>
-    <updated>2025-12-07T00:00:00Z</updated>
-    <summary>Seven phases of a real-time transactional system&#x27;s reporting stack, from manual reports to identity-aware self-service analytics, and the trade-offs that never change.</summary>
-  </entry>
-  <entry>
-    <title>Few lessons from a failed startup</title>
-    <link href="https://ninkovslobodan.com/articles/few-lessons-from-failed-startup/"/>
-    <id>https://ninkovslobodan.com/articles/few-lessons-from-failed-startup/</id>
-    <updated>2025-12-07T00:00:00Z</updated>
-    <summary>What building, and closing, a simulation startup taught me about distribution, positioning, regulation and the gap between technical excellence and traction.</summary>
+    <published>2025-12-23T00:00:00Z</published>
+    <updated>2026-12-08T00:00:00Z</updated>
+    <category term="Article"/>
+    <summary>How an interactive simulator for a drone + sensor system (configurable missions, RF propagation, antenna orientation and synthetic telemetry) cut field tests from one every ~10 days to one every ~2 months and sped up iteration 10x+.</summary>
   </entry>
   <entry>
     <title>Field Testing IoT Devices: A Practical Checklist</title>
     <link href="https://ninkovslobodan.com/articles/iot-fieldtesting/"/>
     <id>https://ninkovslobodan.com/articles/iot-fieldtesting/</id>
+    <published>2025-10-12T00:00:00Z</published>
     <updated>2025-10-12T00:00:00Z</updated>
+    <category term="Article"/>
     <summary>A practical checklist for IoT field tests, before, during and after, written from the team lead&#x27;s perspective. Most items come from mistakes.</summary>
+  </entry>
+  <entry>
+    <title>Data handling anti-patterns and root causes</title>
+    <link href="https://ninkovslobodan.com/articles/data-handling-anti-patterns/"/>
+    <id>https://ninkovslobodan.com/articles/data-handling-anti-patterns/</id>
+    <published>2025-10-12T00:00:00Z</published>
+    <updated>2025-10-15T00:00:00Z</updated>
+    <category term="Article"/>
+    <summary>Nine recurring failure patterns in device-plus-backend data systems, each with the red flag you will see, the likely cause, the fix and the KPI that tells you it worked.</summary>
+  </entry>
+  <entry>
+    <title>Few lessons from a failed startup</title>
+    <link href="https://ninkovslobodan.com/articles/few-lessons-from-failed-startup/"/>
+    <id>https://ninkovslobodan.com/articles/few-lessons-from-failed-startup/</id>
+    <published>2025-09-08T00:00:00Z</published>
+    <updated>2026-12-08T00:00:00Z</updated>
+    <category term="Article"/>
+    <summary>What building, and closing, a simulation startup taught me about distribution, positioning, regulation and the gap between technical excellence and traction.</summary>
+  </entry>
+  <entry>
+    <title>SDR &amp; cellular signal analysis: lab notes</title>
+    <link href="https://ninkovslobodan.com/articles/sdr-cellular-lab-notes/"/>
+    <id>https://ninkovslobodan.com/articles/sdr-cellular-lab-notes/</id>
+    <published>2021-08-31T00:00:00Z</published>
+    <updated>2021-08-31T00:00:00Z</updated>
+    <category term="Article"/>
+    <summary>Working notes from GSM and LTE experiments on DragonOS R37.1 with RTL-SDR and USRP hardware: gr-gsm, OpenBTS power control, LTE cell search and USRP checks.</summary>
+  </entry>
+  <entry>
+    <title>A real-time-strategy command view for first responders</title>
+    <link href="https://ninkovslobodan.com/ideas/rts-command-view-for-first-responders/"/>
+    <id>https://ninkovslobodan.com/ideas/rts-command-view-for-first-responders/</id>
+    <published>2019-10-19T00:00:00Z</published>
+    <updated>2019-10-19T00:00:00Z</updated>
+    <category term="Idea"/>
+    <summary>What if incident coordinators had the top-down, every-unit-visible view of a strategy game, with AR glasses as the command-and-control channel to the field?</summary>
+  </entry>
+  <entry>
+    <title>Evolution of an Information System (2005–2012)</title>
+    <link href="https://ninkovslobodan.com/articles/evolution-of-itsystem/"/>
+    <id>https://ninkovslobodan.com/articles/evolution-of-itsystem/</id>
+    <published>2015-04-05T00:00:00Z</published>
+    <updated>2025-12-07T00:00:00Z</updated>
+    <category term="Article"/>
+    <summary>Seven phases of a real-time transactional system&#x27;s reporting stack, from manual reports to identity-aware self-service analytics, and the trade-offs that never change.</summary>
   </entry>
 </feed>

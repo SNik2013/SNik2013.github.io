@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proxima Horizon — A Survey Captain's Log · Slobodan Ninkov</title>
+<meta name="description" content="A browser game about surveying the real stars near Earth: generated missions, narrative and art. Progress is saved only in your browser.">
+<link rel="canonical" href="https://ninkovslobodan.com/play/proxima-horizon/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23122' stroke='%2366ccff' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%2366ccff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="stars"></canvas>
+
+<header id="topbar" class="hidden">
+  <div class="tb-left">
+    <span class="tb-ship" id="tb-ship">UES Meridian</span>
+    <span class="tb-sep">·</span>
+    <span class="tb-captain" id="tb-captain">Captain</span>
+    <span class="tb-sep">·</span>
+    <span class="tb-stat" title="Current location">◎ <span id="tb-loc">Sol</span></span>
+  </div>
+  <div class="tb-right">
+    <button class="tb-btn tb-wide" id="btn-map" title="Starmap">✦ Map</button>
+    <button class="tb-btn tb-wide" id="btn-record" title="Survey Record">▤ Record</button>
+    <span class="tb-fuel" id="tb-fuel" title="Fuel remaining, in light years">
+      <span class="tb-fuel-bar"><i id="tb-fuel-fill"></i></span>
+      <span class="tb-fuel-num"><span id="tb-fuel-ly">200</span> ly</span>
+    </span>
+    <span class="tb-stat" title="Stardate">SD <span id="tb-stardate">2163.1</span></span>
+    <span class="tb-stat" title="Survey score">★ <span id="tb-score">0</span></span>
+    <span class="tb-stat tb-data" title="Research data">▤ <span id="tb-data">0</span></span>
+    <span class="tb-stat tb-art" title="Artifacts">◆ <span id="tb-art">0</span></span>
+    <button class="tb-btn" id="btn-sound" title="Toggle sound">🔊</button>
+    <button class="tb-btn" id="btn-help" title="How to play">?</button>
+    <button class="tb-btn tb-danger" id="btn-new" title="Start a new campaign (erases save)">⟲</button>
+  </div>
+</header>
+
+<main id="app">
+
+  <!-- ============ TITLE ============ -->
+  <section id="screen-title" class="screen">
+    <div class="title-wrap">
+      <div class="title-planet" id="title-planet"></div>
+      <h1 class="game-title">PROXIMA&nbsp;HORIZON</h1>
+      <p class="game-subtitle">A survey captain's log · United Earth, 2163</p>
+      <p class="game-blurb">
+        The Alkaev drive has opened the neighbourhood. Twenty stars, a hundred unknown
+        worlds, and one survey cruiser — yours. Read the stories the planets tell,
+        pick the right away team, and bring them home.
+      </p>
+      <div class="title-form">
+        <label>Captain <input id="in-captain" maxlength="24" placeholder="e.g. A. Reynes"></label>
+        <label>Ship <input id="in-ship" maxlength="24" placeholder="e.g. UES Meridian"></label>
+      </div>
+      <div class="title-actions">
+        <button class="btn btn-primary" id="btn-begin">Begin the Survey</button>
+        <button class="btn hidden" id="btn-continue">Continue — SD <span id="continue-sd"></span></button>
+        <button class="btn btn-ghost" id="btn-howto">How to Play</button>
+      </div>
+      <p class="title-foot">A duty-officer away-team sim · all progress is saved locally</p>
+    </div>
+  </section>
+
+  <!-- ============ HUB (current system) ============ -->
+  <section id="screen-hub" class="screen hidden">
+    <div class="hub-head">
+      <h2 id="hub-title">Sol system</h2>
+      <button class="btn btn-primary" id="btn-open-map">✦ Starmap</button>
+    </div>
+    <div id="hub-system-info" class="hub-sysinfo"></div>
+    <div id="planets" class="planets"></div>
+    <div class="hub-head">
+      <h2>Mission Opportunities</h2>
+      <p class="hub-hint" id="offers-hint"></p>
+    </div>
+    <div id="offers" class="offers"></div>
+    <div class="hub-head">
+      <h2>Crew Manifest <span class="crew-count" id="crew-count"></span></h2>
+      <p class="hub-hint">Click an officer for their service record. Injured officers recover only as missions are completed — never in transit.</p>
+    </div>
+    <div id="roster" class="roster"></div>
+  </section>
+
+  <!-- ============ STARMAP ============ -->
+  <section id="screen-map" class="screen hidden">
+    <div class="map-layout">
+      <div class="map-main">
+        <canvas id="map-canvas"></canvas>
+        <div class="map-controls">
+          <button class="tb-btn" id="map-zoom-in" title="Zoom in">+</button>
+          <button class="tb-btn" id="map-zoom-out" title="Zoom out">−</button>
+          <button class="tb-btn" id="map-reset" title="Reset view">⌂</button>
+          <button class="tb-btn tb-wide" id="btn-map-back" title="Back to system view">◈ System</button>
+        </div>
+        <div class="map-legend">
+          <span><i class="lg-dot" style="background:#ffd76b"></i>G</span>
+          <span><i class="lg-dot" style="background:#ffb347"></i>K</span>
+          <span><i class="lg-dot" style="background:#ff6b4a"></i>M</span>
+          <span><i class="lg-dot" style="background:#fff4c2"></i>F</span>
+          <span><i class="lg-dot" style="background:#cfe4ff"></i>A</span>
+          <span><i class="lg-dot" style="background:#e8f4ff"></i>D</span>
+          <span class="lg-sep"></span>
+          <span><i class="lg-ring lg-ring-msn"></i>opportunities</span>
+          <span><i class="lg-ring lg-ring-unsurv"></i>survey incomplete</span>
+          <span><i class="lg-ring lg-ring-done"></i>exhausted</span>
+          <span class="lg-dim">50 ly ring = survey boundary; missions lie inside it · lines drop to the galactic plane · dim = uncharted or out of fuel range</span>
+        </div>
+      </div>
+      <aside class="map-side" id="map-side"></aside>
+    </div>
+  </section>
+
+  <!-- ============ BRIEFING ============ -->
+  <section id="screen-briefing" class="screen hidden">
+    <div class="briefing-wrap" id="briefing-wrap"></div>
+  </section>
+
+  <!-- ============ TEAM SELECT ============ -->
+  <section id="screen-team" class="screen hidden">
+    <div class="team-layout">
+      <div class="team-main">
+        <h2 id="team-title">Assemble Away Team</h2>
+        <p class="hub-hint" id="team-advisory"></p>
+        <div id="team-roster" class="roster"></div>
+      </div>
+      <aside class="team-side">
+        <h3>Away Team <span id="team-slots"></span></h3>
+        <div id="team-members" class="team-members"></div>
+        <h3>Team Coverage</h3>
+        <div id="team-skills" class="team-skills"></div>
+        <p class="team-note">Coverage = best officer + support from the rest. Situational trait bonuses apply during the mission.</p>
+        <button class="btn btn-primary btn-launch" id="btn-launch" disabled>Launch Mission</button>
+        <button class="btn btn-ghost" id="btn-team-back">Back to Briefing</button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ MISSION ============ -->
+  <section id="screen-mission" class="screen hidden">
+    <div class="mission-layout">
+      <aside class="mission-side">
+        <div id="mission-planet" class="mission-planet"></div>
+        <div id="mission-team" class="mission-team"></div>
+        <div class="mission-log-wrap">
+          <h3>Mission Log</h3>
+          <div id="mission-log" class="mission-log"></div>
+        </div>
+        <button class="btn btn-danger btn-abandon" id="btn-abandon">Emergency Beam-Out</button>
+      </aside>
+      <section class="mission-main">
+        <div id="event-card" class="event-card"></div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ============ DEBRIEF ============ -->
+  <section id="screen-debrief" class="screen hidden">
+    <div id="debrief-wrap" class="debrief-wrap"></div>
+  </section>
+
+  <!-- ============ EXPEDITION REPORT (terminal) ============ -->
+  <section id="screen-report" class="screen hidden">
+    <div id="report-wrap" class="debrief-wrap"></div>
+  </section>
+
+  <!-- ============ SURVEY RECORD ============ -->
+  <section id="screen-record" class="screen hidden">
+    <div class="hub-head">
+      <h2>Survey Record</h2>
+      <button class="btn btn-ghost" id="btn-record-back">◈ Back</button>
+    </div>
+    <p class="hub-hint" id="record-hint"></p>
+
+    <div class="hub-head"><h2>Threads</h2></div>
+    <div id="record-threads" class="rec-threads"></div>
+
+    <div class="hub-head">
+      <h2>Findings</h2>
+      <p class="hub-hint">Select two findings that belong to the same story, then file the connection. Filing costs 1 research data whether or not you are right.</p>
+    </div>
+    <div id="record-findings" class="rec-findings"></div>
+    <div class="rec-filebar">
+      <span id="record-selection" class="rec-selection">Nothing selected.</span>
+      <button class="btn btn-primary" id="btn-file-link" disabled>File Connection</button>
+    </div>
+
+    <div class="hub-head"><h2>Missions Flown <span class="crew-count" id="record-count"></span></h2></div>
+    <div id="record-log" class="rec-log"></div>
+  </section>
+
+</main>
+
+<div id="modal-backdrop" class="hidden"><div id="modal"></div></div>
+
+<!-- Survey Record: outcome-art overlay -->
+<div id="art-overlay" class="hidden">
+  <div id="art-frame">
+    <img id="art-image" alt="">
+    <i class="art-brackets"></i>
+    <i class="art-scan"></i>
+    <div id="art-plate-title"></div>
+    <div id="art-plate-meta"></div>
+    <button id="btn-art-close" title="Close (Esc)">✕</button>
+  </div>
+</div>
+<div id="toast-wrap"></div>
+
+<script src="js/data.js"></script>
+<script src="js/missions.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+<div class="site-links" style="position:fixed;left:10px;bottom:8px;z-index:1000;font:12px/1.4 system-ui,sans-serif;color:#bbb;background:rgba(0,0,0,.6);padding:4px 10px;border-radius:6px"><a style="color:#ddd" href="/projects/proxima-horizon/">About this project</a> · <a style="color:#ddd" href="/">ninkovslobodan.com</a> · <a style="color:#ddd" href="/impressum/" lang="de">Impressum</a> · <a style="color:#ddd" href="/datenschutz/" lang="de">Datenschutz</a></div>
+</body>
+</html>

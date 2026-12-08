@@ -4,97 +4,90 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KnowledgeForge: local, privacy-first knowledge base pipeline · Slobodan Ninkov</title>
-<meta name="description" content="An open-source pipeline that turns a folder of documents into a structured knowledge base with a local LLM: concept and relationship extraction, semantic de-duplication, graph exports and Q&amp;A. No cloud APIs.">
+<meta name="description" content="An open-source pipeline that turns a folder of documents into a structured knowledge base with a local LLM, with concept and relationship extraction, semantic de-duplication, graph exports and Q&amp;A. No cloud APIs.">
 <meta name="author" content="Slobodan Ninkov">
 <link rel="canonical" href="https://ninkovslobodan.com/projects/knowledgeforge/">
 <meta name="color-scheme" content="light dark">
 <meta property="og:site_name" content="Slobodan Ninkov">
 <meta property="og:title" content="KnowledgeForge: local, privacy-first knowledge base pipeline">
-<meta property="og:description" content="An open-source pipeline that turns a folder of documents into a structured knowledge base with a local LLM: concept and relationship extraction, semantic de-duplication, graph exports and Q&amp;A. No cloud APIs.">
+<meta property="og:description" content="An open-source pipeline that turns a folder of documents into a structured knowledge base with a local LLM, with concept and relationship extraction, semantic de-duplication, graph exports and Q&amp;A. No cloud APIs.">
 <meta property="og:url" content="https://ninkovslobodan.com/projects/knowledgeforge/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="alternate" type="application/atom+xml" title="Slobodan Ninkov — Articles" href="/feed.xml">
+<link rel="alternate" type="application/atom+xml" title="Slobodan Ninkov — Articles &amp; Ideas" href="/feed.xml">
 <link rel="stylesheet" href="/assets/css/site.css">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "CreativeWork",
-  "name": "KnowledgeForge: local, privacy-first knowledge base pipeline",
-  "description": "An open-source pipeline that turns a folder of documents into a structured knowledge base with a local LLM: concept and relationship extraction, semantic de-duplication, graph exports and Q&A. No cloud APIs.",
-  "creator": {
-    "@type": "Person",
-    "name": "Slobodan Ninkov",
-    "url": "https://ninkovslobodan.com/"
-  },
-  "url": "https://ninkovslobodan.com/projects/knowledgeforge/"
-}
-</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "CreativeWork",
+ "name": "KnowledgeForge: local, privacy-first knowledge base pipeline",
+ "description": "An open-source pipeline that turns a folder of documents into a structured knowledge base with a local LLM, with concept and relationship extraction, semantic de-duplication, graph exports and Q&A. No cloud APIs.",
+ "url": "https://ninkovslobodan.com/projects/knowledgeforge/",
+ "creator": {
+  "@type": "Person",
+  "name": "Slobodan Ninkov",
+  "url": "https://ninkovslobodan.com/"
+ }
+}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
-  <div class="container site-header__inner">
+  <div class="wrap site-header__inner">
     <a class="brand" href="/" aria-label="Slobodan Ninkov, home">
       <span class="brand__mark" aria-hidden="true">SN</span>
       <span class="brand__name">Slobodan Ninkov</span>
     </a>
-    <nav class="site-nav" aria-label="Main">
-      <ul>
-        <li><a href="/about/">About</a></li>
-        <li><a href="/projects/" aria-current="page">Projects</a></li>
-        <li><a href="/research/">Research</a></li>
-        <li><a href="/articles/">Articles</a></li>
-      </ul>
-    </nav>
+    <nav class="site-nav" aria-label="Main"><ul><li><a href="/projects/" aria-current="page">Projects</a></li><li><a href="/articles/">Articles</a></li><li><a href="/ideas/">Ideas</a></li><li><a href="/about/">About</a></li></ul></nav>
   </div>
 </header>
-
 <main id="main">
-<article class="container section">
-  <header class="page-head">
+<article class="entry entry--project">
+  <header class="entry-head wrap">
     <p class="eyebrow"><a href="/projects/">Projects</a><span class="dot" aria-hidden="true">·</span>Open source · 2026</p>
     <h1>KnowledgeForge: local, privacy-first knowledge base pipeline</h1>
-    <p class="lede">An open-source pipeline that turns a folder of documents into a structured knowledge base with a local LLM: concept and relationship extraction, semantic de-duplication, graph exports and Q&amp;A. No cloud APIs.</p>
+    <p class="lede">An open-source pipeline that turns a folder of documents into a structured knowledge base with a local LLM, with concept and relationship extraction, semantic de-duplication, graph exports and Q&amp;A. No cloud APIs.</p>
+    
   </header>
-  <div class="entry-grid">
+  <div class="wrap"></div>
+  <div class="entry-grid wrap">
     <aside class="facts" aria-label="Project facts">
-      <dl>
-        <dt>Role</dt><dd>Designer &amp; developer</dd>
-        <dt>Context</dt><dd>Open source · 2026</dd>
-        <dt>Status</dt><dd>Open source, early prototype</dd>
-        <dt>Disciplines</dt><dd><ul class="chips" aria-label="Disciplines"><li class="chip chip--engineering">Software Engineering</li><li class="chip chip--architecture">Software Architecture</li></ul></dd>
-        <dt>Stack</dt><dd>Python, LM Studio (local LLM), Ollama embeddings (mxbai-embed-large), OpenSearch, SKOS / OWL, GraphML</dd>
-        <dt>Outcomes</dt><dd><ul class="plain"><li>Runs fully offline: no API keys, no usage costs</li><li>Exports to Protégé, yEd, Gephi and Cytoscape</li></ul></dd>
-      </dl>
-      <ul class="link-list"><li><a href="https://github.com/SNik2013/KnowledgeForge" rel=noopener>Source on GitHub →</a></li></ul>
+      <dl><dt>My role</dt><dd>Designer &amp; developer</dd><dt>Context</dt><dd>Open source</dd><dt>Period</dt><dd>2026</dd><dt>Status</dt><dd><span class="status status--prototype">Prototype</span></dd><dt>Stack</dt><dd>Python, LM Studio (local LLM), Ollama embeddings (mxbai-embed-large), OpenSearch, SKOS / OWL, GraphML</dd><dt>Outcomes</dt><dd><ul class="plain"><li>Runs fully offline: no API keys, no usage costs</li><li>Exports to Protégé, yEd, Gephi and Cytoscape</li></ul></dd><dt>Topics</dt><dd><ul class="chips" aria-label="Topics"><li><a class="chip" href="/topics/ai/">AI</a></li><li><a class="chip" href="/topics/data/">Data</a></li></ul></dd></dl>
+      <ul class="link-list"><li><a href="https://github.com/SNik2013/KnowledgeForge" rel="noopener">Source on GitHub ↗</a></li></ul>
     </aside>
     <div class="prose">
-      
-<h2>Why</h2>
+<h2 id="why">Why</h2>
 <p>Most RAG tooling assumes you are happy to send your documents to a hosted model. For confidential material that is a non-starter. KnowledgeForge keeps the entire pipeline on your own machine: PDF, TXT and Markdown in, structured knowledge out.</p>
-<h2>Pipeline</h2>
+<h2 id="pipeline">Pipeline</h2>
 <p>The data flows through numbered, resumable stages, and each script's name says which stage it reads and writes:</p>
 <ol><li><strong>Chunk:</strong> split raw documents into overlapping chunks.</li><li><strong>Extract:</strong> a local LLM served by LM Studio pulls concepts and relationships out of every chunk.</li><li><strong>Normalise:</strong> merge duplicates by name.</li><li><strong>De-duplicate semantically:</strong> embeddings from Ollama merge concepts above a configurable similarity threshold (0.88–0.95), followed by a verification step.</li><li><strong>Export and query:</strong> SKOS (<code>.ttl</code>/<code>.owl</code>) for Protégé, GraphML for yEd and Gephi, CSV for Cytoscape, plus optional OpenSearch import for vector search and an interactive Q&amp;A mode.</li></ol>
-<h2>Design choices</h2>
+<h2 id="design-choices">Design choices</h2>
 <ul><li><strong>Local-first by default.</strong> Tested with a 31B-parameter open model on a single 24 GB GPU (RTX 3090).</li><li><strong>Stage-per-script pipeline.</strong> Each stage writes to its own folder, so long runs can resume and any stage can be swapped or re-run in isolation.</li><li><strong>Standard outputs.</strong> Results open in established ontology and graph tools instead of a bespoke viewer.</li></ul>
-      
+
+
     </div>
   </div>
-  <nav class="entry-foot" aria-label="More projects"><a href="/projects/">← All projects</a></nav>
 </article>
+<section class="related wrap" aria-labelledby="related">
+  <h2 id="related" class="section-title">Related</h2>
+  <ul class="rows rows--compact"><li class="row">
+  <p class="eyebrow"><span class="type type--idea">Idea</span></p>
+  <h3 class="row__title"><a href="/ideas/cognitive-systems/">Cognitive systems for mission-critical decisions</a></h3>
+  <p class="row__summary">A long-standing interest, and the reason I enrolled in an MSc in Cognitive Systems: adaptive decision systems and cognitive architectures for autonomy where AI mistakes have real consequences.</p>
+  <div class="row__foot"><span class="status status--exploring">Exploring</span></div>
+</li></ul>
+</section>
+<nav class="wrap entry-foot" aria-label="More projects"><a href="/projects/">← All projects</a></nav>
 </main>
-
 <footer class="site-footer">
-  <div class="container site-footer__inner">
-    <div>
+  <div class="wrap site-footer__inner">
+    <div class="site-footer__id">
       <p class="site-footer__name">Slobodan Ninkov</p>
-      <p class="muted">Berlin · EU · Remote</p>
+      <p class="muted">Projects, articles and ideas on building complex technical systems. Based in Berlin.</p>
     </div>
     <nav aria-label="Footer">
       <ul class="footer-links">
-        <li><a href="mailto:ninkovslobodan@gmail.com">Email</a></li>
+        <li><a href="mailto:ninkovslobodan@gmail.com">Contact</a></li>
         <li><a href="https://www.linkedin.com/in/slobodanninkov/" rel="me noopener">LinkedIn</a></li>
         <li><a href="https://github.com/SNik2013" rel="me noopener">GitHub</a></li>
         <li><a href="/feed.xml">RSS</a></li>
@@ -102,7 +95,7 @@
         <li><a href="/datenschutz/" lang="de">Datenschutz</a></li>
       </ul>
     </nav>
-    <p class="site-footer__legal muted">© 2026 Slobodan Ninkov · No cookies, no tracking, no third-party content.</p>
+    <p class="site-footer__legal muted">© 2026 Slobodan Ninkov · No cookies, no analytics, no third-party content.</p>
   </div>
 </footer>
 </body>

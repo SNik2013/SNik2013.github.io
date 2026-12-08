@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulation as a validation instrument for physical AI · Slobodan Ninkov</title>
+<meta name="description" content="Hypothesis: for systems that act in the physical world, the bottleneck is the feedback loop, not the algorithm, so simulation should be the daily development tool and field tests the calibration step.">
+<meta name="author" content="Slobodan Ninkov">
+<link rel="canonical" href="https://ninkovslobodan.com/ideas/sim-to-real-validation/">
+<meta name="color-scheme" content="light dark">
+<meta property="og:site_name" content="Slobodan Ninkov">
+<meta property="og:title" content="Simulation as a validation instrument for physical AI">
+<meta property="og:description" content="Hypothesis: for systems that act in the physical world, the bottleneck is the feedback loop, not the algorithm, so simulation should be the daily development tool and field tests the calibration step.">
+<meta property="og:url" content="https://ninkovslobodan.com/ideas/sim-to-real-validation/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/atom+xml" title="Slobodan Ninkov — Articles &amp; Ideas" href="/feed.xml">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "CreativeWork",
+ "name": "Simulation as a validation instrument for physical AI",
+ "description": "Hypothesis: for systems that act in the physical world, the bottleneck is the feedback loop, not the algorithm, so simulation should be the daily development tool and field tests the calibration step.",
+ "url": "https://ninkovslobodan.com/ideas/sim-to-real-validation/",
+ "author": {
+  "@type": "Person",
+  "name": "Slobodan Ninkov",
+  "url": "https://ninkovslobodan.com/"
+ }
+}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="/" aria-label="Slobodan Ninkov, home">
+      <span class="brand__mark" aria-hidden="true">SN</span>
+      <span class="brand__name">Slobodan Ninkov</span>
+    </a>
+    <nav class="site-nav" aria-label="Main"><ul><li><a href="/projects/">Projects</a></li><li><a href="/articles/">Articles</a></li><li><a href="/ideas/" aria-current="page">Ideas</a></li><li><a href="/about/">About</a></li></ul></nav>
+  </div>
+</header>
+<main id="main">
+<article class="entry entry--idea">
+  <header class="entry-head entry-head--narrow wrap">
+    <p class="eyebrow"><a href="/ideas/">Ideas</a></p>
+    <h1>Simulation as a validation instrument for physical AI</h1>
+    <p class="lede">Hypothesis: for systems that act in the physical world, the bottleneck is the feedback loop, not the algorithm, so simulation should be the daily development tool and field tests the calibration step.</p>
+    <p class="meta">Slobodan Ninkov</p>
+    <p class="entry-status">Status: <span class="status status--exploring">Exploring</span></p>
+  </header>
+  <div class="wrap">
+    <div class="prose prose--reading">
+<h2 id="core-idea">Core idea</h2>
+<p>For hardware-heavy and physical-AI systems the bottleneck is rarely the algorithm. It is the feedback loop. If inputs are coupled to the physical world and cannot be controlled, iteration collapses into waiting.</p>
+<h2 id="what-is-already-supported-by-evidence">What is already supported by evidence</h2>
+<p>A simulator that modelled only the failure-driving factors (geometry, RF propagation, antenna orientation, timing) was enough to reproduce months of field bugs within days and to cut field tests from one every ~10 days to one every ~2 months. Details are in the <a href="/articles/simulation-validation/">case study</a>. That was one system, in one domain; the general claim is still a hypothesis.</p>
+<h2 id="open-questions">Open questions</h2>
+<ul><li>How to <strong>quantify</strong> simulator fidelity in terms of decisions, not pixels: when is "real enough" actually enough?</li><li>How synthetic data and simulated scenarios should be <strong>weighted against field evidence</strong> when an autonomous system is evaluated.</li><li>How to keep a simulator from becoming a product of its own: scoping, ownership and maintenance economics.</li></ul>
+<h2 id="next-experiment">Next experiment</h2>
+<p>Use the <a href="/projects/autonomous-systems/">hunter–evader agents</a> as a testbed: perturb the simulator (sensor noise, latency, dynamics) and measure how much each change moves the learned behaviour.</p>
+
+<div class="entry-topics"><ul class="chips" aria-label="Topics"><li><a class="chip" href="/topics/simulation/">Simulation</a></li><li><a class="chip" href="/topics/ai/">AI</a></li></ul></div>
+    </div>
+  </div>
+</article>
+<section class="related wrap" aria-labelledby="related">
+  <h2 id="related" class="section-title">Related</h2>
+  <ul class="rows rows--compact"><li class="row">
+  <p class="eyebrow"><span class="type type--project">Project</span><span class="dot" aria-hidden="true">·</span>2012 – 2018</p>
+  <h3 class="row__title"><a href="/projects/simulation-validation-platform/">Simulation-first validation platform for drone systems</a></h3>
+  <p class="row__summary">An interactive mission workbench that generates synthetic telemetry under configurable RF and antenna conditions. It moved most validation off the airfield and was later sold as a $200K standalone product.</p>
+  <div class="row__foot"><span class="status status--released">Released</span></div>
+</li><li class="row">
+  <p class="eyebrow"><span class="type type--article">Article</span><span class="dot" aria-hidden="true">·</span><time datetime="2025-12-23">23 Dec 2025</time><span class="dot" aria-hidden="true">·</span>7 min read</p>
+  <h3 class="row__title"><a href="/articles/simulation-validation/">Simulation-first validation for a hardware-heavy system</a></h3>
+  <p class="row__summary">How an interactive simulator for a drone + sensor system (configurable missions, RF propagation, antenna orientation and synthetic telemetry) cut field tests from one every ~10 days to one every ~2 months and sped up iteration 10x+.</p>
+  
+</li><li class="row">
+  <p class="eyebrow"><span class="type type--project">Project</span><span class="dot" aria-hidden="true">·</span>2026</p>
+  <h3 class="row__title"><a href="/projects/autonomous-systems/">Autonomous Systems: hunter–evader co-evolution with reinforcement learning</a></h3>
+  <p class="row__summary">Reinforcement-learning agents that learn to hunt and to evade by training against each other in alternating rounds, a step toward letting evolution, not hand-tuning, decide which behaviours survive.</p>
+  <div class="row__foot"><span class="status status--in-development">In development</span></div>
+</li></ul>
+</section>
+<nav class="wrap entry-foot" aria-label="More"><a href="/ideas/">← All ideas</a></nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div class="site-footer__id">
+      <p class="site-footer__name">Slobodan Ninkov</p>
+      <p class="muted">Projects, articles and ideas on building complex technical systems. Based in Berlin.</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul class="footer-links">
+        <li><a href="mailto:ninkovslobodan@gmail.com">Contact</a></li>
+        <li><a href="https://www.linkedin.com/in/slobodanninkov/" rel="me noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/SNik2013" rel="me noopener">GitHub</a></li>
+        <li><a href="/feed.xml">RSS</a></li>
+        <li><a href="/impressum/" lang="de">Impressum</a></li>
+        <li><a href="/datenschutz/" lang="de">Datenschutz</a></li>
+      </ul>
+    </nav>
+    <p class="site-footer__legal muted">© 2026 Slobodan Ninkov · No cookies, no analytics, no third-party content.</p>
+  </div>
+</footer>
+</body>
+</html>

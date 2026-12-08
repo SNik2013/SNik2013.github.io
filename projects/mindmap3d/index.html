@@ -16,86 +16,71 @@
 <meta property="og:image" content="https://ninkovslobodan.com/assets/img/projects/mindmap3d/screenshot.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="alternate" type="application/atom+xml" title="Slobodan Ninkov — Articles" href="/feed.xml">
+<link rel="alternate" type="application/atom+xml" title="Slobodan Ninkov — Articles &amp; Ideas" href="/feed.xml">
 <link rel="stylesheet" href="/assets/css/site.css">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "CreativeWork",
-  "name": "mindmap3d: layered 3D diagram editor",
-  "description": "draw.io, but with depth: stack 2D diagram layers, connect nodes within and across layers, and orbit the result in 3D. About 3,500 lines of Rust with no 3D engine.",
-  "creator": {
-    "@type": "Person",
-    "name": "Slobodan Ninkov",
-    "url": "https://ninkovslobodan.com/"
-  },
-  "url": "https://ninkovslobodan.com/projects/mindmap3d/"
-}
-</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "CreativeWork",
+ "name": "mindmap3d: layered 3D diagram editor",
+ "description": "draw.io, but with depth: stack 2D diagram layers, connect nodes within and across layers, and orbit the result in 3D. About 3,500 lines of Rust with no 3D engine.",
+ "url": "https://ninkovslobodan.com/projects/mindmap3d/",
+ "creator": {
+  "@type": "Person",
+  "name": "Slobodan Ninkov",
+  "url": "https://ninkovslobodan.com/"
+ }
+}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
-  <div class="container site-header__inner">
+  <div class="wrap site-header__inner">
     <a class="brand" href="/" aria-label="Slobodan Ninkov, home">
       <span class="brand__mark" aria-hidden="true">SN</span>
       <span class="brand__name">Slobodan Ninkov</span>
     </a>
-    <nav class="site-nav" aria-label="Main">
-      <ul>
-        <li><a href="/about/">About</a></li>
-        <li><a href="/projects/" aria-current="page">Projects</a></li>
-        <li><a href="/research/">Research</a></li>
-        <li><a href="/articles/">Articles</a></li>
-      </ul>
-    </nav>
+    <nav class="site-nav" aria-label="Main"><ul><li><a href="/projects/" aria-current="page">Projects</a></li><li><a href="/articles/">Articles</a></li><li><a href="/ideas/">Ideas</a></li><li><a href="/about/">About</a></li></ul></nav>
   </div>
 </header>
-
 <main id="main">
-<article class="container section">
-  <header class="page-head">
+<article class="entry entry--project">
+  <header class="entry-head wrap">
     <p class="eyebrow"><a href="/projects/">Projects</a><span class="dot" aria-hidden="true">·</span>Open source · 2026</p>
     <h1>mindmap3d: layered 3D diagram editor</h1>
     <p class="lede">draw.io, but with depth: stack 2D diagram layers, connect nodes within and across layers, and orbit the result in 3D. About 3,500 lines of Rust with no 3D engine.</p>
+    
   </header>
-  <div class="entry-grid">
+  <div class="wrap"><figure class="entry-hero"><img src="/assets/img/projects/mindmap3d/screenshot.png" alt="mindmap3d editor: layers panel, 3D viewport with stacked diagram layers, and properties panel." decoding="async"></figure></div>
+  <div class="entry-grid wrap">
     <aside class="facts" aria-label="Project facts">
-      <dl>
-        <dt>Role</dt><dd>Designer &amp; developer</dd>
-        <dt>Context</dt><dd>Open source · 2026</dd>
-        <dt>Status</dt><dd>Open source</dd>
-        <dt>Disciplines</dt><dd><ul class="chips" aria-label="Disciplines"><li class="chip chip--engineering">Software Engineering</li><li class="chip chip--architecture">Software Architecture</li><li class="chip chip--realtime3d">Unreal Engine &amp; Real-time 3D</li></ul></dd>
-        <dt>Stack</dt><dd>Rust, egui, OpenGL / wgpu, glam, JSON</dd>
-        <dt>Outcomes</dt><dd><ul class="plain"><li>~3,500 lines of Rust, 20 unit tests</li><li>Runs on Windows, Linux (incl. WSL2) and macOS</li></ul></dd>
-      </dl>
-      <ul class="link-list"><li><a href="https://github.com/SNik2013/mindmap3d" rel=noopener>Source on GitHub →</a></li></ul>
+      <dl><dt>My role</dt><dd>Designer &amp; developer</dd><dt>Context</dt><dd>Open source</dd><dt>Period</dt><dd>2026</dd><dt>Stack</dt><dd>Rust, egui, OpenGL / wgpu, glam, JSON</dd><dt>Outcomes</dt><dd><ul class="plain"><li>~3,500 lines of Rust, 20 unit tests</li><li>Runs on Windows, Linux (incl. WSL2) and macOS</li></ul></dd><dt>Topics</dt><dd><ul class="chips" aria-label="Topics"><li><a class="chip" href="/topics/realtime3d/">Real-time 3D</a></li><li><a class="chip" href="/topics/sensing/">Sensing &amp; RF</a></li></ul></dd></dl>
+      <ul class="link-list"><li><a href="https://github.com/SNik2013/mindmap3d" rel="noopener">Source on GitHub ↗</a></li></ul>
     </aside>
     <div class="prose">
-      <figure class="hero-figure"><img src="/assets/img/projects/mindmap3d/screenshot.png" alt="mindmap3d editor: layers panel, 3D viewport with stacked diagram layers, and properties panel." loading="lazy" decoding="async"></figure>
-<h2>Why</h2>
+<h2 id="why">Why</h2>
 <p>I needed to model how data points in <strong>sensor-fusion models</strong> depend on each other. Flat diagrams turn into spaghetti once dependencies cross subsystems. Putting each subsystem on its own layer and drawing the cross-layer links in 3D makes the structure readable: a crystal lattice of your dependencies.</p>
-<h2>What it does</h2>
+<h2 id="what-it-does">What it does</h2>
 <ul><li>Unlimited stacked layers with spacing, offset, colour, lock and visibility, switchable with keys 1–9.</li><li>Double-click to add a node, Shift+drag to connect, box and multi-select, snap to grid, undo/redo.</li><li>Cross-layer connections drawn as colour-gradient bonds.</li><li><strong>Dependency highlighting:</strong> select a node to see everything upstream and downstream, optionally limited by depth.</li><li>Unreal-style fly navigation (WASD + Q/E) as well as orbit.</li><li>Plain JSON files, so diagrams can be versioned and generated.</li></ul>
 <figure><img src="/assets/img/projects/mindmap3d/highlight.png" alt="Dependency highlighting along a Kalman filter chain across layers." loading="lazy" decoding="async"><figcaption>Dependency highlighting along a Kalman filter chain.</figcaption></figure>
-<h2>How it works</h2>
+<h2 id="how-it-works">How it works</h2>
 <p>There is deliberately no 3D engine. Projection is done in software with a first-person/orbit camera, and the scene is drawn with egui's 2D painter using a painter's algorithm (planes, then edges, then nodes, far to near). Picking happens in screen space, undo works through per-frame document snapshots, and dependency walks are breadth-first searches. The renderer uses OpenGL by default, with wgpu as an option.</p>
-      
+
+
     </div>
   </div>
-  <nav class="entry-foot" aria-label="More projects"><a href="/projects/">← All projects</a></nav>
 </article>
-</main>
 
+<nav class="wrap entry-foot" aria-label="More projects"><a href="/projects/">← All projects</a></nav>
+</main>
 <footer class="site-footer">
-  <div class="container site-footer__inner">
-    <div>
+  <div class="wrap site-footer__inner">
+    <div class="site-footer__id">
       <p class="site-footer__name">Slobodan Ninkov</p>
-      <p class="muted">Berlin · EU · Remote</p>
+      <p class="muted">Projects, articles and ideas on building complex technical systems. Based in Berlin.</p>
     </div>
     <nav aria-label="Footer">
       <ul class="footer-links">
-        <li><a href="mailto:ninkovslobodan@gmail.com">Email</a></li>
+        <li><a href="mailto:ninkovslobodan@gmail.com">Contact</a></li>
         <li><a href="https://www.linkedin.com/in/slobodanninkov/" rel="me noopener">LinkedIn</a></li>
         <li><a href="https://github.com/SNik2013" rel="me noopener">GitHub</a></li>
         <li><a href="/feed.xml">RSS</a></li>
@@ -103,7 +88,7 @@
         <li><a href="/datenschutz/" lang="de">Datenschutz</a></li>
       </ul>
     </nav>
-    <p class="site-footer__legal muted">© 2026 Slobodan Ninkov · No cookies, no tracking, no third-party content.</p>
+    <p class="site-footer__legal muted">© 2026 Slobodan Ninkov · No cookies, no analytics, no third-party content.</p>
   </div>
 </footer>
 </body>

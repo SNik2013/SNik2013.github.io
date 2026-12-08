@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI is pushing product management toward a CAD-like workflow · Slobodan Ninkov</title>
+<meta name="description" content="Dual-track product work in the age of AI: fast, AI-heavy discovery loosely coupled to gated, reliable delivery, with explicit integration checkpoints.">
+<meta name="author" content="Slobodan Ninkov">
+<link rel="canonical" href="https://ninkovslobodan.com/ideas/ai-supported-product-management/">
+<meta name="color-scheme" content="light dark">
+<meta property="og:site_name" content="Slobodan Ninkov">
+<meta property="og:title" content="AI is pushing product management toward a CAD-like workflow">
+<meta property="og:description" content="Dual-track product work in the age of AI: fast, AI-heavy discovery loosely coupled to gated, reliable delivery, with explicit integration checkpoints.">
+<meta property="og:url" content="https://ninkovslobodan.com/ideas/ai-supported-product-management/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/atom+xml" title="Slobodan Ninkov — Articles &amp; Ideas" href="/feed.xml">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "CreativeWork",
+ "name": "AI is pushing product management toward a CAD-like workflow",
+ "description": "Dual-track product work in the age of AI: fast, AI-heavy discovery loosely coupled to gated, reliable delivery, with explicit integration checkpoints.",
+ "url": "https://ninkovslobodan.com/ideas/ai-supported-product-management/",
+ "author": {
+  "@type": "Person",
+  "name": "Slobodan Ninkov",
+  "url": "https://ninkovslobodan.com/"
+ },
+ "datePublished": "2026-01-04"
+}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="/" aria-label="Slobodan Ninkov, home">
+      <span class="brand__mark" aria-hidden="true">SN</span>
+      <span class="brand__name">Slobodan Ninkov</span>
+    </a>
+    <nav class="site-nav" aria-label="Main"><ul><li><a href="/projects/">Projects</a></li><li><a href="/articles/">Articles</a></li><li><a href="/ideas/" aria-current="page">Ideas</a></li><li><a href="/about/">About</a></li></ul></nav>
+  </div>
+</header>
+<main id="main">
+<article class="entry entry--idea">
+  <header class="entry-head entry-head--narrow wrap">
+    <p class="eyebrow"><a href="/ideas/">Ideas</a></p>
+    <h1>AI is pushing product management toward a CAD-like workflow</h1>
+    <p class="lede">Dual-track product work in the age of AI: fast, AI-heavy discovery loosely coupled to gated, reliable delivery, with explicit integration checkpoints.</p>
+    <p class="meta">Slobodan Ninkov<span class="dot" aria-hidden="true">·</span><time datetime="2026-01-04">4 January 2026</time></p>
+    <p class="entry-status">Status: <span class="status status--exploring">Exploring</span></p>
+  </header>
+  <div class="wrap">
+    <div class="prose prose--reading">
+<h2 id="core-idea">Core idea</h2>
+<p>AI is pushing product work toward a more model-driven, simulation-heavy, CAD-like workflow. Dual-track is becoming the norm:</p>
+<ul><li><strong>Discovery:</strong> fast, AI-heavy prototyping, simulation and evaluation. Ideas become working prototypes in hours, so the cost of exploring a wrong direction drops dramatically.</li><li><strong>Delivery:</strong> gated engineering, reliability, safety, cost and performance work, and controlled rollout. None of this got easier; some of it got harder, because prototypes now look finished long before they are.</li></ul>
+<p>The two tracks should be <strong>loosely coupled with explicit integration checkpoints</strong>: data (what the prototype was trained or evaluated on), security (what it touches), and latency and cost (what it will do at production scale).</p>
+<h2 id="counterarguments">Counterarguments</h2>
+<p>The failure mode to avoid is letting a convincing discovery prototype skip those gates because it already "works". The opposite failure is equally real: forcing discovery through delivery-grade process and losing the speed that makes AI prototyping valuable in the first place.</p>
+<h2 id="evidence-so-far">Evidence so far</h2>
+<p>Three personal data points on how fast discovery has become: the <a href="/projects/rf-power-analyzer/">RF power analyzer</a> (two hours instead of weeks), <a href="/projects/mostly-harmless-commander/">Mostly Harmless Commander</a> (a playable game without hand-written code) and <a href="/projects/proxima-horizon/">Proxima Horizon</a> (a content-heavy game generated under direction). None of them has been through a delivery track, which is exactly the point.</p>
+<h2 id="next-experiment">Next experiment</h2>
+<p>Take one AI-built prototype through explicit data, security and cost checkpoints, and record how much of it survives.</p>
+
+<div class="entry-topics"><ul class="chips" aria-label="Topics"><li><a class="chip" href="/topics/product/">Product</a></li><li><a class="chip" href="/topics/ai/">AI</a></li></ul></div>
+    </div>
+  </div>
+</article>
+<section class="related wrap" aria-labelledby="related">
+  <h2 id="related" class="section-title">Related</h2>
+  <ul class="rows rows--compact"><li class="row">
+  <p class="eyebrow"><span class="type type--project">Project</span><span class="dot" aria-hidden="true">·</span>2026</p>
+  <h3 class="row__title"><a href="/projects/mostly-harmless-commander/">Mostly Harmless Commander: browser space shooter</a></h3>
+  <p class="row__summary">A playable 3D space shooter built in two hours with Claude Code and Three.js, without hand-editing a line of HTML or JavaScript. An experiment in agentic development speed.</p>
+  <div class="row__foot"><span class="status status--playable">Playable</span></div>
+</li><li class="row">
+  <p class="eyebrow"><span class="type type--project">Project</span><span class="dot" aria-hidden="true">·</span>2025</p>
+  <h3 class="row__title"><a href="/projects/rf-power-analyzer/">RF power analyzer, built with AI code generation</a></h3>
+  <p class="row__summary">A working RF power analysis tool written in two hours with an LLM, in a language I barely knew. Before LLMs, an estimated four to eight weeks of sprints.</p>
+  <div class="row__foot"><span class="status status--experiment">Experiment</span></div>
+</li><li class="row">
+  <p class="eyebrow"><span class="type type--project">Project</span></p>
+  <h3 class="row__title"><a href="/projects/proxima-horizon/">Proxima Horizon: a generative space-survey game</a></h3>
+  <p class="row__summary">A browser game about surveying the real star systems around Earth. Code, narrative, missions and 282 illustrations were generated with AI tools under my direction.</p>
+  <div class="row__foot"><span class="status status--playable">Playable</span></div>
+</li></ul>
+</section>
+<nav class="wrap entry-foot" aria-label="More"><a href="/ideas/">← All ideas</a></nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div class="site-footer__id">
+      <p class="site-footer__name">Slobodan Ninkov</p>
+      <p class="muted">Projects, articles and ideas on building complex technical systems. Based in Berlin.</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul class="footer-links">
+        <li><a href="mailto:ninkovslobodan@gmail.com">Contact</a></li>
+        <li><a href="https://www.linkedin.com/in/slobodanninkov/" rel="me noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/SNik2013" rel="me noopener">GitHub</a></li>
+        <li><a href="/feed.xml">RSS</a></li>
+        <li><a href="/impressum/" lang="de">Impressum</a></li>
+        <li><a href="/datenschutz/" lang="de">Datenschutz</a></li>
+      </ul>
+    </nav>
+    <p class="site-footer__legal muted">© 2026 Slobodan Ninkov · No cookies, no analytics, no third-party content.</p>
+  </div>
+</footer>
+</body>
+</html>

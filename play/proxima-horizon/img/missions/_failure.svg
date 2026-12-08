@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#160b0e"/>
+      <stop offset="0.55" stop-color="#261016"/>
+      <stop offset="1" stop-color="#3d1712"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.42" r="0.55">
+      <stop offset="0" stop-color="#ff6b4a" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#ff6b4a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <g fill="#ffd9c2">
+    <circle cx="70" cy="60" r="1.5" opacity="0.7"/><circle cx="170" cy="110" r="1" opacity="0.5"/>
+    <circle cx="260" cy="45" r="1.3" opacity="0.6"/><circle cx="350" cy="95" r="0.9" opacity="0.45"/>
+    <circle cx="470" cy="40" r="1.4" opacity="0.65"/><circle cx="560" cy="100" r="1" opacity="0.5"/>
+    <circle cx="660" cy="55" r="1.5" opacity="0.7"/><circle cx="740" cy="130" r="1.1" opacity="0.55"/>
+    <circle cx="120" cy="190" r="0.9" opacity="0.4"/><circle cx="640" cy="185" r="1" opacity="0.45"/>
+  </g>
+  <ellipse cx="400" cy="190" rx="230" ry="150" fill="url(#glow)"/>
+  <g transform="translate(400,185)">
+    <circle r="52" fill="none" stroke="#ff8a6b" stroke-width="2.5" opacity="0.85"/>
+    <path d="M-18 -28 L4 8 L-8 8 L16 36" fill="none" stroke="#ffb347" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-52 18 A52 52 0 0 0 40 32" fill="none" stroke="#ff8a6b" stroke-width="1.4" opacity="0.5"/>
+  </g>
+  <text x="400" y="330" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="26" letter-spacing="6" fill="#f5d7d0">MISSION FAILED</text>
+  <text x="400" y="362" text-anchor="middle" font-family="Consolas, monospace" font-size="13" letter-spacing="2" fill="#8f6a63">— placeholder art · replace with this mission's failure image —</text>
+</svg>

@@ -15,85 +15,83 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="alternate" type="application/atom+xml" title="Slobodan Ninkov — Articles" href="/feed.xml">
+<link rel="alternate" type="application/atom+xml" title="Slobodan Ninkov — Articles &amp; Ideas" href="/feed.xml">
 <link rel="stylesheet" href="/assets/css/site.css">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "CreativeWork",
-  "name": "CognitiveLab: 13 cognitive tests for iPad",
-  "description": "A native SwiftUI iPad app implementing 13 classic cognitive-psychology tests (working memory, spatial memory, processing speed, updating and long-term memory), built alongside my MSc in Cognitive Systems.",
-  "creator": {
-    "@type": "Person",
-    "name": "Slobodan Ninkov",
-    "url": "https://ninkovslobodan.com/"
-  },
-  "url": "https://ninkovslobodan.com/projects/cognitive-lab/"
-}
-</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "CreativeWork",
+ "name": "CognitiveLab: 13 cognitive tests for iPad",
+ "description": "A native SwiftUI iPad app implementing 13 classic cognitive-psychology tests (working memory, spatial memory, processing speed, updating and long-term memory), built alongside my MSc in Cognitive Systems.",
+ "url": "https://ninkovslobodan.com/projects/cognitive-lab/",
+ "creator": {
+  "@type": "Person",
+  "name": "Slobodan Ninkov",
+  "url": "https://ninkovslobodan.com/"
+ }
+}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
-  <div class="container site-header__inner">
+  <div class="wrap site-header__inner">
     <a class="brand" href="/" aria-label="Slobodan Ninkov, home">
       <span class="brand__mark" aria-hidden="true">SN</span>
       <span class="brand__name">Slobodan Ninkov</span>
     </a>
-    <nav class="site-nav" aria-label="Main">
-      <ul>
-        <li><a href="/about/">About</a></li>
-        <li><a href="/projects/" aria-current="page">Projects</a></li>
-        <li><a href="/research/">Research</a></li>
-        <li><a href="/articles/">Articles</a></li>
-      </ul>
-    </nav>
+    <nav class="site-nav" aria-label="Main"><ul><li><a href="/projects/" aria-current="page">Projects</a></li><li><a href="/articles/">Articles</a></li><li><a href="/ideas/">Ideas</a></li><li><a href="/about/">About</a></li></ul></nav>
   </div>
 </header>
-
 <main id="main">
-<article class="container section">
-  <header class="page-head">
-    <p class="eyebrow"><a href="/projects/">Projects</a><span class="dot" aria-hidden="true">·</span>MSc project</p>
+<article class="entry entry--project">
+  <header class="entry-head wrap">
+    <p class="eyebrow"><a href="/projects/">Projects</a><span class="dot" aria-hidden="true">·</span>MSc side project, open source</p>
     <h1>CognitiveLab: 13 cognitive tests for iPad</h1>
     <p class="lede">A native SwiftUI iPad app implementing 13 classic cognitive-psychology tests (working memory, spatial memory, processing speed, updating and long-term memory), built alongside my MSc in Cognitive Systems.</p>
+    
   </header>
-  <div class="entry-grid">
+  <div class="wrap"></div>
+  <div class="entry-grid wrap">
     <aside class="facts" aria-label="Project facts">
-      <dl>
-        <dt>Role</dt><dd>Designer &amp; developer</dd>
-        <dt>Context</dt><dd>MSc project</dd>
-        <dt>Status</dt><dd>Open source</dd>
-        <dt>Disciplines</dt><dd><ul class="chips" aria-label="Disciplines"><li class="chip chip--engineering">Software Engineering</li><li class="chip chip--product">Product Management</li></ul></dd>
-        <dt>Stack</dt><dd>Swift, SwiftUI, iPadOS 16+</dd>
-        <dt>Outcomes</dt><dd><ul class="plain"><li>13 standardised tests in one app</li><li>Native iPad and web versions of the same battery</li></ul></dd>
-      </dl>
-      <ul class="link-list"><li><a href="https://github.com/SNik2013/CognitiveLabiPad" rel=noopener>Source on GitHub →</a></li><li><a href="/research/cognitive-systems/">Research: cognitive systems →</a></li></ul>
+      <dl><dt>My role</dt><dd>Designer &amp; developer</dd><dt>Context</dt><dd>MSc side project, open source</dd><dt>Stack</dt><dd>Swift, SwiftUI, iPadOS 16+</dd><dt>Outcomes</dt><dd><ul class="plain"><li>13 standardised tests in one app</li><li>Native iPad and web versions of the same battery</li></ul></dd><dt>Topics</dt><dd><ul class="chips" aria-label="Topics"><li><a class="chip" href="/topics/cognitive/">Cognitive</a></li><li><a class="chip" href="/topics/ai/">AI</a></li></ul></dd></dl>
+      <ul class="link-list"><li><a href="https://github.com/SNik2013/CognitiveLabiPad" rel="noopener">Source on GitHub ↗</a></li></ul>
     </aside>
     <div class="prose">
-      
-<h2>Why</h2>
+<h2 id="why">Why</h2>
 <p>Cognitive tests are usually scattered across lab software, papers and paper forms. CognitiveLab puts a standard battery in one touch-first app, so the tests can be run consistently and anywhere, and so I can study the memory and attention limits that matter when people supervise automated systems.</p>
-<h2>The test battery</h2>
-<table><thead><tr><th scope="col">#</th><th scope="col">Test</th><th scope="col">Measures</th></tr></thead><tbody><tr><td>1</td><td>Digit Span</td><td>Working memory</td></tr><tr><td>2</td><td>Corsi Block-Tapping</td><td>Spatial memory</td></tr><tr><td>3</td><td>Brown–Peterson Task</td><td>Forgetting curve</td></tr><tr><td>4</td><td>Sternberg Item-Recognition</td><td>Item recognition</td></tr><tr><td>5</td><td>Letter–Number Sequencing</td><td>Sequencing</td></tr><tr><td>6</td><td>Serial Reversal Tasks</td><td>Executive function</td></tr><tr><td>7</td><td>PASAT</td><td>Processing speed</td></tr><tr><td>8</td><td>Operation Span</td><td>Complex span</td></tr><tr><td>9</td><td>Reading Span</td><td>Complex span</td></tr><tr><td>10</td><td>Counting Span</td><td>Complex span</td></tr><tr><td>11</td><td>Visuospatial Reordering</td><td>Spatial memory</td></tr><tr><td>12</td><td>N-Back</td><td>Updating</td></tr><tr><td>13</td><td>Recognition Memory</td><td>Long-term memory</td></tr></tbody></table>
-<h2>Build</h2>
+<h2 id="the-test-battery">The test battery</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">#</th><th scope="col">Test</th><th scope="col">Measures</th></tr></thead><tbody><tr><td>1</td><td>Digit Span</td><td>Working memory</td></tr><tr><td>2</td><td>Corsi Block-Tapping</td><td>Spatial memory</td></tr><tr><td>3</td><td>Brown–Peterson Task</td><td>Forgetting curve</td></tr><tr><td>4</td><td>Sternberg Item-Recognition</td><td>Item recognition</td></tr><tr><td>5</td><td>Letter–Number Sequencing</td><td>Sequencing</td></tr><tr><td>6</td><td>Serial Reversal Tasks</td><td>Executive function</td></tr><tr><td>7</td><td>PASAT</td><td>Processing speed</td></tr><tr><td>8</td><td>Operation Span</td><td>Complex span</td></tr><tr><td>9</td><td>Reading Span</td><td>Complex span</td></tr><tr><td>10</td><td>Counting Span</td><td>Complex span</td></tr><tr><td>11</td><td>Visuospatial Reordering</td><td>Spatial memory</td></tr><tr><td>12</td><td>N-Back</td><td>Updating</td></tr><tr><td>13</td><td>Recognition Memory</td><td>Long-term memory</td></tr></tbody></table></div>
+<h2 id="build">Build</h2>
 <p>A native SwiftUI app (iPadOS 16+, Swift 5.7+) organised into models, shared components and one module per test, mirroring a web version of the same 13 tests.</p>
-      
+
+
     </div>
   </div>
-  <nav class="entry-foot" aria-label="More projects"><a href="/projects/">← All projects</a></nav>
 </article>
+<section class="related wrap" aria-labelledby="related">
+  <h2 id="related" class="section-title">Related</h2>
+  <ul class="rows rows--compact"><li class="row">
+  <p class="eyebrow"><span class="type type--idea">Idea</span></p>
+  <h3 class="row__title"><a href="/ideas/cognitive-systems/">Cognitive systems for mission-critical decisions</a></h3>
+  <p class="row__summary">A long-standing interest, and the reason I enrolled in an MSc in Cognitive Systems: adaptive decision systems and cognitive architectures for autonomy where AI mistakes have real consequences.</p>
+  <div class="row__foot"><span class="status status--exploring">Exploring</span></div>
+</li><li class="row">
+  <p class="eyebrow"><span class="type type--idea">Idea</span><span class="dot" aria-hidden="true">·</span><time datetime="2026-01-02">2 Jan 2026</time></p>
+  <h3 class="row__title"><a href="/ideas/emotional-hijack/">Emotional hijack: recognise, pause, recover</a></h3>
+  <p class="row__summary">When emotions and beliefs about how things should be override reason: a three-step protocol for not making it worse.</p>
+  <div class="row__foot"><span class="status status--open">Open</span></div>
+</li></ul>
+</section>
+<nav class="wrap entry-foot" aria-label="More projects"><a href="/projects/">← All projects</a></nav>
 </main>
-
 <footer class="site-footer">
-  <div class="container site-footer__inner">
-    <div>
+  <div class="wrap site-footer__inner">
+    <div class="site-footer__id">
       <p class="site-footer__name">Slobodan Ninkov</p>
-      <p class="muted">Berlin · EU · Remote</p>
+      <p class="muted">Projects, articles and ideas on building complex technical systems. Based in Berlin.</p>
     </div>
     <nav aria-label="Footer">
       <ul class="footer-links">
-        <li><a href="mailto:ninkovslobodan@gmail.com">Email</a></li>
+        <li><a href="mailto:ninkovslobodan@gmail.com">Contact</a></li>
         <li><a href="https://www.linkedin.com/in/slobodanninkov/" rel="me noopener">LinkedIn</a></li>
         <li><a href="https://github.com/SNik2013" rel="me noopener">GitHub</a></li>
         <li><a href="/feed.xml">RSS</a></li>
@@ -101,7 +99,7 @@
         <li><a href="/datenschutz/" lang="de">Datenschutz</a></li>
       </ul>
     </nav>
-    <p class="site-footer__legal muted">© 2026 Slobodan Ninkov · No cookies, no tracking, no third-party content.</p>
+    <p class="site-footer__legal muted">© 2026 Slobodan Ninkov · No cookies, no analytics, no third-party content.</p>
   </div>
 </footer>
 </body>

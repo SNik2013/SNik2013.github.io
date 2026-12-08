@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data handling anti-patterns and root causes · Slobodan Ninkov</title>
+<meta name="description" content="Nine recurring failure patterns in device-plus-backend data systems, each with the red flag you will see, the likely cause, the fix and the KPI that tells you it worked.">
+<meta name="author" content="Slobodan Ninkov">
+<link rel="canonical" href="https://ninkovslobodan.com/articles/data-handling-anti-patterns/">
+<meta name="color-scheme" content="light dark">
+<meta property="og:site_name" content="Slobodan Ninkov">
+<meta property="og:title" content="Data handling anti-patterns and root causes">
+<meta property="og:description" content="Nine recurring failure patterns in device-plus-backend data systems, each with the red flag you will see, the likely cause, the fix and the KPI that tells you it worked.">
+<meta property="og:url" content="https://ninkovslobodan.com/articles/data-handling-anti-patterns/">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/atom+xml" title="Slobodan Ninkov — Articles &amp; Ideas" href="/feed.xml">
+<link rel="stylesheet" href="/assets/css/site.css">
+<meta property="article:published_time" content="2025-10-12">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Data handling anti-patterns and root causes",
+ "description": "Nine recurring failure patterns in device-plus-backend data systems, each with the red flag you will see, the likely cause, the fix and the KPI that tells you it worked.",
+ "url": "https://ninkovslobodan.com/articles/data-handling-anti-patterns/",
+ "author": {
+  "@type": "Person",
+  "name": "Slobodan Ninkov",
+  "url": "https://ninkovslobodan.com/"
+ },
+ "datePublished": "2025-10-12",
+ "dateModified": "2025-10-15"
+}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="/" aria-label="Slobodan Ninkov, home">
+      <span class="brand__mark" aria-hidden="true">SN</span>
+      <span class="brand__name">Slobodan Ninkov</span>
+    </a>
+    <nav class="site-nav" aria-label="Main"><ul><li><a href="/projects/">Projects</a></li><li><a href="/articles/" aria-current="page">Articles</a></li><li><a href="/ideas/">Ideas</a></li><li><a href="/about/">About</a></li></ul></nav>
+  </div>
+</header>
+<main id="main">
+<article class="entry entry--article">
+  <header class="entry-head entry-head--narrow wrap">
+    <p class="eyebrow"><a href="/articles/">Articles</a></p>
+    <h1>Data handling anti-patterns and root causes</h1>
+    <p class="lede">Nine recurring failure patterns in device-plus-backend data systems, each with the red flag you will see, the likely cause, the fix and the KPI that tells you it worked.</p>
+    <p class="meta">Slobodan Ninkov<span class="dot" aria-hidden="true">·</span><time datetime="2025-10-12">12 October 2025</time><span class="dot" aria-hidden="true">·</span>updated <time datetime="2025-10-15">15 October 2025</time><span class="dot" aria-hidden="true">·</span>3 min read</p>
+    
+  </header>
+  <div class="wrap">
+    <div class="prose prose--reading">
+<p>A field guide to problems I keep meeting in systems where devices stream data into a backend that also serves users. For each pattern: the <strong>red flag</strong> you notice first, the <strong>likely cause</strong>, the <strong>action</strong> that fixes it, and the <strong>KPI</strong> that tells you whether the fix worked.</p>
+<h2 id="1-synchronous-paths">1) Synchronous paths</h2>
+<ul><li><strong>Red flag:</strong> UI actions freeze &gt;3s.</li><li><strong>Likely cause:</strong> Heavy compute in HTTP request/response; unrealistic perf testing on empty data.</li><li><strong>Action:</strong> Push non-trivial work to queues/streams; small validations only, guarded by strict timeouts + circuit breakers.</li><li><strong>KPI:</strong> p95/p99 latency per endpoint; queue age; error budget burn.</li></ul>
+<h2 id="2-workload-isolation">2) Workload isolation</h2>
+<ul><li><strong>Red flag:</strong> User clicks stall ingestion; GUI becomes unresponsive under sensor spikes.</li><li><strong>Likely cause:</strong> Shared workers/ASGs for frontend and ingestion.</li><li><strong>Action:</strong> Separate pools, autoscaling, and queues for user traffic vs. device pipelines; isolate head-of-line risk.</li><li><strong>KPI:</strong> Separate SLOs; saturation per pool; backlog depth.</li></ul>
+<h2 id="3-caching-for-responsiveness">3) Caching for responsiveness</h2>
+<ul><li><strong>Red flag:</strong> Repeated timeouts on read-heavy screens.</li><li><strong>Likely cause:</strong> Recomputing hot aggregates on every request.</li><li><strong>Action:</strong> In-memory/distributed cache (Redis/Memcached) with clear TTLs, invalidation, backfill, and stampede protection.</li><li><strong>KPI:</strong> Cache hit rate; origin QPS; p95 end-to-end.</li></ul>
+<h2 id="4-command-vs-telemetry-vs-data">4) Command vs. telemetry vs. data</h2>
+<ul><li><strong>Red flag:</strong> Devices “fixed” only by power-cycling or shelling in.</li><li><strong>Likely cause:</strong> One channel for everything; no ACK/QoS/retry semantics.</li><li><strong>Action:</strong> Separate command/control, telemetry, and data channels; device shadow/state sync; explicit reliability.</li><li><strong>KPI:</strong> Command success rate; time-to-recover; shadow drift rate.</li></ul>
+<h2 id="5-data-serialization">5) Data serialization</h2>
+<ul><li><strong>Red flag:</strong> Bandwidth ceilings hit; partial or delayed payloads.</li><li><strong>Likely cause:</strong> Verbose text formats used on constrained links.</li><li><strong>Action:</strong> Use compact binary (ProtoBuf/FlatBuffers/CBOR) on device/internal links; reserve JSON for public APIs.</li><li><strong>KPI:</strong> Bytes/event; CPU/parse cost; link utilization.</li></ul>
+<h2 id="6-network-stack-reuse">6) Network stack reuse</h2>
+<ul><li><strong>Red flag:</strong> Random crashes every 1–12 hours; ghost disconnects.</li><li><strong>Likely cause:</strong> DIY TCP listeners treating streams like a message bus.</li><li><strong>Action:</strong> Use proven brokers/gateways (MQTT/NATS/Kafka/CoAP servers); extend via plugins/handlers.</li><li><strong>KPI:</strong> Broker uptime; reconnect rate; duplicate/partial msg rate.</li></ul>
+<h2 id="7-operational-vs-analytical-separation">7) Operational vs. analytical separation</h2>
+<ul><li><strong>Red flag:</strong> Live app slows or times out during analytics jobs.</li><li><strong>Likely cause:</strong> One database for OLTP and OLAP.</li><li><strong>Action:</strong> Keep transactional/time-series stores separate; stream/replicate into OLAP lakes/warehouses.</li><li><strong>KPI:</strong> OLTP p95 under analytics load; replication lag; query slot utilization.</li></ul>
+<h2 id="8-failure-capture-forensics">8) Failure capture &amp; forensics</h2>
+<ul><li><strong>Red flag:</strong> “We don’t know why it failed.”</li><li><strong>Likely cause:</strong> Invalid/unparseable events dropped on the floor.</li><li><strong>Action:</strong> DLQs with full payload + error metadata; rate-limit; protect sensitive data; trace IDs end-to-end.</li><li><strong>KPI:</strong> DLQ volume; mean time to explain (MTTX); % issues closed with root cause.</li></ul>
+<h2 id="9-reuse-without-coupling">9) Reuse without coupling</h2>
+<ul><li><strong>Red flag:</strong> Endless debates on “the right pattern,” refactors ripple across services.</li><li><strong>Likely cause:</strong> Over-shared and modified libraries without versioned contracts.</li><li><strong>Action:</strong> Versioned APIs/schemas; keep services independently deployable; minimize shared runtime code.</li><li><strong>KPI:</strong> Independent deploy rate; breakage per release; contract test pass rate.</li></ul>
+
+<div class="entry-topics"><ul class="chips" aria-label="Topics"><li><a class="chip" href="/topics/data/">Data</a></li><li><a class="chip" href="/topics/sensing/">Sensing &amp; RF</a></li></ul></div>
+    </div>
+  </div>
+</article>
+<section class="related wrap" aria-labelledby="related">
+  <h2 id="related" class="section-title">Related</h2>
+  <ul class="rows rows--compact"><li class="row">
+  <p class="eyebrow"><span class="type type--project">Project</span><span class="dot" aria-hidden="true">·</span>2019 – present</p>
+  <h3 class="row__title"><a href="/projects/distributed-sensing-platform/">Security-sensitive distributed sensing platform</a></h3>
+  <p class="row__summary">Product leadership for a €2M+ AI-assisted sensor network, taken from prototype to multi-territory deployment with a 10-person cross-functional team.</p>
+  <div class="row__foot"><span class="status status--in-production">In production</span></div>
+</li><li class="row">
+  <p class="eyebrow"><span class="type type--article">Article</span><span class="dot" aria-hidden="true">·</span><time datetime="2015-04-05">5 Apr 2015</time><span class="dot" aria-hidden="true">·</span>4 min read</p>
+  <h3 class="row__title"><a href="/articles/evolution-of-itsystem/">Evolution of an Information System (2005–2012)</a></h3>
+  <p class="row__summary">Seven phases of a real-time transactional system&#x27;s reporting stack, from manual reports to identity-aware self-service analytics, and the trade-offs that never change.</p>
+  
+</li><li class="row">
+  <p class="eyebrow"><span class="type type--project">Project</span><span class="dot" aria-hidden="true">·</span>2005 – 2012</p>
+  <h3 class="row__title"><a href="/projects/lottery-transaction-platform/">National lottery transaction &amp; data platform</a></h3>
+  <p class="row__summary">Architecture of high-throughput systems handling €50M+ annual volume and 1M+ daily events, with real-time ETL, fraud detection and a data warehouse that cut custom report development by 95%.</p>
+  <div class="row__foot"><span class="status status--completed">Completed</span></div>
+</li></ul>
+</section>
+<nav class="wrap entry-foot" aria-label="More"><a href="/articles/">← All articles</a></nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div class="site-footer__id">
+      <p class="site-footer__name">Slobodan Ninkov</p>
+      <p class="muted">Projects, articles and ideas on building complex technical systems. Based in Berlin.</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul class="footer-links">
+        <li><a href="mailto:ninkovslobodan@gmail.com">Contact</a></li>
+        <li><a href="https://www.linkedin.com/in/slobodanninkov/" rel="me noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/SNik2013" rel="me noopener">GitHub</a></li>
+        <li><a href="/feed.xml">RSS</a></li>
+        <li><a href="/impressum/" lang="de">Impressum</a></li>
+        <li><a href="/datenschutz/" lang="de">Datenschutz</a></li>
+      </ul>
+    </nav>
+    <p class="site-footer__legal muted">© 2026 Slobodan Ninkov · No cookies, no analytics, no third-party content.</p>
+  </div>
+</footer>
+</body>
+</html>

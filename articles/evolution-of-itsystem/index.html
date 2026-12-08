@@ -15,111 +15,120 @@
 <meta property="og:type" content="article">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="alternate" type="application/atom+xml" title="Slobodan Ninkov — Articles" href="/feed.xml">
+<link rel="alternate" type="application/atom+xml" title="Slobodan Ninkov — Articles &amp; Ideas" href="/feed.xml">
 <link rel="stylesheet" href="/assets/css/site.css">
-<meta property="article:published_time" content="2025-12-07">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": "Evolution of an Information System (2005–2012)",
-  "description": "Seven phases of a real-time transactional system's reporting stack, from manual reports to identity-aware self-service analytics, and the trade-offs that never change.",
-  "datePublished": "2025-12-07",
-  "author": {
-    "@type": "Person",
-    "name": "Slobodan Ninkov",
-    "url": "https://ninkovslobodan.com/"
-  },
-  "mainEntityOfPage": "https://ninkovslobodan.com/articles/evolution-of-itsystem/"
-}
-</script>
+<meta property="article:published_time" content="2015-04-05">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Evolution of an Information System (2005–2012)",
+ "description": "Seven phases of a real-time transactional system's reporting stack, from manual reports to identity-aware self-service analytics, and the trade-offs that never change.",
+ "url": "https://ninkovslobodan.com/articles/evolution-of-itsystem/",
+ "author": {
+  "@type": "Person",
+  "name": "Slobodan Ninkov",
+  "url": "https://ninkovslobodan.com/"
+ },
+ "datePublished": "2015-04-05",
+ "dateModified": "2025-12-07"
+}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
-  <div class="container site-header__inner">
+  <div class="wrap site-header__inner">
     <a class="brand" href="/" aria-label="Slobodan Ninkov, home">
       <span class="brand__mark" aria-hidden="true">SN</span>
       <span class="brand__name">Slobodan Ninkov</span>
     </a>
-    <nav class="site-nav" aria-label="Main">
-      <ul>
-        <li><a href="/about/">About</a></li>
-        <li><a href="/projects/">Projects</a></li>
-        <li><a href="/research/">Research</a></li>
-        <li><a href="/articles/" aria-current="page">Articles</a></li>
-      </ul>
-    </nav>
+    <nav class="site-nav" aria-label="Main"><ul><li><a href="/projects/">Projects</a></li><li><a href="/articles/" aria-current="page">Articles</a></li><li><a href="/ideas/">Ideas</a></li><li><a href="/about/">About</a></li></ul></nav>
   </div>
 </header>
-
 <main id="main">
-<article class="container section">
-  <header class="page-head page-head--narrow">
-    <p class="eyebrow"><a href="/articles/">Articles</a><span class="dot" aria-hidden="true">·</span>Architecture</p>
+<article class="entry entry--article">
+  <header class="entry-head entry-head--narrow wrap">
+    <p class="eyebrow"><a href="/articles/">Articles</a></p>
     <h1>Evolution of an Information System (2005–2012)</h1>
+    <p class="lede">Seven phases of a real-time transactional system&#x27;s reporting stack, from manual reports to identity-aware self-service analytics, and the trade-offs that never change.</p>
+    <p class="meta">Slobodan Ninkov<span class="dot" aria-hidden="true">·</span><time datetime="2015-04-05">5 April 2015</time><span class="dot" aria-hidden="true">·</span>updated <time datetime="2025-12-07">7 December 2025</time><span class="dot" aria-hidden="true">·</span>4 min read</p>
     
-    <p class="meta">Slobodan Ninkov<span class="dot" aria-hidden="true">·</span><time datetime="2025-12-07">7 December 2025</time><span class="dot" aria-hidden="true">·</span>4 min read</p>
   </header>
-  <div class="prose">
+  <div class="wrap">
+    <div class="prose prose--reading">
 <p>This short essay reflects on how a large, real-time transactional system evolved its reporting and analytics stack between 2005 and 2012, based on my work at the State Lottery of Serbia.</p>
 <p>While the technologies have changed significantly since then, the <strong>failure modes, trade-offs, and organizational dynamics</strong> described here remain largely the same today.</p>
-<h2>Phase 1: Manual reporting</h2>
+<h2 id="phase-1-manual-reporting">Phase 1: Manual reporting</h2>
 <p>The earliest phase relied on manual report generation. This worked briefly, but quickly became infeasible given the number, frequency, and urgency of reports management expected. Sales data arrived continuously from thousands of POS machines, and expectations quickly shifted toward near–real-time visibility.</p>
 <p>This was the classic “data analyst phase”: workable at small scale, brittle at real scale.</p>
-<h2>Phase 2: Reporting directly on live data</h2>
+<h2 id="phase-2-reporting-directly-on-live-data">Phase 2: Reporting directly on live data</h2>
 <p>The next step was to run reports directly against the live transactional database. At the time, this seemed efficient and elegant.</p>
 <p>Reality intervened quickly.</p>
 <p>We learned the hard way that you cannot optimize simultaneously for:</p>
 <ul><li>high-volume inserts from distributed systems, and</li><li>frequent, ad-hoc analytical queries</li></ul>
 <p>Every report request slowed the transactional workload. The system became unpredictable under load, and the pain was immediate and visible.</p>
 <p>This was our first practical lesson in why <strong>OLTP and OLAP must be separated</strong>.</p>
-<h2>Phase 3: Nightly ETL and early near-real-time pipelines</h2>
+<h2 id="phase-3-nightly-etl-and-early-near-real-time-pipelines">Phase 3: Nightly ETL and early near-real-time pipelines</h2>
 <p>We introduced nightly automated parsing and loading to prepare data for reporting. This stabilized most reporting needs, but management still wanted some indicators in near real time.</p>
 <p>The result was a hybrid approach: what would today be described as an early map-reduce–style pipeline. Real-time data was parsed and aggregated into small, fast tables updated multiple times per second, while heavier reports relied on nightly-prepared data.</p>
 <p>This worked, but at the cost of additional complexity and operational risk. Freshness was always traded against stability.</p>
-<h2>Phase 4: Application sprawl and access control</h2>
+<h2 id="phase-4-application-sprawl-and-access-control">Phase 4: Application sprawl and access control</h2>
 <p>As reports and dashboards multiplied, they spread across the company as standalone web pages. Everyone could see everything.</p>
 <p>Predictably, top management was not enthusiastic about discovering that company-wide financial figures were accessible to anyone who happened to open the right URL.</p>
 <p>The solution was consolidation: a single web-based Information System with authentication, permissions, and basic security controls.</p>
 <p>This solved visibility concerns, but did nothing to slow the next problem.</p>
-<h2>Phase 5: Report explosion and KPI overload</h2>
+<h2 id="phase-5-report-explosion-and-kpi-overload">Phase 5: Report explosion and KPI overload</h2>
 <p>Once access was centralized, demand exploded.</p>
 <p>Every department wanted more reports. At the same time, the system was expanding to support new lottery games and integrations with external partners. Reporting grew faster than development capacity.</p>
 <p>Eventually, top management reached saturation: too many dashboards, too many KPIs, and conflicting numbers depending on who produced the report.</p>
 <p>The business response was to define a <strong>single, standardized set of KPIs</strong> aligned with company goals, replacing ad-hoc departmental metrics. This helped restore trust, but reduced flexibility.</p>
-<h2>Phase 6: Self-service and the Excel era</h2>
+<h2 id="phase-6-self-service-and-the-excel-era">Phase 6: Self-service and the Excel era</h2>
 <p>When sales began declining, Marketing and Sales requested increasingly exploratory reports, often best summarized as “compare everything to everything else.”</p>
 <p>The only scalable answer was self-service analytics. We introduced Microsoft data warehouse technologies (SSIS and SSAS). Data was prepared nightly, processing took roughly six hours, and multiple consistency checks were built in.</p>
 <p>Technically, this was a success.</p>
 <p>Organizationally, Excel became the new Information System.</p>
 <p>Teams built their own reports. Versions multiplied. Ownership blurred. Eventually, we noticed that almost no one logged into the centralized IS anymore.</p>
-<h2>Phase 7: Identity, access, and the Excel incident</h2>
+<h2 id="phase-7-identity-access-and-the-excel-incident">Phase 7: Identity, access, and the Excel incident</h2>
 <p>Despite earlier efforts, we found ourselves back where we started.</p>
 <p>Even with good intentions, trusting people not to forward Excel files proved unrealistic. The situation peaked when the CEO shared an Excel file with CEO-level access to Payments, which was then accidentally forwarded to Sales. Overnight, half the company had visibility they were never meant to have.</p>
 <p>That incident finally provided enough leverage to resolve a long-standing internal debate: introducing centralized identity and access management.</p>
 <p>Active Directory was adopted. Permissions were enforced at the data level. Excel files began to respect user identity automatically.</p>
 <p>For the first time in years, access control stopped being a guessing game.</p>
-<h2>What still holds true today</h2>
+<h2 id="what-still-holds-true-today">What still holds true today</h2>
 <p>Looking back, several patterns repeat regardless of tooling or era:</p>
 <ul><li>You cannot mix high-volume transactional workloads with analytical queries without pain</li><li>Near-real-time reporting always increases architectural and operational complexity</li><li>Self-service analytics without identity and access control devolves into chaos</li><li>KPI proliferation erodes trust faster than lack of data</li><li>Excel will become a system if governance is missing</li><li>Identity and access management is a <strong>data problem</strong>, not just an IT problem</li></ul>
 <p>Between 2005 and 2012, we solved these problems incrementally, often under live operational pressure, with millions of users and no realistic option to “pause the system.”</p>
 <p>Today, much of this functionality can be implemented with modern BI and data platforms. What hasn’t changed are the underlying trade-offs: <strong>freshness vs stability, access vs control, flexibility vs trust</strong>.</p>
 <p>Those remain architectural and organizational problems, not tooling problems.</p>
-  </div>
-  <footer class="entry-foot prose"><a href="/articles/">← All articles</a></footer>
-</article>
-</main>
 
+<div class="entry-topics"><ul class="chips" aria-label="Topics"><li><a class="chip" href="/topics/data/">Data</a></li><li><a class="chip" href="/topics/product/">Product</a></li></ul></div>
+    </div>
+  </div>
+</article>
+<section class="related wrap" aria-labelledby="related">
+  <h2 id="related" class="section-title">Related</h2>
+  <ul class="rows rows--compact"><li class="row">
+  <p class="eyebrow"><span class="type type--project">Project</span><span class="dot" aria-hidden="true">·</span>2005 – 2012</p>
+  <h3 class="row__title"><a href="/projects/lottery-transaction-platform/">National lottery transaction &amp; data platform</a></h3>
+  <p class="row__summary">Architecture of high-throughput systems handling €50M+ annual volume and 1M+ daily events, with real-time ETL, fraud detection and a data warehouse that cut custom report development by 95%.</p>
+  <div class="row__foot"><span class="status status--completed">Completed</span></div>
+</li><li class="row">
+  <p class="eyebrow"><span class="type type--article">Article</span><span class="dot" aria-hidden="true">·</span><time datetime="2025-10-12">12 Oct 2025</time><span class="dot" aria-hidden="true">·</span>3 min read</p>
+  <h3 class="row__title"><a href="/articles/data-handling-anti-patterns/">Data handling anti-patterns and root causes</a></h3>
+  <p class="row__summary">Nine recurring failure patterns in device-plus-backend data systems, each with the red flag you will see, the likely cause, the fix and the KPI that tells you it worked.</p>
+  
+</li></ul>
+</section>
+<nav class="wrap entry-foot" aria-label="More"><a href="/articles/">← All articles</a></nav>
+</main>
 <footer class="site-footer">
-  <div class="container site-footer__inner">
-    <div>
+  <div class="wrap site-footer__inner">
+    <div class="site-footer__id">
       <p class="site-footer__name">Slobodan Ninkov</p>
-      <p class="muted">Berlin · EU · Remote</p>
+      <p class="muted">Projects, articles and ideas on building complex technical systems. Based in Berlin.</p>
     </div>
     <nav aria-label="Footer">
       <ul class="footer-links">
-        <li><a href="mailto:ninkovslobodan@gmail.com">Email</a></li>
+        <li><a href="mailto:ninkovslobodan@gmail.com">Contact</a></li>
         <li><a href="https://www.linkedin.com/in/slobodanninkov/" rel="me noopener">LinkedIn</a></li>
         <li><a href="https://github.com/SNik2013" rel="me noopener">GitHub</a></li>
         <li><a href="/feed.xml">RSS</a></li>
@@ -127,7 +136,7 @@
         <li><a href="/datenschutz/" lang="de">Datenschutz</a></li>
       </ul>
     </nav>
-    <p class="site-footer__legal muted">© 2026 Slobodan Ninkov · No cookies, no tracking, no third-party content.</p>
+    <p class="site-footer__legal muted">© 2026 Slobodan Ninkov · No cookies, no analytics, no third-party content.</p>
   </div>
 </footer>
 </body>

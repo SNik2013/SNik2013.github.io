@@ -15,85 +15,83 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="alternate" type="application/atom+xml" title="Slobodan Ninkov — Articles" href="/feed.xml">
+<link rel="alternate" type="application/atom+xml" title="Slobodan Ninkov — Articles &amp; Ideas" href="/feed.xml">
 <link rel="stylesheet" href="/assets/css/site.css">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "CreativeWork",
-  "name": "National lottery transaction & data platform",
-  "description": "Architecture of high-throughput systems handling €50M+ annual volume and 1M+ daily events, with real-time ETL, fraud detection and a data warehouse that cut custom report development by 95%.",
-  "creator": {
-    "@type": "Person",
-    "name": "Slobodan Ninkov",
-    "url": "https://ninkovslobodan.com/"
-  },
-  "url": "https://ninkovslobodan.com/projects/lottery-transaction-platform/"
-}
-</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "CreativeWork",
+ "name": "National lottery transaction & data platform",
+ "description": "Architecture of high-throughput systems handling €50M+ annual volume and 1M+ daily events, with real-time ETL, fraud detection and a data warehouse that cut custom report development by 95%.",
+ "url": "https://ninkovslobodan.com/projects/lottery-transaction-platform/",
+ "creator": {
+  "@type": "Person",
+  "name": "Slobodan Ninkov",
+  "url": "https://ninkovslobodan.com/"
+ }
+}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
-  <div class="container site-header__inner">
+  <div class="wrap site-header__inner">
     <a class="brand" href="/" aria-label="Slobodan Ninkov, home">
       <span class="brand__mark" aria-hidden="true">SN</span>
       <span class="brand__name">Slobodan Ninkov</span>
     </a>
-    <nav class="site-nav" aria-label="Main">
-      <ul>
-        <li><a href="/about/">About</a></li>
-        <li><a href="/projects/" aria-current="page">Projects</a></li>
-        <li><a href="/research/">Research</a></li>
-        <li><a href="/articles/">Articles</a></li>
-      </ul>
-    </nav>
+    <nav class="site-nav" aria-label="Main"><ul><li><a href="/projects/" aria-current="page">Projects</a></li><li><a href="/articles/">Articles</a></li><li><a href="/ideas/">Ideas</a></li><li><a href="/about/">About</a></li></ul></nav>
   </div>
 </header>
-
 <main id="main">
-<article class="container section">
-  <header class="page-head">
+<article class="entry entry--project">
+  <header class="entry-head wrap">
     <p class="eyebrow"><a href="/projects/">Projects</a><span class="dot" aria-hidden="true">·</span>State Lottery of Serbia · 2005 – 2012</p>
     <h1>National lottery transaction &amp; data platform</h1>
     <p class="lede">Architecture of high-throughput systems handling €50M+ annual volume and 1M+ daily events, with real-time ETL, fraud detection and a data warehouse that cut custom report development by 95%.</p>
+    
   </header>
-  <div class="entry-grid">
+  <div class="wrap"></div>
+  <div class="entry-grid wrap">
     <aside class="facts" aria-label="Project facts">
-      <dl>
-        <dt>Role</dt><dd>Software Architect &amp; Senior Software Engineer</dd>
-        <dt>Context</dt><dd>State Lottery of Serbia · 2005 – 2012</dd>
-        <dt>Status</dt><dd>Production (historical)</dd>
-        <dt>Disciplines</dt><dd><ul class="chips" aria-label="Disciplines"><li class="chip chip--architecture">Software Architecture</li><li class="chip chip--engineering">Software Engineering</li></ul></dd>
-        <dt>Stack</dt><dd>SQL Server, SSIS / SSAS, ETL, Real-time dashboards, B2B integration, Active Directory, ISO 27001</dd>
-        <dt>Outcomes</dt><dd><ul class="plain"><li>€50M+ annual transaction volume</li><li>1M+ daily events from thousands of POS terminals</li><li>95% fewer custom report requests</li></ul></dd>
-      </dl>
+      <dl><dt>My role</dt><dd>Software Architect &amp; Senior Software Engineer (backend and data systems)</dd><dt>Context</dt><dd>State Lottery of Serbia</dd><dt>Period</dt><dd>2005 – 2012</dd><dt>Status</dt><dd><span class="status status--completed">Completed</span></dd><dt>Stack</dt><dd>SQL Server, SSIS / SSAS, ETL, Real-time dashboards, B2B integration, Active Directory, ISO 27001</dd><dt>Outcomes</dt><dd><ul class="plain"><li>€50M+ annual transaction volume</li><li>1M+ daily events from thousands of POS terminals</li><li>95% less custom report development</li></ul></dd><dt>Topics</dt><dd><ul class="chips" aria-label="Topics"><li><a class="chip" href="/topics/data/">Data</a></li><li><a class="chip" href="/topics/product/">Product</a></li></ul></dd></dl>
       <ul class="link-list"><li><a href="/articles/evolution-of-itsystem/">How the system evolved (article) →</a></li></ul>
     </aside>
     <div class="prose">
-      
-<h2>Context</h2>
+<h2 id="context">Context</h2>
 <p>A regulated, audit-sensitive environment: thousands of point-of-sale terminals streaming transactions, management expecting near-real-time visibility, and no realistic option to pause the system.</p>
-<h2>What I designed and built</h2>
+<h2 id="what-i-designed-and-built">What I designed and built</h2>
 <ul><li>High-throughput transaction processing for 1M+ daily events and €50M+ annual volume.</li><li>Real-time ETL pipelines with fraud detection, anomaly detection and regulatory compliance reporting, including streaming analytics for unusual betting patterns.</li><li>A data warehouse and self-service analytics layer (SSIS/SSAS) that reduced custom report development by 95%.</li><li>B2B integration with other lottery operators and payment providers.</li><li>Centralised identity and data-level access control, and contributions to ISO 27001.</li></ul>
-<h2>What it taught me</h2>
+<h2 id="what-it-taught-me">What it taught me</h2>
 <p>OLTP and OLAP must be separated; near-real-time always costs complexity; self-service analytics without identity and access control turns into chaos. The full story, phase by phase, is in <a href="/articles/evolution-of-itsystem/">Evolution of an Information System</a>.</p>
-      
+
+
     </div>
   </div>
-  <nav class="entry-foot" aria-label="More projects"><a href="/projects/">← All projects</a></nav>
 </article>
+<section class="related wrap" aria-labelledby="related">
+  <h2 id="related" class="section-title">Related</h2>
+  <ul class="rows rows--compact"><li class="row">
+  <p class="eyebrow"><span class="type type--article">Article</span><span class="dot" aria-hidden="true">·</span><time datetime="2015-04-05">5 Apr 2015</time><span class="dot" aria-hidden="true">·</span>4 min read</p>
+  <h3 class="row__title"><a href="/articles/evolution-of-itsystem/">Evolution of an Information System (2005–2012)</a></h3>
+  <p class="row__summary">Seven phases of a real-time transactional system&#x27;s reporting stack, from manual reports to identity-aware self-service analytics, and the trade-offs that never change.</p>
+  
+</li><li class="row">
+  <p class="eyebrow"><span class="type type--article">Article</span><span class="dot" aria-hidden="true">·</span><time datetime="2025-10-12">12 Oct 2025</time><span class="dot" aria-hidden="true">·</span>3 min read</p>
+  <h3 class="row__title"><a href="/articles/data-handling-anti-patterns/">Data handling anti-patterns and root causes</a></h3>
+  <p class="row__summary">Nine recurring failure patterns in device-plus-backend data systems, each with the red flag you will see, the likely cause, the fix and the KPI that tells you it worked.</p>
+  
+</li></ul>
+</section>
+<nav class="wrap entry-foot" aria-label="More projects"><a href="/projects/">← All projects</a></nav>
 </main>
-
 <footer class="site-footer">
-  <div class="container site-footer__inner">
-    <div>
+  <div class="wrap site-footer__inner">
+    <div class="site-footer__id">
       <p class="site-footer__name">Slobodan Ninkov</p>
-      <p class="muted">Berlin · EU · Remote</p>
+      <p class="muted">Projects, articles and ideas on building complex technical systems. Based in Berlin.</p>
     </div>
     <nav aria-label="Footer">
       <ul class="footer-links">
-        <li><a href="mailto:ninkovslobodan@gmail.com">Email</a></li>
+        <li><a href="mailto:ninkovslobodan@gmail.com">Contact</a></li>
         <li><a href="https://www.linkedin.com/in/slobodanninkov/" rel="me noopener">LinkedIn</a></li>
         <li><a href="https://github.com/SNik2013" rel="me noopener">GitHub</a></li>
         <li><a href="/feed.xml">RSS</a></li>
@@ -101,7 +99,7 @@
         <li><a href="/datenschutz/" lang="de">Datenschutz</a></li>
       </ul>
     </nav>
-    <p class="site-footer__legal muted">© 2026 Slobodan Ninkov · No cookies, no tracking, no third-party content.</p>
+    <p class="site-footer__legal muted">© 2026 Slobodan Ninkov · No cookies, no analytics, no third-party content.</p>
   </div>
 </footer>
 </body>

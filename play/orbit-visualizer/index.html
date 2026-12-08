@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orbit Visualizer · Slobodan Ninkov</title>
+<meta name="description" content="Interactive 3D visualisation of Earth orbits in the browser: orbital elements, ground reference and time.">
+<link rel="canonical" href="https://ninkovslobodan.com/play/orbit-visualizer/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<style>
+  :root{
+    --bg:#04060f; --panel:rgba(12,18,34,.82); --line:rgba(120,160,255,.18);
+    --ink:#dce6ff; --muted:#8090b8; --accent:#5ce1c0; --accent2:#ffb86b;
+    --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);
+    font-family:var(--mono);overflow:hidden}
+  #scene{position:fixed;inset:0}
+  .panel{
+    position:fixed;top:16px;left:16px;width:288px;max-height:calc(100vh - 32px);
+    overflow:auto;background:var(--panel);backdrop-filter:blur(12px);
+    border:1px solid var(--line);border-radius:14px;padding:18px;z-index:10}
+  .panel h1{font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--accent);margin:0 0 2px;font-weight:600}
+  .panel .sub{font-size:10px;color:var(--muted);margin:0 0 16px;letter-spacing:.05em}
+  .field{margin-bottom:11px}
+  .field label{display:flex;justify-content:space-between;align-items:baseline;
+    font-size:10px;color:var(--muted);margin-bottom:5px;letter-spacing:.04em}
+  .field label b{color:var(--ink);font-weight:400}
+  .field input{width:100%;background:#0a1124;border:1px solid var(--line);
+    border-radius:8px;color:var(--ink);font-family:var(--mono);font-size:13px;
+    padding:7px 9px;outline:none}
+  .field input:focus{border-color:var(--accent)}
+  .field textarea{width:100%;background:#0a1124;border:1px solid var(--line);
+    border-radius:8px;color:var(--ink);font-family:var(--mono);font-size:11px;
+    padding:7px 9px;outline:none;resize:vertical;line-height:1.4;white-space:pre;overflow-x:auto}
+  .field textarea:focus{border-color:var(--accent)}
+  #tleMsg{font-size:9.5px;line-height:1.5;margin-top:6px;min-height:12px;color:var(--muted)}
+  #clock.flash{border-color:var(--accent);box-shadow:0 0 0 2px rgba(92,225,192,.35);transition:box-shadow .2s,border-color .2s}
+  button{width:100%;margin-top:6px;background:var(--accent);color:#04140f;
+    border:0;border-radius:9px;padding:10px;font-family:var(--mono);font-size:11px;
+    font-weight:600;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+  button:hover{filter:brightness(1.08)}
+  button.ghost{background:transparent;color:var(--muted);border:1px solid var(--line);
+    margin-top:8px}
+  .chk{display:flex;align-items:center;gap:9px;margin-top:14px;font-size:11px;
+    color:var(--ink);cursor:pointer;letter-spacing:.04em}
+  .chk input{accent-color:#5ce1c0;width:15px;height:15px;cursor:pointer}
+  input[type=range]{width:100%;accent-color:#5ce1c0;margin-top:2px;cursor:pointer}
+  .legend{margin-top:10px;font-size:9.5px;line-height:1.8;color:var(--muted)}
+  .legend i{display:inline-block;width:18px;height:2px;vertical-align:middle;
+    margin-right:7px;border-radius:2px}
+  .hint{margin-top:14px;font-size:9.5px;line-height:1.6;color:var(--muted);
+    border-top:1px solid var(--line);padding-top:12px}
+  .hint b{color:var(--accent2)}
+  #orbitList{margin-top:12px;display:flex;flex-direction:column;gap:6px}
+  .orbit-item{display:flex;align-items:center;gap:9px;background:#0a1124;
+    border:1px solid var(--line);border-radius:8px;padding:7px 9px;cursor:pointer}
+  .orbit-item:hover{border-color:var(--muted)}
+  .orbit-item.active{border-color:var(--accent);background:rgba(92,225,192,.07)}
+  .orbit-item .swatch{flex:0 0 auto;width:11px;height:11px;border-radius:3px}
+  .orbit-item .stats{flex:1 1 auto;font-size:10px;line-height:1.5;color:var(--ink)}
+  .orbit-item .stats .per{color:var(--muted)}
+  .orbit-item .rm{flex:0 0 auto;width:20px;height:20px;margin:0;padding:0;
+    background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:6px;
+    font-size:13px;line-height:1;letter-spacing:0;text-transform:none}
+  .orbit-item .rm:hover{color:#ff6b9d;border-color:#ff6b9d;filter:none}
+  .readout{position:fixed;bottom:16px;right:16px;font-size:10px;color:var(--muted);
+    text-align:right;line-height:1.7;z-index:10}
+  .readout span{color:var(--accent)}
+</style>
+</head>
+<body>
+<canvas id="scene"></canvas>
+
+<div class="panel">
+  <h1>Orbit Visualizer</h1>
+  <p class="sub">Keplerian elements &middot; drag to orbit camera</p>
+
+  <div class="field"><label>Semi-major axis <b>a</b><span style="color:var(--muted)">&times;10&sup3; km</span></label>
+    <input id="a" type="number" step="0.5" value="12"></div>
+  <div class="field"><label>Eccentricity <b>e</b><span style="color:var(--muted)">0&ndash;0.95</span></label>
+    <input id="e" type="number" step="0.05" min="0" max="0.95" value="0.3"></div>
+  <div class="field"><label>Inclination <b>i</b><span style="color:var(--muted)">deg</span></label>
+    <input id="i" type="number" step="1" value="35"></div>
+  <div class="field"><label>RAAN <b>&Omega;</b><span style="color:var(--muted)">deg</span></label>
+    <input id="raan" type="number" step="1" value="60"></div>
+  <div class="field"><label>Arg. of periapsis <b>&omega;</b><span style="color:var(--muted)">deg</span></label>
+    <input id="argp" type="number" step="1" value="0"></div>
+  <div class="field"><label>Mean anomaly <b>M</b><span style="color:var(--muted)">deg @ epoch</span></label>
+    <input id="M0" type="number" step="1" value="0"></div>
+
+  <button id="add">Add orbit</button>
+  <button id="edit" class="ghost">Update selected</button>
+  <button id="reset" class="ghost">Reset view</button>
+
+  <div class="field" style="margin-top:16px">
+    <label>Paste TLE <span style="color:var(--muted)">2 or 3 lines</span></label>
+    <textarea id="tle" rows="3" spellcheck="false" placeholder="NOAA 14&#10;1 23455U 94089A   97320.90946019 ...&#10;2 23455  99.0090 272.6745 0008546 ..."></textarea>
+  </div>
+  <button id="addTle">Add from TLE</button>
+  <div id="tleMsg"></div>
+
+  <div id="orbitList"></div>
+
+  <label class="chk"><input type="checkbox" id="refToggle" checked> Reference frame</label>
+  <div class="legend">
+    <div><i style="background:#d8a25a"></i>&#9800; reference (&Omega; = 0) &middot; <span style="color:#ffd9a0">&#9679;</span> RA = 0</div>
+    <div><i style="background:#9fb4dc"></i>line of nodes</div>
+    <div><i style="background:#ffb86b"></i>&Omega; arc</div>
+    <div><i style="background:#3f7aa6"></i>equatorial grid &middot; polar axis</div>
+  </div>
+
+  <div class="field" style="margin-top:16px">
+    <label>Sim clock <b style="color:var(--muted)">UTC</b></label>
+    <input id="clock" type="text" spellcheck="false" placeholder="YYYY-MM-DD HH:MM:SS">
+    <button id="nowBtn" class="ghost">Now</button>
+  </div>
+
+  <div class="field" style="margin-top:16px">
+    <label>Time speed <b id="spdval" style="color:var(--accent)">&times;2000</b></label>
+    <input id="speed" type="range" min="0" max="100" value="46">
+  </div>
+
+  <div class="hint">
+    <b>Drag</b> &rarr; orbit camera &middot; <b>scroll</b> &rarr; zoom.
+    Earth spins once per sidereal day; the orbit &amp; node line stay fixed in space &mdash;
+    watch the ground rotate under the <b>ascending node</b>. That's why <b>&Omega;</b> is not a fixed longitude.
+  </div>
+  <div class="hint">
+    <b>Thrusters</b> (active orbit) &mdash; orient: <b>W</b>/<b>S</b> prograde/retro &middot; <b>A</b>/<b>D</b> right/left &middot; <b>R</b>/<b>F</b> up/down.
+    Hold <b>Q</b> to fire; the burn reshapes the orbit.
+  </div>
+</div>
+
+<div class="readout">
+  <span id="datetime" style="color:var(--accent);font-size:12px;letter-spacing:.06em">&mdash;</span><br>
+  &Delta;v spent <span id="dv">0 m/s</span>
+</div>
+
+<script src="vendor/three.min.js"></script>
+<script>
+const R_EARTH = 6.371;
+const MU = 398600;
+const TILT = 23.44 * Math.PI / 180;
+const PI = Math.PI;
+
+const canvas = document.getElementById('scene');
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.outputEncoding = THREE.sRGBEncoding;
+const scene = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(45, 1, 0.1, 4000);
+const camState = {theta:0.6, phi:1.1, dist:55};
+function placeCam(){
+  cam.position.set(
+    camState.dist*Math.sin(camState.phi)*Math.cos(camState.theta),
+    camState.dist*Math.cos(camState.phi),
+    camState.dist*Math.sin(camState.phi)*Math.sin(camState.theta));
+  cam.lookAt(0,0,0);
+}
+
+scene.add(new THREE.AmbientLight(0x405066, 0.65));
+const sun = new THREE.DirectionalLight(0xffffff, 1.4);
+sun.position.set(40,18,30); scene.add(sun);
+
+// ---------- tilted equatorial frame (Earth + orbit + reference all live here) ----------
+const eqFrame = new THREE.Group();
+eqFrame.rotation.x = -TILT;
+scene.add(eqFrame);
+
+// ---------- Earth ----------
+const tl = new THREE.TextureLoader();
+const TEX = 'vendor/';
+const dayMap = tl.load(TEX + 'earth_atmos_2048.jpg');
+dayMap.encoding = THREE.sRGBEncoding;
+const oceanSpec = tl.load(TEX + 'earth_specular_2048.jpg');
+const earth = new THREE.Mesh(
+  new THREE.SphereGeometry(R_EARTH, 96, 96),
+  new THREE.MeshPhongMaterial({map:dayMap, specularMap:oceanSpec,
+    specular:new THREE.Color(0x2a3a55), shininess:16}));
+eqFrame.add(earth);
+eqFrame.add(new THREE.Mesh(
+  new THREE.SphereGeometry(R_EARTH*1.025, 64, 64),
+  new THREE.MeshBasicMaterial({color:0x5588ff, transparent:true, opacity:0.10, side:THREE.BackSide})));
+
+// ---------- stars ----------
+(function(){
+  const n=2600, pos=new Float32Array(n*3);
+  for(let k=0;k<n;k++){
+    const r=400+Math.random()*600, t=Math.random()*PI*2, p=Math.acos(2*Math.random()-1);
+    pos[k*3]=r*Math.sin(p)*Math.cos(t); pos[k*3+1]=r*Math.cos(p); pos[k*3+2]=r*Math.sin(p)*Math.sin(t);
+  }
+  const geo=new THREE.BufferGeometry();
+  geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  scene.add(new THREE.Points(geo,new THREE.PointsMaterial({color:0xffffff,size:1.4,sizeAttenuation:false})));
+})();
+
+// ---------- reference frame layer ----------
+const refGroup = new THREE.Group(); eqFrame.add(refGroup);
+
+function lineFrom(points,color,opacity){
+  return new THREE.Line(new THREE.BufferGeometry().setFromPoints(points),
+    new THREE.LineBasicMaterial({color,transparent:true,opacity}));
+}
+function segsFrom(points,color,opacity){
+  return new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(points),
+    new THREE.LineBasicMaterial({color,transparent:true,opacity}));
+}
+function equatorGrid(RR){            // flat polar grid in the equatorial (XZ) plane
+  const pts=[], rings=5;
+  for(let k=1;k<=rings;k++){
+    const rr=RR*k/rings; let prev=null;
+    for(let d=0;d<=360;d+=6){const a=d*PI/180;const p=new THREE.Vector3(rr*Math.cos(a),0,rr*Math.sin(a));if(prev)pts.push(prev,p);prev=p;}
+  }
+  for(let d=0;d<360;d+=30){const a=d*PI/180;pts.push(new THREE.Vector3(0,0,0),new THREE.Vector3(RR*Math.cos(a),0,RR*Math.sin(a)));}
+  return segsFrom(pts,0x3f7aa6,0.30);
+}
+function sphereGrid(R){              // ghostly celestial reference sphere (lat/long)
+  const pts=[];
+  for(let lat=-60;lat<=60;lat+=30){
+    const y=R*Math.sin(lat*PI/180), rr=R*Math.cos(lat*PI/180); let prev=null;
+    for(let d=0;d<=360;d+=10){const a=d*PI/180;const p=new THREE.Vector3(rr*Math.cos(a),y,rr*Math.sin(a));if(prev)pts.push(prev,p);prev=p;}
+  }
+  for(let lon=0;lon<360;lon+=30){
+    const a=lon*PI/180; let prev=null;
+    for(let d=-90;d<=90;d+=10){const b=d*PI/180;const p=new THREE.Vector3(R*Math.cos(b)*Math.cos(a),R*Math.sin(b),R*Math.cos(b)*Math.sin(a));if(prev)pts.push(prev,p);prev=p;}
+  }
+  return segsFrom(pts,0x274a64,0.16);
+}
+function buildReference(RR,raan){
+  refGroup.clear();
+  refGroup.add(sphereGrid(RR));
+  refGroup.add(equatorGrid(RR));
+  refGroup.add(lineFrom([new THREE.Vector3(0,-RR*1.05,0),new THREE.Vector3(0,RR*1.05,0)],0x6a7fa6,0.45));            // polar axis
+  refGroup.add(lineFrom([new THREE.Vector3(0,0,0),new THREE.Vector3(RR*1.08,0,0)],0xd8a25a,0.9));                    // vernal equinox reference (Omega=0)
+  const dir=new THREE.Vector3(Math.cos(raan),0,-Math.sin(raan));                                                     // ascending-node direction
+  refGroup.add(lineFrom([dir.clone().multiplyScalar(-RR),dir.clone().multiplyScalar(RR)],0x9fb4dc,0.9));             // line of nodes
+  const an=new THREE.Mesh(new THREE.SphereGeometry(RR*0.022,12,12),new THREE.MeshBasicMaterial({color:0xffd9a0}));
+  an.position.set(RR,0,0); refGroup.add(an);                                                                         // RA=0 reference point (vernal equinox), the origin RAAN is measured from
+  if(Math.abs(raan)>1e-3){                                                                                           // Omega arc
+    const arc=[], ar=RR*0.34, steps=Math.max(2,Math.round(Math.abs(raan)/(PI/45)));
+    for(let k=0;k<=steps;k++){const t=raan*k/steps;arc.push(new THREE.Vector3(ar*Math.cos(t),0,-ar*Math.sin(t)));}
+    refGroup.add(lineFrom(arc,0xffb86b,0.95));
+  }
+  refGroup.visible=document.getElementById('refToggle').checked;
+}
+
+// ---------- orbits ----------
+let orbits = [];                     // each: { id, color, els:{a,e,i,raan,argp}, group, sat, M, n, epoch, M0 }
+let activeId = null;                 // selected orbit; reference frame follows it
+let nextId = 1;
+const PALETTE = [0x5ce1c0, 0xffb86b, 0xff6b9d, 0x8b9dff, 0xb6ff6b, 0xff8b5c, 0xc792ff];
+const clock = new THREE.Clock();
+
+// ---------- simulated UTC clock; Earth spin is derived from it ----------
+const DAY_MS = 86400000;
+let simTime = Date.now();            // simulated UTC, advances with the time-speed slider
+// Texture calibration: earth.rotation.y = gmst + TEX_LON_OFFSET must put the texture's Greenwich
+// meridian at the true Greenwich direction. The earth_atmos map is Greenwich-centred (u=0.5), and in
+// three.js r128 SphereGeometry u=0.5 maps to +X (RA 0) with east running +X->-Z = increasing RA, so the
+// geometrically correct offset is 0. Fine-tune by a few degrees here if a known sub-satellite point is off.
+const TEX_LON_OFFSET = 0;
+// Greenwich Mean Sidereal Time (radians): Earth's spin angle vs the inertial vernal-equinox frame at a given epoch-ms
+function gmst(ms){
+  const d = ms/DAY_MS + 2440587.5 - 2451545.0;        // days since J2000.0 (UTC)
+  let deg = 280.46061837 + 360.98564736629*d;         // IAU 1982 mean sidereal time
+  return ((deg % 360) + 360) % 360 * PI/180;
+}
+function fmtUTC(ms){ const d=new Date(ms); return isNaN(d) ? '—' : d.toISOString().slice(0,19).replace('T',' ')+' UTC'; }
+const deg=d=>d*PI/180;
+const wrap2pi=x=>((x % (2*PI)) + 2*PI) % (2*PI);   // keep mean anomaly in [0,2pi) so Newton's guess stays accurate
+const AX_Z=new THREE.Vector3(0,0,1), AX_X=new THREE.Vector3(1,0,0);
+const R_BASE=new THREE.Quaternion().setFromAxisAngle(AX_X,-PI/2);   // map Z-up orbital plane onto Y-up equator
+
+function fmtPeriod(a){                                     // a in 10^3 km -> orbital period string
+  const T=2*PI*Math.sqrt(Math.pow(a*1000,3)/MU);
+  return T>5400 ? (T/3600).toFixed(2)+' h' : (T/60).toFixed(1)+' min';
+}
+
+function readEls(){                                        // read the five inputs (deg kept for display, rad for math)
+  const a=parseFloat(document.getElementById('a').value)||12;
+  const e=Math.min(0.95,Math.max(0,parseFloat(document.getElementById('e').value)||0));
+  const iDeg=parseFloat(document.getElementById('i').value)||0;
+  const raanDeg=parseFloat(document.getElementById('raan').value)||0;
+  const argpDeg=parseFloat(document.getElementById('argp').value)||0;
+  const M0Deg=parseFloat(document.getElementById('M0').value)||0;
+  return {a,e,iDeg,raanDeg,argpDeg,M0Deg, i:deg(iDeg), raan:deg(raanDeg), argp:deg(argpDeg), M0:deg(M0Deg)};
+}
+function loadInputs(o){                                    // push an orbit's elements back into the form for editing
+  document.getElementById('a').value=o.els.a;
+  document.getElementById('e').value=o.els.e;
+  document.getElementById('i').value=o.els.iDeg;
+  document.getElementById('raan').value=o.els.raanDeg;
+  document.getElementById('argp').value=o.els.argpDeg;
+  const m0deg=+(wrap2pi(o.M0)*180/PI).toFixed(2);
+  document.getElementById('M0').value=m0deg;
+  o._loadedM0Deg=m0deg;                                    // remember loaded value to detect deliberate phase edits
+}
+function applyEls(o, els){                                  // (re)build an orbit's path line + orientation from elements
+  o.els=els;
+  o.n=Math.sqrt(MU/Math.pow(els.a*1000,3));                // mean motion n = sqrt(mu/a^3), rad/s
+  if(o.line){ o.group.remove(o.line); o.line.geometry.dispose(); o.line.material.dispose(); }
+  const pts=[];
+  for(let k=0;k<=256;k++){
+    const nu=k/256*PI*2;
+    const r=els.a*(1-els.e*els.e)/(1+els.e*Math.cos(nu));
+    pts.push(new THREE.Vector3(r*Math.cos(nu),r*Math.sin(nu),0));
+  }
+  o.line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),
+    new THREE.LineBasicMaterial({color:o.color,transparent:true,opacity:0.9}));
+  o.group.add(o.line);
+  const q=R_BASE.clone();
+  q.multiply(new THREE.Quaternion().setFromAxisAngle(AX_Z,els.raan));
+  q.multiply(new THREE.Quaternion().setFromAxisAngle(AX_X,els.i));
+  q.multiply(new THREE.Quaternion().setFromAxisAngle(AX_Z,els.argp));
+  o.group.quaternion.copy(q);
+}
+
+function addOrbit(){
+  const id=nextId++;
+  const color=PALETTE[(id-1)%PALETTE.length];
+  const group=new THREE.Group();
+  const sat=new THREE.Mesh(new THREE.SphereGeometry(0.45,16,16),new THREE.MeshBasicMaterial({color}));
+  group.add(sat);
+  eqFrame.add(group);
+  const els=readEls();
+  const orbit={ id, color, els:null, group, sat, line:null, M:0, n:0, epoch:simTime, M0:els.M0, _loadedM0Deg:els.M0Deg };
+  applyEls(orbit, els);
+  orbits.push(orbit);
+  addListItem(orbit);
+  setActive(id);
+}
+
+function updateOrbit(){                                     // edit the selected orbit in place (keeps id, color, anomaly)
+  const o=orbits.find(x=>x.id===activeId);
+  if(!o){ addOrbit(); return; }                            // nothing selected -> behave like Add
+  const els=readEls();
+  const Mcur=wrap2pi(o.M0 + o.n*(simTime - o.epoch)/1000); // satellite's mean anomaly right now, from the old anchor
+  o.epoch=simTime;                                          // re-anchor at the current clock
+  o.M0 = (els.M0Deg===o._loadedM0Deg) ? Mcur : els.M0;     // keep current position unless the user changed M
+  o._loadedM0Deg = els.M0Deg;                               // new baseline so the next untouched Update won't jump
+  applyEls(o, els);
+  refreshListItem(o);
+  setActive(o.id);                                          // rebuild the reference frame for the edited orbit
+}
+
+function setActive(id){
+  activeId=id;
+  const o=orbits.find(x=>x.id===id);
+  document.querySelectorAll('.orbit-item').forEach(el=>
+    el.classList.toggle('active', +el.dataset.id===id));
+  if(o){
+    const {a,e,raan}=o.els;
+    const RR=Math.max(a*(1+e)*1.15, R_EARTH*2.2);
+    buildReference(RR,raan);
+  }else{
+    refGroup.clear();
+  }
+}
+
+function removeOrbit(id){
+  const idx=orbits.findIndex(x=>x.id===id);
+  if(idx<0) return;
+  const o=orbits[idx];
+  eqFrame.remove(o.group);
+  o.group.traverse(n=>{ if(n.geometry)n.geometry.dispose(); if(n.material)n.material.dispose(); });
+  orbits.splice(idx,1);
+  const li=document.querySelector('.orbit-item[data-id="'+id+'"]');
+  if(li) li.remove();
+  if(activeId===id) setActive(orbits.length ? orbits[orbits.length-1].id : null);
+}
+
+function statsHTML(o){
+  return 'a '+o.els.a+' &middot; e '+o.els.e+' &middot; i '+o.els.iDeg+'&deg;'+
+    '<br><span class="per">T &asymp; '+fmtPeriod(o.els.a)+'</span>';
+}
+function refreshListItem(o){                               // update an existing row's stats after an edit
+  const li=document.querySelector('.orbit-item[data-id="'+o.id+'"]');
+  if(li) li.querySelector('.stats').innerHTML=statsHTML(o);
+}
+function addListItem(o){
+  const hex='#'+o.color.toString(16).padStart(6,'0');
+  const li=document.createElement('div');
+  li.className='orbit-item';
+  li.dataset.id=o.id;
+  li.innerHTML=
+    '<span class="swatch" style="background:'+hex+'"></span>'+
+    '<span class="stats">'+statsHTML(o)+'</span>'+
+    '<button class="rm" title="Remove">&times;</button>';
+  li.onclick=()=>{ setActive(o.id); loadInputs(o); };      // selecting also loads its elements into the form
+  li.querySelector('.rm').onclick=ev=>{ev.stopPropagation();removeOrbit(o.id);};
+  document.getElementById('orbitList').appendChild(li);
+}
+
+// ---------- thrusters / maneuvering ----------
+const YUP=new THREE.Vector3(0,1,0);
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const THRUST=0.2;                    // delta-v added per real second of engine firing (km/s)
+let thrustKey='W';                   // orientation: W/S prograde/retro, A/D right/left, R/F up/down
+let firing=false;                    // Q held
+let totalDv=0;                       // cumulative delta-v spent across all burns (km/s)
+
+// craft + flame indicator: sits on the active satellite, shows orientation & engine burn
+const craft=new THREE.Group(); craft.visible=false; eqFrame.add(craft);
+craft.add(new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.16,0.5,12), new THREE.MeshBasicMaterial({color:0x8090b8})));
+const nose=new THREE.Mesh(new THREE.ConeGeometry(0.2,0.7,12), new THREE.MeshBasicMaterial({color:0xdce6ff}));
+nose.position.y=0.55; craft.add(nose);                                   // nose = +Y = the orientation / thrust direction
+const flame=new THREE.Mesh(new THREE.ConeGeometry(0.22,1.0,12), new THREE.MeshBasicMaterial({color:0xffb86b,transparent:true,opacity:0.9}));
+flame.position.y=-0.75; flame.rotation.x=PI; flame.visible=false; craft.add(flame);   // exhaust fires opposite the nose
+
+// build an {a,e,i,raan,argp} record (angles in rad) with the deg/display fields applyEls & the UI expect
+function makeEls(a,e,i,raan,argp){
+  const wrap=r=>(((r*180/PI)%360)+360)%360;
+  return {a,e,i,raan,argp, iDeg:+(i*180/PI).toFixed(2), raanDeg:+wrap(raan).toFixed(2), argpDeg:+wrap(argp).toFixed(2)};
+}
+
+// current state vector (km, km/s) in a standard Z-up inertial frame (Z = pole, X = RA 0)
+function elsToState(o){
+  const e=o.els.e, a=o.els.a*1000;
+  let E=o.M; for(let k=0;k<6;k++){ E-=(E-e*Math.sin(E)-o.M)/(1-e*Math.cos(E)); }
+  const Rkm=a*(1-e*Math.cos(E)), s=Math.sqrt(1-e*e), vf=Math.sqrt(MU*a)/Rkm;
+  const r=new THREE.Vector3(a*(Math.cos(E)-e), a*s*Math.sin(E), 0);                  // perifocal position
+  const v=new THREE.Vector3(-vf*Math.sin(E), vf*s*Math.cos(E), 0);                   // perifocal velocity
+  const q=new THREE.Quaternion().setFromAxisAngle(AX_Z,o.els.raan)
+    .multiply(new THREE.Quaternion().setFromAxisAngle(AX_X,o.els.i))
+    .multiply(new THREE.Quaternion().setFromAxisAngle(AX_Z,o.els.argp));             // perifocal -> standard frame
+  return {r:r.applyQuaternion(q), v:v.applyQuaternion(q)};
+}
+
+// classical orbital elements from a state vector (standard Z-up frame)
+function stateToEls(r,v){
+  const R=r.length(), V=v.length();
+  const h=new THREE.Vector3().crossVectors(r,v), H=h.length();
+  const node=new THREE.Vector3().crossVectors(new THREE.Vector3(0,0,1),h), N=node.length();
+  const eVec=r.clone().multiplyScalar(V*V-MU/R).sub(v.clone().multiplyScalar(r.dot(v))).divideScalar(MU);
+  const e=eVec.length();
+  const a=1/(2/R - V*V/MU);                                  // vis-viva: 1/a = 2/r - v^2/mu
+  const i=Math.acos(clamp(h.z/H,-1,1));
+  let raan=0,argp=0,nu=0;
+  if(N>1e-8){ raan=Math.acos(clamp(node.x/N,-1,1)); if(node.y<0) raan=2*PI-raan; }
+  if(e>1e-8){
+    if(N>1e-8){ argp=Math.acos(clamp(node.dot(eVec)/(N*e),-1,1)); if(eVec.z<0) argp=2*PI-argp; }
+    else      { argp=Math.acos(clamp(eVec.x/e,-1,1));            if(eVec.y<0) argp=2*PI-argp; }
+    nu=Math.acos(clamp(eVec.dot(r)/(e*R),-1,1)); if(r.dot(v)<0) nu=2*PI-nu;
+  } else if(N>1e-8){ nu=Math.acos(clamp(node.dot(r)/(N*R),-1,1)); if(r.z<0) nu=2*PI-nu; }
+  else             { nu=Math.acos(clamp(r.x/R,-1,1));            if(r.y<0) nu=2*PI-nu; }
+  return {a,e,i,raan,argp,nu};
+}
+
+// unit thrust direction (standard frame) for the current orientation key
+function thrustDir(r,v){
+  const vh=v.clone().normalize(), rh=r.clone().normalize(), hh=new THREE.Vector3().crossVectors(r,v).normalize();
+  switch(thrustKey){
+    case 'S': return vh.multiplyScalar(-1);   // retrograde
+    case 'R': return rh;                       // up    (radial out)
+    case 'F': return rh.multiplyScalar(-1);    // down   (radial in)
+    case 'A': return hh;                       // right  (normal)
+    case 'D': return hh.multiplyScalar(-1);    // left   (anti-normal)
+    default:  return vh;                        // 'W'   prograde
+  }
+}
+
+// impulsive burn: r unchanged, v -> vNew; recompute the orbit and keep the satellite at this point
+function applyBurn(o,r,vNew){
+  const el=stateToEls(r,vNew);
+  if(!isFinite(el.a) || el.a<=0 || el.e>=1) return;          // ignore escape / hyperbolic (this toy stays elliptical)
+  const els=makeEls(el.a/1000, Math.min(el.e,0.95), el.i, el.raan, el.argp);
+  applyEls(o,els);
+  const E=2*Math.atan2(Math.sqrt(1-els.e)*Math.sin(el.nu/2), Math.sqrt(1+els.e)*Math.cos(el.nu/2));
+  o.M=E-els.e*Math.sin(E);                                   // keep the satellite at its current true anomaly
+  o.epoch=simTime; o.M0=wrap2pi(o.M);                        // re-anchor the post-burn orbit to the current clock
+  refreshListItem(o); loadInputs(o);
+  buildReference(Math.max(els.a*(1+els.e)*1.15, R_EARTH*2.2), els.raan);
+}
+
+addEventListener('keydown',ev=>{
+  if(ev.target.tagName==='INPUT'||ev.target.tagName==='TEXTAREA') return; // don't capture typing in the form / TLE box
+  const k=ev.key.toLowerCase();
+  if('wsadrf'.includes(k)) thrustKey=k.toUpperCase();
+  else if(k==='q') firing=true;
+});
+addEventListener('keyup',ev=>{ if(ev.key.toLowerCase()==='q') firing=false; });
+
+// ---------- input ----------
+let dragging=false,last={x:0,y:0};
+canvas.addEventListener('pointerdown',ev=>{dragging=true;last={x:ev.clientX,y:ev.clientY};canvas.setPointerCapture(ev.pointerId);});
+canvas.addEventListener('pointermove',ev=>{
+  if(!dragging)return;
+  const dx=ev.clientX-last.x,dy=ev.clientY-last.y;
+  camState.theta-=dx*0.006;
+  camState.phi=Math.max(0.12,Math.min(PI-0.12,camState.phi-dy*0.006));
+  placeCam(); last={x:ev.clientX,y:ev.clientY};
+});
+canvas.addEventListener('pointerup',()=>dragging=false);
+canvas.addEventListener('wheel',ev=>{ev.preventDefault();camState.dist=Math.max(10,Math.min(220,camState.dist+ev.deltaY*0.03));placeCam();},{passive:false});
+
+document.getElementById('add').onclick=addOrbit;
+document.getElementById('edit').onclick=updateOrbit;
+document.getElementById('reset').onclick=()=>{camState.theta=0.6;camState.phi=1.1;camState.dist=55;placeCam();};
+document.getElementById('refToggle').onchange=e=>{refGroup.visible=e.target.checked;};
+const speedEl=document.getElementById('speed'), spdval=document.getElementById('spdval');
+function currentSpeed(){const v=+speedEl.value; return v<=0?0:Math.pow(10,1.3+v/100*4.4);}
+function updSpd(){const s=currentSpeed(); spdval.innerHTML = s===0?'Paused':'&times;'+Math.round(s).toLocaleString();}
+speedEl.oninput=updSpd; updSpd();
+
+// editable UTC clock: type a time to jump simTime; orbits re-propagate from their epochs automatically
+const clockEl=document.getElementById('clock');
+function setClock(){
+  const t=Date.parse(clockEl.value.trim().replace(' ','T')+'Z');
+  if(!isNaN(t)) simTime=t;
+  clockEl.blur();
+}
+clockEl.addEventListener('change', setClock);
+clockEl.addEventListener('keydown', ev=>{ if(ev.key==='Enter') setClock(); });
+document.getElementById('nowBtn').onclick=()=>{ simTime=Date.now(); };
+
+function refreshClockUI(){                               // single source of truth for the clock display + Earth spin
+  earth.rotation.y = gmst(simTime) + TEX_LON_OFFSET;    // spin derived from datetime; orbit, node line & grid stay inertial
+  document.getElementById('datetime').textContent = fmtUTC(simTime);
+  if(document.activeElement!==clockEl)                  // don't fight the user while they type a new time
+    clockEl.value = fmtUTC(simTime).slice(0,19);        // YYYY-MM-DD HH:MM:SS
+}
+
+// ---------- TLE import: paste a 2/3-line TLE -> classical elements + epoch -> a real, time-correct orbit ----------
+function parseTLE(text){
+  let l1=null, l2=null, name='';
+  for(const raw of text.split(/\r?\n/)){
+    const ln=raw.replace(/^\s+/,'').replace(/\s+$/,'');     // strip indent + trailing ws, keep interior columns
+    if(/^1 /.test(ln))      l1=ln;
+    else if(/^2 /.test(ln)) l2=ln;
+    else if(ln && !name)    name=ln;
+  }
+  if(!l1 || !l2 || l1.length<63 || l2.length<63) throw new Error('Need TLE lines 1 and 2 (69 cols each).');
+  const num=(s,what)=>{ const v=parseFloat(s); if(!isFinite(v)) throw new Error('Bad '+what+' in TLE.'); return v; };
+
+  // epoch (line 1): cols 19-20 = 2-digit year, cols 21-32 = day-of-year + fraction
+  const yy=parseInt(l1.substring(18,20),10);
+  const doy=num(l1.substring(20,32),'epoch');
+  const year=yy<57 ? 2000+yy : 1900+yy;                      // TLE rule: 57-99 -> 19xx, 00-56 -> 20xx
+  const epoch=Date.UTC(year,0,1) + (doy-1)*DAY_MS;           // day-of-year 1.0 = Jan 1 00:00 UTC
+  if(!isFinite(epoch) || year<1957 || year>2100) throw new Error('Bad epoch in TLE.');
+
+  // elements (line 2), fixed columns
+  const iDeg   = num(l2.substring(8,16),  'inclination');
+  const raanDeg= num(l2.substring(17,25), 'RAAN');
+  const e      = num('0.'+l2.substring(26,33).trim(), 'eccentricity');
+  const argpDeg= num(l2.substring(34,42), 'arg of perigee');
+  const M0Deg  = num(l2.substring(43,51), 'mean anomaly');
+  const revDay = num(l2.substring(52,63), 'mean motion');    // rev/day
+  const n_rad  = revDay*2*PI/86400;                          // rad/s
+  const a      = Math.pow(MU/(n_rad*n_rad), 1/3)/1000;       // semi-major axis in display units (10^3 km)
+  if(!isFinite(a) || a<=0) throw new Error('Could not derive semi-major axis from mean motion.');
+
+  return {name, epoch, a, e, iDeg, raanDeg, argpDeg, M0Deg};
+}
+
+function addFromTLE(){
+  const msg=document.getElementById('tleMsg');
+  try{
+    const t=parseTLE(document.getElementById('tle').value);
+    document.getElementById('a').value    = +t.a.toFixed(4);
+    document.getElementById('e').value    = +t.e.toFixed(7);
+    document.getElementById('i').value    = +t.iDeg.toFixed(4);
+    document.getElementById('raan').value = +t.raanDeg.toFixed(4);
+    document.getElementById('argp').value = +t.argpDeg.toFixed(4);
+    document.getElementById('M0').value   = +t.M0Deg.toFixed(4);
+    simTime=t.epoch;                                          // jump the clock to the TLE epoch so the new orbit is shown where it really was
+    speedEl.value=0; updSpd();                                // pause so the clock holds steady at the epoch, clearly readable
+    addOrbit();                                               // captures epoch=simTime and reads the form -> anchored, time-correct orbit
+    refreshClockUI();                                         // reflect the new time immediately, not on the next frame
+    clockEl.classList.add('flash'); setTimeout(()=>clockEl.classList.remove('flash'),900);
+    const nearNow = Math.abs(t.epoch - Date.now()) < 2*DAY_MS;
+    msg.style.color='var(--accent)';
+    msg.textContent=(t.name||'Object')+' — clock set to '+fmtUTC(t.epoch)+(nearNow?'  (≈ present)':'')+'  · paused';
+  }catch(err){
+    msg.style.color='#ff6b9d';
+    msg.textContent=err.message;
+  }
+}
+document.getElementById('addTle').onclick=addFromTLE;
+
+function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();}
+addEventListener('resize',resize);
+
+function animate(){
+  requestAnimationFrame(animate);
+  const dt  = Math.min(clock.getDelta(),0.1);           // real seconds this frame
+  const adv = dt * currentSpeed();                      // simulated seconds this frame
+
+  simTime += adv*1000;                                  // advance the simulated UTC clock
+  refreshClockUI();                                     // Earth spin + clock readouts from simTime
+
+  for(const o of orbits){                               // advance every satellite independently
+    const e=o.els.e, a=o.els.a;
+    o.M = wrap2pi(o.M0 + o.n*(simTime - o.epoch)/1000); // mean anomaly as a pure function of the UTC clock (epoch-anchored)
+    let E=o.M;                                          // Kepler's equation  M = E - e*sin(E)
+    for(let k=0;k<6;k++){ E-=(E-e*Math.sin(E)-o.M)/(1-e*Math.cos(E)); }
+    o.sat.position.set(a*(Math.cos(E)-e), a*Math.sqrt(1-e*e)*Math.sin(E), 0);
+    o.sat.visible = (o.id!==activeId);                  // the active orbit shows the craft instead of the dot
+  }
+
+  const act=orbits.find(x=>x.id===activeId);            // orient / fire thrusters on the selected orbit
+  if(act){
+    const st=elsToState(act), dir=thrustDir(st.r, st.v);
+    craft.position.copy(act.sat.position.clone().applyQuaternion(act.group.quaternion));
+    craft.quaternion.setFromUnitVectors(YUP, new THREE.Vector3(dir.x, dir.z, -dir.y)); // std -> eqFrame (R_BASE)
+    craft.visible=true; flame.visible=firing;
+    if(firing){ totalDv += THRUST*dt; applyBurn(act, st.r, st.v.clone().add(dir.multiplyScalar(THRUST*dt))); }  // mutates dir (after orient)
+  } else craft.visible=false;
+  document.getElementById('dv').textContent = (totalDv*1000).toLocaleString(undefined,{maximumFractionDigits:0})+' m/s';
+
+  renderer.render(scene,cam);
+}
+resize(); placeCam(); addOrbit(); animate();
+</script>
+<div class="site-links" style="position:fixed;right:10px;bottom:8px;z-index:1000;font:12px/1.4 system-ui,sans-serif;color:#bbb;background:rgba(0,0,0,.6);padding:4px 10px;border-radius:6px"><a style="color:#ddd" href="/projects/orbit-visualizer/">About this project</a> · <a style="color:#ddd" href="/">ninkovslobodan.com</a> · <a style="color:#ddd" href="/impressum/" lang="de">Impressum</a> · <a style="color:#ddd" href="/datenschutz/" lang="de">Datenschutz</a></div>
+</body>
+</html>

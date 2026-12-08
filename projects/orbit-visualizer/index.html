@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbit Visualizer: Earth orbits in the browser · Slobodan Ninkov</title>
+<meta name="description" content="An interactive 3D view of satellite orbits around a rotating Earth. Enter Keplerian elements or paste a real TLE, run the clock, and fire thrusters to see how a burn reshapes the orbit.">
+<meta name="author" content="Slobodan Ninkov">
+<link rel="canonical" href="https://ninkovslobodan.com/projects/orbit-visualizer/">
+<meta name="color-scheme" content="light dark">
+<meta property="og:site_name" content="Slobodan Ninkov">
+<meta property="og:title" content="Orbit Visualizer: Earth orbits in the browser">
+<meta property="og:description" content="An interactive 3D view of satellite orbits around a rotating Earth. Enter Keplerian elements or paste a real TLE, run the clock, and fire thrusters to see how a burn reshapes the orbit.">
+<meta property="og:url" content="https://ninkovslobodan.com/projects/orbit-visualizer/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ninkovslobodan.com/assets/img/projects/orbit-visualizer.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/atom+xml" title="Slobodan Ninkov — Articles &amp; Ideas" href="/feed.xml">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "CreativeWork",
+ "name": "Orbit Visualizer: Earth orbits in the browser",
+ "description": "An interactive 3D view of satellite orbits around a rotating Earth. Enter Keplerian elements or paste a real TLE, run the clock, and fire thrusters to see how a burn reshapes the orbit.",
+ "url": "https://ninkovslobodan.com/projects/orbit-visualizer/",
+ "creator": {
+  "@type": "Person",
+  "name": "Slobodan Ninkov",
+  "url": "https://ninkovslobodan.com/"
+ }
+}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="/" aria-label="Slobodan Ninkov, home">
+      <span class="brand__mark" aria-hidden="true">SN</span>
+      <span class="brand__name">Slobodan Ninkov</span>
+    </a>
+    <nav class="site-nav" aria-label="Main"><ul><li><a href="/projects/" aria-current="page">Projects</a></li><li><a href="/articles/">Articles</a></li><li><a href="/ideas/">Ideas</a></li><li><a href="/about/">About</a></li></ul></nav>
+  </div>
+</header>
+<main id="main">
+<article class="entry entry--project">
+  <header class="entry-head wrap">
+    <p class="eyebrow"><a href="/projects/">Projects</a><span class="dot" aria-hidden="true">·</span>Personal experiment, built with Claude</p>
+    <h1>Orbit Visualizer: Earth orbits in the browser</h1>
+    <p class="lede">An interactive 3D view of satellite orbits around a rotating Earth. Enter Keplerian elements or paste a real TLE, run the clock, and fire thrusters to see how a burn reshapes the orbit.</p>
+    <p class="actions"><a class="button" href="/play/orbit-visualizer/">Play it in your browser</a></p>
+  </header>
+  <div class="wrap"><figure class="entry-hero"><img src="/assets/img/projects/orbit-visualizer.webp" alt="Orbit Visualizer: a control panel with Keplerian element fields next to a 3D Earth with an elliptical orbit, equatorial grid and line of nodes." decoding="async"></figure></div>
+  <div class="entry-grid wrap">
+    <aside class="facts" aria-label="Project facts">
+      <dl><dt>My role</dt><dd>Product owner and reviewer; code written with an AI coding assistant</dd><dt>Context</dt><dd>Personal experiment, built with Claude</dd><dt>Status</dt><dd><span class="status status--playable">Playable</span></dd><dt>Stack</dt><dd>HTML, JavaScript, three.js, Claude</dd><dt>Topics</dt><dd><ul class="chips" aria-label="Topics"><li><a class="chip" href="/topics/simulation/">Simulation</a></li><li><a class="chip" href="/topics/realtime3d/">Real-time 3D</a></li></ul></dd></dl>
+      <ul class="link-list"><li><a href="/play/orbit-visualizer/">Open the visualizer →</a></li></ul>
+    </aside>
+    <div class="prose">
+<h2 id="what-it-does">What it does</h2>
+<ul><li><strong>Define an orbit</strong> with the six classical elements: semi-major axis, eccentricity, inclination, right ascension of the ascending node (Ω), argument of periapsis (ω) and mean anomaly.</li><li><strong>Paste a TLE</strong> (two- or three-line element set) to load a real satellite with a time-correct orbit.</li><li><strong>Run a simulated UTC clock</strong> at adjustable speed. Earth spins once per sidereal day while the orbit and node line stay fixed in inertial space, so you can watch the ground rotate under the ascending node.</li><li><strong>Show the reference frame</strong>: the vernal-equinox direction, the line of nodes, the Ω arc, the equatorial grid and the polar axis.</li><li><strong>Manoeuvre</strong>: orient the thrusters prograde, retrograde, radial or normal and hold to fire; the burn reshapes the orbit and the Δv spent is tracked.</li></ul>
+<h2 id="why-i-built-it">Why I built it</h2>
+<p>Orbital elements are easy to define and hard to picture. The most common confusion is why Ω is not a fixed longitude on the ground. Seeing the Earth turn underneath a fixed orbit answers that faster than any diagram.</p>
+<p>It runs entirely in your browser; three.js and the Earth textures are served from this site.</p>
+
+
+    </div>
+  </div>
+</article>
+<section class="related wrap" aria-labelledby="related">
+  <h2 id="related" class="section-title">Related</h2>
+  <ul class="rows rows--compact"><li class="row">
+  <p class="eyebrow"><span class="type type--project">Project</span></p>
+  <h3 class="row__title"><a href="/projects/proxima-horizon/">Proxima Horizon: a generative space-survey game</a></h3>
+  <p class="row__summary">A browser game about surveying the real star systems around Earth. Code, narrative, missions and 282 illustrations were generated with AI tools under my direction.</p>
+  <div class="row__foot"><span class="status status--playable">Playable</span></div>
+</li><li class="row">
+  <p class="eyebrow"><span class="type type--project">Project</span><span class="dot" aria-hidden="true">·</span>2026</p>
+  <h3 class="row__title"><a href="/projects/mostly-harmless-commander/">Mostly Harmless Commander: browser space shooter</a></h3>
+  <p class="row__summary">A playable 3D space shooter built in two hours with Claude Code and Three.js, without hand-editing a line of HTML or JavaScript. An experiment in agentic development speed.</p>
+  <div class="row__foot"><span class="status status--playable">Playable</span></div>
+</li></ul>
+</section>
+<nav class="wrap entry-foot" aria-label="More projects"><a href="/projects/">← All projects</a></nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div class="site-footer__id">
+      <p class="site-footer__name">Slobodan Ninkov</p>
+      <p class="muted">Projects, articles and ideas on building complex technical systems. Based in Berlin.</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul class="footer-links">
+        <li><a href="mailto:ninkovslobodan@gmail.com">Contact</a></li>
+        <li><a href="https://www.linkedin.com/in/slobodanninkov/" rel="me noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/SNik2013" rel="me noopener">GitHub</a></li>
+        <li><a href="/feed.xml">RSS</a></li>
+        <li><a href="/impressum/" lang="de">Impressum</a></li>
+        <li><a href="/datenschutz/" lang="de">Datenschutz</a></li>
+      </ul>
+    </nav>
+    <p class="site-footer__legal muted">© 2026 Slobodan Ninkov · No cookies, no analytics, no third-party content.</p>
+  </div>
+</footer>
+</body>
+</html>

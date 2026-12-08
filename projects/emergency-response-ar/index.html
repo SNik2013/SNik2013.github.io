@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emergency response command view with AR glasses: a 48-hour hackathon build · Slobodan Ninkov</title>
+<meta name="description" content="A web command centre and Vuzix AR-glasses app that let a control room see field photos on a live map and send positions and instructions back to responders, built solo in 48 hours at a Deutsche Telekom hackathon in Berlin.">
+<meta name="author" content="Slobodan Ninkov">
+<link rel="canonical" href="https://ninkovslobodan.com/projects/emergency-response-ar/">
+<meta name="color-scheme" content="light dark">
+<meta property="og:site_name" content="Slobodan Ninkov">
+<meta property="og:title" content="Emergency response command view with AR glasses: a 48-hour hackathon build">
+<meta property="og:description" content="A web command centre and Vuzix AR-glasses app that let a control room see field photos on a live map and send positions and instructions back to responders, built solo in 48 hours at a Deutsche Telekom hackathon in Berlin.">
+<meta property="og:url" content="https://ninkovslobodan.com/projects/emergency-response-ar/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/atom+xml" title="Slobodan Ninkov — Articles &amp; Ideas" href="/feed.xml">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "CreativeWork",
+ "name": "Emergency response command view with AR glasses: a 48-hour hackathon build",
+ "description": "A web command centre and Vuzix AR-glasses app that let a control room see field photos on a live map and send positions and instructions back to responders, built solo in 48 hours at a Deutsche Telekom hackathon in Berlin.",
+ "url": "https://ninkovslobodan.com/projects/emergency-response-ar/",
+ "creator": {
+  "@type": "Person",
+  "name": "Slobodan Ninkov",
+  "url": "https://ninkovslobodan.com/"
+ }
+}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="/" aria-label="Slobodan Ninkov, home">
+      <span class="brand__mark" aria-hidden="true">SN</span>
+      <span class="brand__name">Slobodan Ninkov</span>
+    </a>
+    <nav class="site-nav" aria-label="Main"><ul><li><a href="/projects/" aria-current="page">Projects</a></li><li><a href="/articles/">Articles</a></li><li><a href="/ideas/">Ideas</a></li><li><a href="/about/">About</a></li></ul></nav>
+  </div>
+</header>
+<main id="main">
+<article class="entry entry--project">
+  <header class="entry-head wrap">
+    <p class="eyebrow"><a href="/projects/">Projects</a><span class="dot" aria-hidden="true">·</span>Deutsche Telekom hackathon, Berlin · 2019</p>
+    <h1>Emergency response command view with AR glasses: a 48-hour hackathon build</h1>
+    <p class="lede">A web command centre and Vuzix AR-glasses app that let a control room see field photos on a live map and send positions and instructions back to responders, built solo in 48 hours at a Deutsche Telekom hackathon in Berlin.</p>
+    
+  </header>
+  <div class="wrap"></div>
+  <div class="entry-grid wrap">
+    <aside class="facts" aria-label="Project facts">
+      <dl><dt>My role</dt><dd>Solo: concept, implementation, testing and presentation in 48 hours, before LLM coding tools existed</dd><dt>Context</dt><dd>Deutsche Telekom hackathon, Berlin</dd><dt>Period</dt><dd>2019</dd><dt>Status</dt><dd><span class="status status--prototype">Prototype</span></dd><dt>Stack</dt><dd>Vuzix AR glasses (Android), Web command centre with map, Cloud backend on Azure, 4G mobile link</dd><dt>Outcomes</dt><dd><ul class="plain"><li>Working end-to-end demo in 48 hours</li><li>Photos from the glasses appear geolocated on the command map</li><li>Messages and target positions pushed from the map to the glasses</li></ul></dd><dt>Topics</dt><dd><ul class="chips" aria-label="Topics"><li><a class="chip" href="/topics/realtime3d/">Real-time 3D</a></li><li><a class="chip" href="/topics/product/">Product</a></li><li><a class="chip" href="/topics/sensing/">Sensing &amp; RF</a></li></ul></dd></dl>
+      
+    </aside>
+    <div class="prose">
+<h2 id="problem">Problem</h2>
+<p>At a large incident (a multi-vehicle highway collision, an earthquake, a fire) emergency teams are short of people, and coordination runs over radio with a limited number of channels. Reports are slow and verbal, and often miss exactly what is needed to act: where, who, how urgent. Teams coordinate peer to peer, and decisions are made under stress, at night, in the rain, with people screaming nearby. Triage depends on getting help to the casualties who will survive only if they are reached in time.</p>
+<h2 id="the-idea">The idea</h2>
+<p>Real-time strategy games solved this view decades ago: a top-down map, every unit visible, orders sent with a click. AR glasses can be the command-and-control channel that makes it real. A responder moves between points of interest taking pictures; a coordinator in a calm control room sees them on the map and directs teams where to go and what to do.</p>
+<h2 id="what-i-built-in-48-hours">What I built in 48 hours</h2>
+<ul><li>A <strong>web-based command centre</strong> with a live map, one layer per service (fire, medical, police) and actions to message and locate field units.</li><li>A <strong>Vuzix AR-glasses app</strong> that shows incoming text and target coordinates to the wearer and sends photos back, each one geotagged and time-stamped on the map.</li><li>A <strong>cloud backend</strong> connecting the two over the glasses' 4G link.</li></ul>
+<p>The demo walked through a staged scenario: a photo arrives from the glasses, the coordinator spots the problem on the map, and sends a message and a position back to the responder.</p>
+<h2 id="proposed-production-architecture">Proposed production architecture</h2>
+<p>The hackathon version needed an internet connection. For real deployments I proposed an offline variant integrated into mobile command vehicles: a local 5G base station on the vehicle, edge servers for backend and front end, glasses with 5G modems and custom SIMs as the command-and-control channel, and a mesh network to extend range where needed.</p>
+<h2 id="limitations">Limitations</h2>
+<p>A 48-hour demo, not a fielded system: it depended on an internet connection, and the market sizing in the pitch came from public analyst reports rather than customer research.</p>
+
+
+    </div>
+  </div>
+</article>
+<section class="related wrap" aria-labelledby="related">
+  <h2 id="related" class="section-title">Related</h2>
+  <ul class="rows rows--compact"><li class="row">
+  <p class="eyebrow"><span class="type type--idea">Idea</span><span class="dot" aria-hidden="true">·</span><time datetime="2019-10-19">19 Oct 2019</time></p>
+  <h3 class="row__title"><a href="/ideas/rts-command-view-for-first-responders/">A real-time-strategy command view for first responders</a></h3>
+  <p class="row__summary">What if incident coordinators had the top-down, every-unit-visible view of a strategy game, with AR glasses as the command-and-control channel to the field?</p>
+  <div class="row__foot"><span class="status status--evolved-into-project">Evolved into project</span></div>
+</li></ul>
+</section>
+<nav class="wrap entry-foot" aria-label="More projects"><a href="/projects/">← All projects</a></nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div class="site-footer__id">
+      <p class="site-footer__name">Slobodan Ninkov</p>
+      <p class="muted">Projects, articles and ideas on building complex technical systems. Based in Berlin.</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul class="footer-links">
+        <li><a href="mailto:ninkovslobodan@gmail.com">Contact</a></li>
+        <li><a href="https://www.linkedin.com/in/slobodanninkov/" rel="me noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/SNik2013" rel="me noopener">GitHub</a></li>
+        <li><a href="/feed.xml">RSS</a></li>
+        <li><a href="/impressum/" lang="de">Impressum</a></li>
+        <li><a href="/datenschutz/" lang="de">Datenschutz</a></li>
+      </ul>
+    </nav>
+    <p class="site-footer__legal muted">© 2026 Slobodan Ninkov · No cookies, no analytics, no third-party content.</p>
+  </div>
+</footer>
+</body>
+</html>

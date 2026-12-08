@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cognitive systems for mission-critical decisions · Slobodan Ninkov</title>
+<meta name="description" content="A long-standing interest, and the reason I enrolled in an MSc in Cognitive Systems: adaptive decision systems and cognitive architectures for autonomy where AI mistakes have real consequences.">
+<meta name="author" content="Slobodan Ninkov">
+<link rel="canonical" href="https://ninkovslobodan.com/ideas/cognitive-systems/">
+<meta name="color-scheme" content="light dark">
+<meta property="og:site_name" content="Slobodan Ninkov">
+<meta property="og:title" content="Cognitive systems for mission-critical decisions">
+<meta property="og:description" content="A long-standing interest, and the reason I enrolled in an MSc in Cognitive Systems: adaptive decision systems and cognitive architectures for autonomy where AI mistakes have real consequences.">
+<meta property="og:url" content="https://ninkovslobodan.com/ideas/cognitive-systems/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/atom+xml" title="Slobodan Ninkov — Articles &amp; Ideas" href="/feed.xml">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "CreativeWork",
+ "name": "Cognitive systems for mission-critical decisions",
+ "description": "A long-standing interest, and the reason I enrolled in an MSc in Cognitive Systems: adaptive decision systems and cognitive architectures for autonomy where AI mistakes have real consequences.",
+ "url": "https://ninkovslobodan.com/ideas/cognitive-systems/",
+ "author": {
+  "@type": "Person",
+  "name": "Slobodan Ninkov",
+  "url": "https://ninkovslobodan.com/"
+ }
+}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="/" aria-label="Slobodan Ninkov, home">
+      <span class="brand__mark" aria-hidden="true">SN</span>
+      <span class="brand__name">Slobodan Ninkov</span>
+    </a>
+    <nav class="site-nav" aria-label="Main"><ul><li><a href="/projects/">Projects</a></li><li><a href="/articles/">Articles</a></li><li><a href="/ideas/" aria-current="page">Ideas</a></li><li><a href="/about/">About</a></li></ul></nav>
+  </div>
+</header>
+<main id="main">
+<article class="entry entry--idea">
+  <header class="entry-head entry-head--narrow wrap">
+    <p class="eyebrow"><a href="/ideas/">Ideas</a></p>
+    <h1>Cognitive systems for mission-critical decisions</h1>
+    <p class="lede">A long-standing interest, and the reason I enrolled in an MSc in Cognitive Systems: adaptive decision systems and cognitive architectures for autonomy where AI mistakes have real consequences.</p>
+    <p class="meta">Slobodan Ninkov</p>
+    <p class="entry-status">Status: <span class="status status--exploring">Exploring</span></p>
+  </header>
+  <div class="wrap">
+    <div class="prose prose--reading">
+<h2 id="question">Question</h2>
+<p>How do we integrate autonomous decision-making into systems where a wrong decision is expensive, dangerous or irreversible, without either over-trusting the model or drowning the operator in alerts?</p>
+<h2 id="focus">Focus</h2>
+<ul><li><strong>Cognitive architectures:</strong> structuring perception, memory, reasoning and action so behaviour is inspectable rather than opaque.</li><li><strong>Adaptive decision systems</strong> that know the limits of their competence and escalate instead of guessing.</li><li><strong>Human factors:</strong> attention, working memory and decision fatigue in operators who supervise automated systems.</li><li><strong>Evaluation:</strong> what evidence is enough before an autonomous capability is allowed into the field.</li></ul>
+<h2 id="tools-i-am-building-for-it">Tools I am building for it</h2>
+<ul><li><a href="/projects/cognitive-lab/">CognitiveLab</a>: 13 classic cognitive tests (working memory, spatial memory, updating, processing speed) on iPad and the web.</li><li><a href="/projects/autonomous-systems/">Autonomous Systems</a>: agents that learn pursuit and evasion through reinforcement-learning co-evolution.</li><li><a href="/projects/knowledgeforge/">KnowledgeForge</a>: turning document collections into structured, queryable knowledge with local LLMs.</li></ul>
+<h2 id="connection-to-practice">Connection to practice</h2>
+<p>This builds on two decades of fielding sensing and decision-support systems, and on the product discipline of shipping AI capability step by step, with explicit integration checkpoints for data, security, latency and cost. It is also why I enrolled in the MSc in Cognitive Systems at the Open University of Cyprus.</p>
+
+<div class="entry-topics"><ul class="chips" aria-label="Topics"><li><a class="chip" href="/topics/cognitive/">Cognitive</a></li><li><a class="chip" href="/topics/ai/">AI</a></li></ul></div>
+    </div>
+  </div>
+</article>
+<section class="related wrap" aria-labelledby="related">
+  <h2 id="related" class="section-title">Related</h2>
+  <ul class="rows rows--compact"><li class="row">
+  <p class="eyebrow"><span class="type type--project">Project</span></p>
+  <h3 class="row__title"><a href="/projects/cognitive-lab/">CognitiveLab: 13 cognitive tests for iPad</a></h3>
+  <p class="row__summary">A native SwiftUI iPad app implementing 13 classic cognitive-psychology tests (working memory, spatial memory, processing speed, updating and long-term memory), built alongside my MSc in Cognitive Systems.</p>
+  
+</li><li class="row">
+  <p class="eyebrow"><span class="type type--project">Project</span><span class="dot" aria-hidden="true">·</span>2026</p>
+  <h3 class="row__title"><a href="/projects/autonomous-systems/">Autonomous Systems: hunter–evader co-evolution with reinforcement learning</a></h3>
+  <p class="row__summary">Reinforcement-learning agents that learn to hunt and to evade by training against each other in alternating rounds, a step toward letting evolution, not hand-tuning, decide which behaviours survive.</p>
+  <div class="row__foot"><span class="status status--in-development">In development</span></div>
+</li><li class="row">
+  <p class="eyebrow"><span class="type type--project">Project</span><span class="dot" aria-hidden="true">·</span>2026</p>
+  <h3 class="row__title"><a href="/projects/knowledgeforge/">KnowledgeForge: local, privacy-first knowledge base pipeline</a></h3>
+  <p class="row__summary">An open-source pipeline that turns a folder of documents into a structured knowledge base with a local LLM, with concept and relationship extraction, semantic de-duplication, graph exports and Q&amp;A. No cloud APIs.</p>
+  <div class="row__foot"><span class="status status--prototype">Prototype</span></div>
+</li><li class="row">
+  <p class="eyebrow"><span class="type type--idea">Idea</span><span class="dot" aria-hidden="true">·</span><time datetime="2026-01-02">2 Jan 2026</time></p>
+  <h3 class="row__title"><a href="/ideas/emotional-hijack/">Emotional hijack: recognise, pause, recover</a></h3>
+  <p class="row__summary">When emotions and beliefs about how things should be override reason: a three-step protocol for not making it worse.</p>
+  <div class="row__foot"><span class="status status--open">Open</span></div>
+</li></ul>
+</section>
+<nav class="wrap entry-foot" aria-label="More"><a href="/ideas/">← All ideas</a></nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div class="site-footer__id">
+      <p class="site-footer__name">Slobodan Ninkov</p>
+      <p class="muted">Projects, articles and ideas on building complex technical systems. Based in Berlin.</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul class="footer-links">
+        <li><a href="mailto:ninkovslobodan@gmail.com">Contact</a></li>
+        <li><a href="https://www.linkedin.com/in/slobodanninkov/" rel="me noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/SNik2013" rel="me noopener">GitHub</a></li>
+        <li><a href="/feed.xml">RSS</a></li>
+        <li><a href="/impressum/" lang="de">Impressum</a></li>
+        <li><a href="/datenschutz/" lang="de">Datenschutz</a></li>
+      </ul>
+    </nav>
+    <p class="site-footer__legal muted">© 2026 Slobodan Ninkov · No cookies, no analytics, no third-party content.</p>
+  </div>
+</footer>
+</body>
+</html>
