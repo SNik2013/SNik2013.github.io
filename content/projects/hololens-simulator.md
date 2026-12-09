@@ -21,7 +21,7 @@ gallery:
   - src: /assets/img/projects/hololens-battlespace/view-2.webp
     alt: "Wider view of the battlespace grid with several aircraft and terrain contours."
     caption: The full air picture over terrain contours.
-related: [projects/vr-ar-sales-tools, projects/unreal-flight-simulator]
+related: [projects/unreal-flight-simulator]
 ---
 
 ## Objective
@@ -36,4 +36,4 @@ Give a viewer a spatial, at-a-glance view of what is happening in a simulated ai
 
 ## Why it is interesting
 
-A 2D map hides altitude, and altitude is exactly what matters in an air picture. Putting the scenario on the table in front of you makes vertical separation and geometry obvious, the same idea that drove the [AR target localisation](/projects/vr-ar-sales-tools/) work.
+A 2D map hides altitude, and altitude is exactly what matters in an air picture. Putting the scenario on the table in front of you makes vertical separation and geometry obvious.

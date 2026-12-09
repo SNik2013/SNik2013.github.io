@@ -8,6 +8,7 @@
 /research/wireless-geolocation-patents/      /projects/wireless-geolocation-patents/
 /research/sdr-cellular-lab-notes/            /articles/
 # Removed content
+/projects/vr-ar-sales-tools/                 /projects/
 /articles/sdr-cellular-lab-notes/            /articles/
 /ideas/emotional-hijack/                     /ideas/
 # Re-typed content

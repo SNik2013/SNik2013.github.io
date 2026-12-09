@@ -45,7 +45,7 @@ topics:
     glyph: ⬡
     area: true
     need: Build simulators, mixed-reality views and interactive 3D tools that serve engineering, training and sales.
-    evidence: [projects/unreal-flight-simulator, projects/hololens-simulator, projects/vr-ar-sales-tools]
+    evidence: [projects/unreal-flight-simulator, projects/hololens-simulator]
   - key: cognitive
     name: Cognitive systems & human factors
     short: Cognitive
