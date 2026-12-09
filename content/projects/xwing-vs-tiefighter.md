@@ -6,6 +6,8 @@ kind: personal
 order: 150
 context: Personal experiment
 role: Developer
+image: /assets/img/projects/xwing-vs-tiefighter.webp
+image_alt: "Cockpit-chase view of a fighter with red-striped wings in open space, aiming at a distant enemy fighter near a blue planet."
 status: Experiment
 topics: [realtime3d, ai]
 stack: [Unreal Engine, Behaviour trees]

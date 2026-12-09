@@ -7,6 +7,8 @@ order: 110
 context: MSc side project, open source
 role: Designer & developer
 topics: [cognitive, ai]
+image: /assets/img/projects/cognitive-lab.webp
+image_alt: "CognitiveLab card: an iPad showing Corsi spatial memory and digit span tests, with tested abilities listed beside a glowing brain."
 stack: [Swift, SwiftUI, iPadOS 16+]
 outcomes:
   - "13 standardised tests in one app"

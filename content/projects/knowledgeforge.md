@@ -10,6 +10,8 @@ period: "2026"
 role: Designer & developer
 status: Prototype
 topics: [ai, data]
+image: /assets/img/projects/knowledgeforge.webp
+image_alt: "KnowledgeForge pipeline: PDF, TXT and Markdown files flow through processing and a local LLM into a knowledge graph."
 stack: [Python, LM Studio (local LLM), Ollama embeddings (mxbai-embed-large), OpenSearch, SKOS / OWL, GraphML]
 outcomes:
   - "Runs fully offline: no API keys, no usage costs"

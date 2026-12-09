@@ -10,6 +10,8 @@ period: 2023 – 2025
 role: "Founder & Technical Product Lead: product definition, technical architecture, prototyping and customer-oriented delivery"
 status: Archived
 topics: [simulation, realtime3d, product, ai]
+image: /assets/img/projects/drone-simulator.webp
+image_alt: "Drone simulator: flight instruments with altitude and pitch ladder, a satellite map with the drone position, and the simulated camera view of farmland."
 stack: [Unreal Engine, Cesium (geospatial terrain), JSBSim (flight dynamics), Synthetic data, Python]
 outcomes:
   - "Working system from concept to customer demos"
