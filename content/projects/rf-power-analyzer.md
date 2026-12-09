@@ -14,7 +14,7 @@ outcomes:
   - "Working tool in ~2 hours instead of an estimated 4–8 weeks"
 image: /assets/img/projects/rf-power-analyzer.jpeg
 image_alt: "Screenshot of the RF power analyzer showing a power spectrum."
-related: [ideas/ai-supported-product-management, articles/sdr-cellular-lab-notes]
+related: [ideas/ai-supported-product-management]
 ---
 
 ## What happened

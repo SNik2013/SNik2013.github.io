@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anomaly detection built on Dempster–Shafer theory · Slobodan Ninkov</title>
+<meta name="description" content="Anomaly detection that combines evidence from several sources with Dempster–Shafer theory, so the system can say how much it believes, how much it doubts and where its sources disagree.">
+<meta name="author" content="Slobodan Ninkov">
+<link rel="canonical" href="https://ninkovslobodan.com/projects/dempster-shafer-anomaly-detection/">
+<meta name="color-scheme" content="light dark">
+<meta property="og:site_name" content="Slobodan Ninkov">
+<meta property="og:title" content="Anomaly detection built on Dempster–Shafer theory">
+<meta property="og:description" content="Anomaly detection that combines evidence from several sources with Dempster–Shafer theory, so the system can say how much it believes, how much it doubts and where its sources disagree.">
+<meta property="og:url" content="https://ninkovslobodan.com/projects/dempster-shafer-anomaly-detection/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/atom+xml" title="Slobodan Ninkov — Articles &amp; Ideas" href="/feed.xml">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "CreativeWork",
+ "name": "Anomaly detection built on Dempster–Shafer theory",
+ "description": "Anomaly detection that combines evidence from several sources with Dempster–Shafer theory, so the system can say how much it believes, how much it doubts and where its sources disagree.",
+ "url": "https://ninkovslobodan.com/projects/dempster-shafer-anomaly-detection/",
+ "creator": {
+  "@type": "Person",
+  "name": "Slobodan Ninkov",
+  "url": "https://ninkovslobodan.com/"
+ }
+}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="/" aria-label="Slobodan Ninkov, home">
+      <span class="brand__mark" aria-hidden="true">SN</span>
+      <span class="brand__name">Slobodan Ninkov</span>
+    </a>
+    <nav class="site-nav" aria-label="Main"><ul><li><a href="/projects/" aria-current="page">Projects</a></li><li><a href="/articles/">Articles</a></li><li><a href="/ideas/">Ideas</a></li><li><a href="/about/">About</a></li></ul></nav>
+  </div>
+</header>
+<main id="main">
+<article class="entry entry--project">
+  <header class="entry-head wrap">
+    <p class="eyebrow"><a href="/projects/">Projects</a><span class="dot" aria-hidden="true">·</span>September 2026</p>
+    <h1>Anomaly detection built on Dempster–Shafer theory</h1>
+    <p class="lede">Anomaly detection that combines evidence from several sources with Dempster–Shafer theory, so the system can say how much it believes, how much it doubts and where its sources disagree.</p>
+    
+  </header>
+  <div class="wrap"></div>
+  <div class="entry-grid wrap">
+    <aside class="facts" aria-label="Project facts">
+      <dl><dt>Period</dt><dd>September 2026</dd><dt>Status</dt><dd><span class="status status--prototype">Prototype</span></dd><dt>Stack</dt><dd>Dempster–Shafer theory, Evidence fusion, Anomaly detection</dd><dt>Topics</dt><dd><ul class="chips" aria-label="Topics"><li><a class="chip" href="/topics/ai/">AI</a></li><li><a class="chip" href="/topics/data/">Data</a></li></ul></dd></dl>
+      
+    </aside>
+    <div class="prose">
+<h2 id="problem">Problem</h2>
+<p>Anomaly detectors usually return a single score. When the inputs are incomplete or contradict each other, that score hides the difference between "this is normal" and "there is not enough evidence to tell", which is exactly what the person acting on the alert needs to know.</p>
+<h2 id="approach">Approach</h2>
+<ul><li>Treated each detector or data source as a separate body of evidence and assigned belief to hypotheses such as <em>normal</em>, <em>anomalous</em> and <em>unknown</em>.</li><li>Combined the evidence with Dempster's rule, keeping uncommitted belief as explicit uncertainty instead of forcing it into a probability.</li><li>Reported belief, plausibility and the conflict between sources alongside each alert, so a reviewer can see why something was flagged and how firmly.</li></ul>
+<h2 id="why-it-matters">Why it matters</h2>
+<p>When people and AI share a decision, the system has to show what it does not know as well as what it concludes. Dempster–Shafer theory makes that uncertainty part of the output rather than something lost along the way.</p>
+
+
+    </div>
+  </div>
+</article>
+<section class="related wrap" aria-labelledby="related">
+  <h2 id="related" class="section-title">Related</h2>
+  <ul class="rows rows--compact"><li class="row">
+  <p class="eyebrow"><span class="type type--project">Project</span><span class="dot" aria-hidden="true">·</span>2016 – 2017</p>
+  <h3 class="row__title"><a href="/projects/rf-anomaly-detection/">Machine learning for RF signal anomaly detection</a></h3>
+  <p class="row__summary">Part-time consulting on detecting unusual patterns in RF sensor observations: signal-derived features, model evaluation and technical prototyping.</p>
+  <div class="row__foot"><span class="status status--completed">Completed</span></div>
+</li></ul>
+</section>
+<nav class="wrap entry-foot" aria-label="More projects"><a href="/projects/">← All projects</a></nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div class="site-footer__id">
+      <p class="site-footer__name">Slobodan Ninkov</p>
+      <p class="muted">Projects, articles and ideas on building complex technical systems. Based in Berlin.</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul class="footer-links">
+        <li><a href="mailto:ninkovslobodan@gmail.com">Contact</a></li>
+        <li><a href="https://www.linkedin.com/in/slobodanninkov/" rel="me noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/SNik2013" rel="me noopener">GitHub</a></li>
+        <li><a href="/feed.xml">RSS</a></li>
+        <li><a href="/impressum/" lang="de">Impressum</a></li>
+        <li><a href="/datenschutz/" lang="de">Datenschutz</a></li>
+      </ul>
+    </nav>
+    <p class="site-footer__legal muted">© 2026 Slobodan Ninkov · No cookies, no analytics, no third-party content.</p>
+  </div>
+</footer>
+</body>
+</html>

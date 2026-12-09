@@ -16,15 +16,6 @@
     <summary>Dual-track product work in the age of AI: fast, AI-heavy discovery loosely coupled to gated, reliable delivery, with explicit integration checkpoints.</summary>
   </entry>
   <entry>
-    <title>Emotional hijack: recognise, pause, recover</title>
-    <link href="https://ninkovslobodan.com/ideas/emotional-hijack/"/>
-    <id>https://ninkovslobodan.com/ideas/emotional-hijack/</id>
-    <published>2026-01-02T00:00:00Z</published>
-    <updated>2026-01-02T00:00:00Z</updated>
-    <category term="Idea"/>
-    <summary>When emotions and beliefs about how things should be override reason: a three-step protocol for not making it worse.</summary>
-  </entry>
-  <entry>
     <title>Simulation-first validation for a hardware-heavy system</title>
     <link href="https://ninkovslobodan.com/articles/simulation-validation/"/>
     <id>https://ninkovslobodan.com/articles/simulation-validation/</id>
@@ -59,15 +50,6 @@
     <updated>2026-12-08T00:00:00Z</updated>
     <category term="Article"/>
     <summary>What building, and closing, a simulation startup taught me about distribution, positioning, regulation and the gap between technical excellence and traction.</summary>
-  </entry>
-  <entry>
-    <title>SDR &amp; cellular signal analysis: lab notes</title>
-    <link href="https://ninkovslobodan.com/articles/sdr-cellular-lab-notes/"/>
-    <id>https://ninkovslobodan.com/articles/sdr-cellular-lab-notes/</id>
-    <published>2021-08-31T00:00:00Z</published>
-    <updated>2021-08-31T00:00:00Z</updated>
-    <category term="Article"/>
-    <summary>Working notes from GSM and LTE experiments on DragonOS R37.1 with RTL-SDR and USRP hardware: gr-gsm, OpenBTS power control, LTE cell search and USRP checks.</summary>
   </entry>
   <entry>
     <title>A real-time-strategy command view for first responders</title>

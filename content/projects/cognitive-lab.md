@@ -11,7 +11,7 @@ stack: [Swift, SwiftUI, iPadOS 16+]
 outcomes:
   - "13 standardised tests in one app"
   - "Native iPad and web versions of the same battery"
-related: [ideas/cognitive-systems, ideas/emotional-hijack]
+related: [ideas/cognitive-systems]
 links:
   - label: Source on GitHub
     url: https://github.com/SNik2013/CognitiveLabiPad

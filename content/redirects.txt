@@ -6,14 +6,17 @@
 /research/sim-to-real-validation/            /ideas/sim-to-real-validation/
 /research/rf-anomaly-detection/              /projects/rf-anomaly-detection/
 /research/wireless-geolocation-patents/      /projects/wireless-geolocation-patents/
-/research/sdr-cellular-lab-notes/            /articles/sdr-cellular-lab-notes/
+/research/sdr-cellular-lab-notes/            /articles/
+# Removed content
+/articles/sdr-cellular-lab-notes/            /articles/
+/ideas/emotional-hijack/                     /ideas/
 # Re-typed content
 /articles/ai-supported-product-management/   /ideas/ai-supported-product-management/
 # URLs from the earlier Publii version of the site
 /about.html                                  /about/
 /iot-device-field-testing.html               /articles/iot-fieldtesting/
 /data-handling-anti-patterns.html            /articles/data-handling-anti-patterns/
-/dragonos-r371-cellular-experiments.html     /articles/sdr-cellular-lab-notes/
+/dragonos-r371-cellular-experiments.html     /articles/
 /drone-flight-simulator.html                 /projects/synthetic-visual-data/
 /few-lessons-from-a-failed-startup.html      /articles/few-lessons-from-failed-startup/
 /evolution-of-the-information-system-2005-2012.html  /articles/evolution-of-itsystem/
