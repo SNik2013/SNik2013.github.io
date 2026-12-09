@@ -8,6 +8,8 @@ context: Deutsche Telekom hackathon, Berlin
 period: "2019"
 role: "Solo: concept, implementation, testing and presentation in 48 hours, before LLM coding tools existed"
 status: Prototype
+image: /assets/img/projects/emergency-response-ar.webp
+image_alt: "Command centre map at night with responder markers and an open pin showing a timestamped photo taken from the AR glasses in a courtyard."
 topics: [realtime3d, product, sensing]
 stack: [Vuzix AR glasses (Android), Web command centre with map, Cloud backend on Azure, 4G mobile link]
 outcomes:
