@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprig: concept graphs and mind maps you and your AI assistant edit together · Slobodan Ninkov</title>
+<meta name="description" content="A local Rust editor for concept graphs and mind maps. One Windows executable runs either the native desktop editor or an MCP server, so you can draw a graph by hand and edit the same graph from an AI assistant.">
+<meta name="author" content="Slobodan Ninkov">
+<link rel="canonical" href="https://ninkovslobodan.com/projects/sprig/">
+<meta name="color-scheme" content="light dark">
+<meta property="og:site_name" content="Slobodan Ninkov">
+<meta property="og:title" content="Sprig: concept graphs and mind maps you and your AI assistant edit together">
+<meta property="og:description" content="A local Rust editor for concept graphs and mind maps. One Windows executable runs either the native desktop editor or an MCP server, so you can draw a graph by hand and edit the same graph from an AI assistant.">
+<meta property="og:url" content="https://ninkovslobodan.com/projects/sprig/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ninkovslobodan.com/assets/img/projects/sprig/concept-graph.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/atom+xml" title="Slobodan Ninkov — Articles &amp; Ideas" href="/feed.xml">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "CreativeWork",
+ "name": "Sprig: concept graphs and mind maps you and your AI assistant edit together",
+ "description": "A local Rust editor for concept graphs and mind maps. One Windows executable runs either the native desktop editor or an MCP server, so you can draw a graph by hand and edit the same graph from an AI assistant.",
+ "url": "https://ninkovslobodan.com/projects/sprig/",
+ "creator": {
+  "@type": "Person",
+  "name": "Slobodan Ninkov",
+  "url": "https://ninkovslobodan.com/"
+ }
+}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="/" aria-label="Slobodan Ninkov, home">
+      <span class="brand__mark" aria-hidden="true">SN</span>
+      <span class="brand__name">Slobodan Ninkov</span>
+    </a>
+    <nav class="site-nav" aria-label="Main"><ul><li><a href="/projects/" aria-current="page">Projects</a></li><li><a href="/articles/">Articles</a></li><li><a href="/ideas/">Ideas</a></li><li><a href="/about/">About</a></li></ul></nav>
+  </div>
+</header>
+<main id="main">
+<article class="entry entry--project">
+  <header class="entry-head wrap">
+    <p class="eyebrow"><a href="/projects/">Projects</a><span class="dot" aria-hidden="true">·</span>Open source · 2026</p>
+    <h1>Sprig: concept graphs and mind maps you and your AI assistant edit together</h1>
+    <p class="lede">A local Rust editor for concept graphs and mind maps. One Windows executable runs either the native desktop editor or an MCP server, so you can draw a graph by hand and edit the same graph from an AI assistant.</p>
+    
+  </header>
+  <div class="wrap"><figure class="entry-hero"><img src="/assets/img/projects/sprig/concept-graph.webp" alt="Sprig editor showing a concept graph of what neural networks require, which tools they use, and how the concepts fit together." decoding="async"></figure></div>
+  <div class="entry-grid wrap">
+    <aside class="facts" aria-label="Project facts">
+      <dl><dt>My role</dt><dd>Designer &amp; developer</dd><dt>Context</dt><dd>Open source</dd><dt>Period</dt><dd>2026</dd><dt>Status</dt><dd><span class="status status--prototype">Prototype</span></dd><dt>Stack</dt><dd>Rust, egui, wgpu, Model Context Protocol (stdio JSON-RPC), JSON, SVG</dd><dt>Outcomes</dt><dd><ul class="plain"><li>~6,600 lines of Rust; one executable for both the editor and the MCP server</li><li>23 MCP tools; setup generated for Codex and LM Studio</li></ul></dd><dt>Topics</dt><dd><ul class="chips" aria-label="Topics"><li><a class="chip" href="/topics/ai/">AI</a></li><li><a class="chip" href="/topics/data/">Data</a></li></ul></dd></dl>
+      <ul class="link-list"><li><a href="https://github.com/SNik2013/sprig" rel="noopener">Source on GitHub ↗</a></li></ul>
+    </aside>
+    <div class="prose">
+<h2 id="why">Why</h2>
+<p>Mind-mapping tools treat AI as a chat box bolted onto the side. I wanted the opposite: a plain local graph that I can draw by hand <em>and</em> that an assistant can read and change through the same operations, with no cloud service in between. Both sides work against one JSON workspace on disk.</p>
+<h2 id="what-it-does">What it does</h2>
+<ul><li><strong>Two kinds of map.</strong> Free-form mind maps with coloured branches, links and embedded images, and concept graphs whose relationships carry meaning (requires, part of, is a, uses, example of, contrasts with, related to).</li><li><strong>Graph queries.</strong> Neighbourhood search up to five hops, and <em>dependency order</em>: follow <code>REQUIRES</code> edges to answer "what do I need to learn first?", with cycles reported instead of silently broken.</li><li><strong>Keyboard-first editing.</strong> Tab adds a child, Enter a sibling, Insert renames in place; connections get their own arrowheads, stroke and colour.</li><li><strong>MCP server.</strong> Start the same binary with <code>--mcp</code> and an assistant such as Codex or LM Studio gets 23 tools to create, query and rearrange maps. The desktop app generates the client configuration.</li><li><strong>Export</strong> to SVG, or save an editable JSON copy.</li></ul>
+<figure><img src="/assets/img/projects/sprig/mind-map.webp" alt="Japan Trip mind map with coloured branches, links and embedded illustrations." loading="lazy" decoding="async"><figcaption>A mind map with coloured branches, links and embedded images.</figcaption></figure>
+<h2 id="how-it-works">How it works</h2>
+<ul><li><strong>Transactions, not hope.</strong> The server applies a batch of operations to an in-memory copy and commits only if every one succeeds. The store locks the read–modify–write sequence, stages the changed files and commits by renaming, so the editor and several MCP clients can share one workspace.</li><li><strong>Stale edits are rejected.</strong> Every graph change advances a revision. If the desktop form was opened at an older revision than the one on disk, the save is refused rather than overwriting what the assistant just did.</li><li><strong>One geometry for screen and export.</strong> The native renderer computes card layout and connection paths once and draws them either with egui or into an SVG string, so exports match the canvas and hit testing uses the same shapes.</li><li><strong>Iterative graph traversal.</strong> Dependency order uses an explicit stack and post-order walk, emitting shared prerequisites once; the layout uses a simple force-directed arrangement that respects pinned nodes.</li></ul>
+
+
+    </div>
+  </div>
+</article>
+<section class="related wrap" aria-labelledby="related">
+  <h2 id="related" class="section-title">Related</h2>
+  <ul class="rows rows--compact"><li class="row">
+  <p class="eyebrow"><span class="type type--project">Project</span><span class="dot" aria-hidden="true">·</span>2026</p>
+  <h3 class="row__title"><a href="/projects/mindmap3d/">mindmap3d: layered 3D diagram editor</a></h3>
+  <p class="row__summary">draw.io, but with depth: stack 2D diagram layers, connect nodes within and across layers, and orbit the result in 3D. About 3,500 lines of Rust with no 3D engine.</p>
+  
+</li><li class="row">
+  <p class="eyebrow"><span class="type type--project">Project</span><span class="dot" aria-hidden="true">·</span>2026</p>
+  <h3 class="row__title"><a href="/projects/knowledgeforge/">KnowledgeForge: local, privacy-first knowledge base pipeline</a></h3>
+  <p class="row__summary">An open-source pipeline that turns a folder of documents into a structured knowledge base with a local LLM, with concept and relationship extraction, semantic de-duplication, graph exports and Q&amp;A. No cloud APIs.</p>
+  <div class="row__foot"><span class="status status--prototype">Prototype</span></div>
+</li></ul>
+</section>
+<nav class="wrap entry-foot" aria-label="More projects"><a href="/projects/">← All projects</a></nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div class="site-footer__id">
+      <p class="site-footer__name">Slobodan Ninkov</p>
+      <p class="muted">Projects, articles and ideas on building complex technical systems. Based in Berlin.</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul class="footer-links">
+        <li><a href="mailto:ninkovslobodan@gmail.com">Contact</a></li>
+        <li><a href="https://www.linkedin.com/in/slobodanninkov/" rel="me noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/SNik2013" rel="me noopener">GitHub</a></li>
+        <li><a href="/feed.xml">RSS</a></li>
+        <li><a href="/impressum/" lang="de">Impressum</a></li>
+        <li><a href="/datenschutz/" lang="de">Datenschutz</a></li>
+      </ul>
+    </nav>
+    <p class="site-footer__legal muted">© 2026 Slobodan Ninkov · No cookies, no analytics, no third-party content.</p>
+  </div>
+</footer>
+</body>
+</html>
