@@ -405,7 +405,8 @@ def load_entries(topics):
 def fmt_date(d: dt.date | None, long=False) -> str:
     if not d:
         return ""
-    return d.strftime("%-d %B %Y" if long else "%-d %b %Y")
+    # Day without zero padding; %-d / %#d are platform-specific, so build it by hand.
+    return f"{d.day} " + d.strftime("%B %Y" if long else "%b %Y")
 
 
 def time_tag(d, long=False):
@@ -1154,7 +1155,7 @@ def main():
         p = ROOT / rel
         p.parent.mkdir(parents=True, exist_ok=True)
         if not p.exists() or p.read_text("utf-8") != text:
-            p.write_text(text, "utf-8")
+            p.write_text(text, "utf-8", newline="\n")
     stale = previous - set(outputs)
     for rel in sorted(stale):
         p = ROOT / rel
@@ -1164,7 +1165,7 @@ def main():
                 p.parent.rmdir()
             except OSError:
                 pass
-    MANIFEST.write_text("\n".join(sorted(outputs)) + "\n")
+    MANIFEST.write_text("\n".join(sorted(outputs)) + "\n", newline="\n")
     print(f"Built {len(outputs)} files ({counts['project']} projects, {counts['article']} articles, "
           f"{counts['idea']} ideas); removed {len(stale)} stale files.")
 

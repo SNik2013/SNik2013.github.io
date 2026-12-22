@@ -9,12 +9,17 @@ role: Inventor
 topics: [sensing, ai]
 stack: [RF geolocation, Cellular networks, Machine learning]
 related: [projects/simulation-validation-platform, projects/rf-anomaly-detection]
+links:
+  - label: Patents on Justia
+    url: https://patents.justia.com/inventor/slobodan-ninkov
 ---
 
 ## Patents
 
 1. **System and method for using multiple networks to estimate location of a mobile communication terminal.**
 2. **System and method for accurate location of wireless terminals using a mobile interrogation device.**
+
+Full patent records are listed on [Justia Patents](https://patents.justia.com/inventor/slobodan-ninkov).
 
 ## Background
 
