@@ -5,7 +5,7 @@ summary: Product leadership for a €2M+ distributed sensor network, taken from 
 kind: professional
 order: 20
 featured: true
-context: GSMK
+context: Confidential employer
 period: 2019 – present
 role: "Technical Product Manager: strategy, roadmap, end-to-end delivery and validation. Leadership and coordination rather than hands-on implementation."
 status: In production

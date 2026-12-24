@@ -39,7 +39,7 @@ draft: true                                # excluded from every page, index, fe
 kind: professional | personal              # groups the projects index
 order: 10                                  # curated order (lower first)
 featured: true                             # home page "Selected work" (max 6)
-context: GSMK
+context: Confidential employer
 period: 2019 – present
 role: "What I actually did (distinguish leadership from implementation)"
 stack: [Unity, C#]
